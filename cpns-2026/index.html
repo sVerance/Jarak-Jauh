@@ -1153,20 +1153,20 @@
         <div class="sim-box">
           <div class="sim-head">
             <span>Kalkulator Peluang Real-Time</span>
-            <span id="sim-badge" style="color:#6ee7b7">Sangat Kompetitif</span>
+            <span id="sim-badge" style="color:#7dd3fc">Modal SKD • Kejar SKB</span>
           </div>
           <div class="sim-row">
             <label for="sl-skd"><span>Nilai SKD (40%)</span><strong id="lbl-skd">441 / 550</strong></label>
             <input id="sl-skd" type="range" min="311" max="510" value="441" />
           </div>
           <div class="sim-row">
-            <label for="sl-skb"><span>Target SKB (60%)</span><strong id="lbl-skb">75 / 100</strong></label>
-            <input id="sl-skb" type="range" min="0" max="100" value="75" />
+            <label for="sl-skb"><span>Target SKB (60%)</span><strong id="lbl-skb">0 / 100 (Kosong)</strong></label>
+            <input id="sl-skb" type="range" min="0" max="100" value="0" />
           </div>
           <div class="sim-out">
             <div>
               <div class="so-l">Nilai Akhir</div>
-              <div class="so-v" id="out-akhir">77,07</div>
+              <div class="so-v" id="out-akhir">32,07</div>
             </div>
             <div>
               <div class="so-l">Kalahkan SKD 2024</div>
@@ -1895,26 +1895,27 @@
             <div class="siml-ctrl-head">
               <h3>2. Nilai SKB per Komponen (Bobot 60%)</h3>
               <div class="viz-ctrl-group">
-                <button type="button" class="z-btn" id="btn-siml-skb75">Set Rata 75</button>
-                <button type="button" class="z-btn" id="btn-siml-skb0">Uji SKB 0</button>
+                <button type="button" class="z-btn active" id="btn-siml-skb0">Kosongkan (0)</button>
+                <button type="button" class="z-btn" id="btn-siml-skbaman">Target Aman (68)</button>
+                <button type="button" class="z-btn" id="btn-siml-skb75">Simulasi 75</button>
               </div>
             </div>
             <div class="siml-sliders">
               <div class="siml-srow">
-                <label for="siml-cat"><span>CAT BKN (KKP 50% / Kemenhut 100%)</span><strong id="v-siml-cat">75</strong></label>
-                <input id="siml-cat" type="range" min="0" max="100" step="1" value="75" />
+                <label for="siml-cat"><span>CAT BKN (KKP 50% / Kemenhut 100%)</span><strong id="v-siml-cat">0</strong></label>
+                <input id="siml-cat" type="range" min="0" max="100" step="1" value="0" />
               </div>
               <div class="siml-srow">
-                <label for="siml-sjt"><span>SJT Online (KKP 20%)</span><strong id="v-siml-sjt">75</strong></label>
-                <input id="siml-sjt" type="range" min="0" max="100" step="1" value="75" />
+                <label for="siml-sjt"><span>SJT Online (KKP 20%)</span><strong id="v-siml-sjt">0</strong></label>
+                <input id="siml-sjt" type="range" min="0" max="100" step="1" value="0" />
               </div>
               <div class="siml-srow">
-                <label for="siml-iq"><span>Tes IQ Online (KKP 20%)</span><strong id="v-siml-iq">75</strong></label>
-                <input id="siml-iq" type="range" min="0" max="100" step="1" value="75" />
+                <label for="siml-iq"><span>Tes IQ Online (KKP 20%)</span><strong id="v-siml-iq">0</strong></label>
+                <input id="siml-iq" type="range" min="0" max="100" step="1" value="0" />
               </div>
               <div class="siml-srow">
-                <label for="siml-pot"><span>Potensi &amp; Karakter (KKP 10%)</span><strong id="v-siml-pot">75</strong></label>
-                <input id="siml-pot" type="range" min="0" max="100" step="1" value="75" />
+                <label for="siml-pot"><span>Potensi &amp; Karakter (KKP 10%)</span><strong id="v-siml-pot">0</strong></label>
+                <input id="siml-pot" type="range" min="0" max="100" step="1" value="0" />
               </div>
             </div>
             <div class="siml-srow" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
@@ -2028,9 +2029,9 @@
                 <tr>
                   <th>Skenario TWK</th>
                   <th class="num">SKD Baru</th>
-                  <th class="num">Akhir Baru</th>
+                  <th class="num" id="siml-twk-h3">Akhir Baru</th>
                   <th class="num">Hemat SKB</th>
-                  <th class="num">Peluang Dasar</th>
+                  <th class="num" id="siml-twk-h5">Peluang Dasar</th>
                 </tr>
               </thead>
               <tbody id="siml-twk-tbody"></tbody>
@@ -2209,8 +2210,10 @@
       return { ...b, pl: inBin.filter(x => x.p === 1).length, tl: inBin.filter(x => x.p !== 1).length };
     });
 
+    const PL24_MED_SKB = median((DEEP.s1Fish2024 || []).filter(x => isPL(x.ket) && x.skb > 0).map(x => x.skb)) || 68.5;
+
     let curSkd = 441;
-    let curSkb = 75;
+    let curSkb = 0;
     let sortKey = "score";
     let sortDir = -1;
 
@@ -2229,9 +2232,10 @@
     const elCount = document.getElementById("count-info");
 
     // Skor = peluang historis (%) lulus P/L 2024 untuk nilai akhir simulasi (SKD + SKB),
-    // digeser sesuai median nilai akhir P/L jabatan tsb vs median P/L keseluruhan.
+    // saat SKB masih kosong (0), pakai median SKB P/L 2024 sebagai acuan perbandingan formasi.
     function calcScore(r) {
-      const akhir = (curSkd / 550) * 40 + curSkb * 0.6;
+      const effSkb = curSkb > 0 ? curSkb : PL24_MED_SKB;
+      const akhir = (curSkd / 550) * 40 + effSkb * 0.6;
       const st = jabStats(r);
       const shift = st ? st.medAkhir - PL24_MED_AKHIR : SHIFT_KETAT;
       return Math.max(1, Math.min(99, Math.round(pLulus(akhir - shift) * 100)));
@@ -2313,13 +2317,14 @@
       const plPct = PL24_AKHIR.length ? (beatPl / PL24_AKHIR.length) * 100 : 0;
 
       document.getElementById("lbl-skd").textContent = `${curSkd} / 550`;
-      document.getElementById("lbl-skb").textContent = `${curSkb} / 100`;
+      document.getElementById("lbl-skb").textContent = curSkb === 0 ? "0 / 100 (Kosong)" : `${curSkb} / 100`;
       document.getElementById("out-akhir").textContent = akhir.toFixed(2).replace(".", ",");
       document.getElementById("out-skd-pct").textContent = `${skdPct.toFixed(1).replace(".", ",")}%`;
-      document.getElementById("out-pl-pct").textContent = `${plPct.toFixed(0)}%`;
+      document.getElementById("out-pl-pct").textContent = curSkb === 0 ? "Belum SKB" : `${plPct.toFixed(0)}%`;
 
       const simBadge = document.getElementById("sim-badge");
-      if (plPct >= 75) { simBadge.textContent = "Peluang Sangat Kuat"; simBadge.style.color = "#6ee7b7"; }
+      if (curSkb === 0) { simBadge.textContent = "Modal SKD • Kejar SKB"; simBadge.style.color = "#7dd3fc"; }
+      else if (plPct >= 75) { simBadge.textContent = "Peluang Sangat Kuat"; simBadge.style.color = "#6ee7b7"; }
       else if (plPct >= 45) { simBadge.textContent = "Kompetitif"; simBadge.style.color = "#7dd3fc"; }
       else { simBadge.textContent = "Perlu Genjot SKB"; simBadge.style.color = "#fde68a"; }
 
@@ -2328,7 +2333,10 @@
       document.getElementById("donut-pct").textContent = `${skdPct.toFixed(1).replace(".", ",")}%`;
       document.getElementById("donut-lbl").textContent = `SKD ≤ ${curSkd}`;
       document.getElementById("ds-modal").textContent = `Modal SKD: ${sSkd.toFixed(2).replace(".", ",")} / 40 poin`;
-      document.getElementById("ds-modal-sub").textContent = `Dengan target SKB ${curSkb} (${sSkb.toFixed(1).replace(".", ",")} poin), nilai akhir ${akhir.toFixed(2).replace(".", ",")} melampaui ${beatPl} dari ${PL24_AKHIR.length} pemenang P/L 2024.`;
+      const reqSkbAvg = Math.max(0, (73.2 - sSkd) / 0.6);
+      document.getElementById("ds-modal-sub").textContent = curSkb === 0
+        ? `SKB masih kosong (baru modal SKD ${sSkd.toFixed(2).replace(".", ",")} poin). Untuk menyamai rata-rata P/L 2024 (73,2), Anda perlu mengejar SKB minimal ${reqSkbAvg.toFixed(1).replace(".", ",")}.`
+        : `Dengan target SKB ${curSkb} (${sSkb.toFixed(1).replace(".", ",")} poin), nilai akhir ${akhir.toFixed(2).replace(".", ",")} melampaui ${beatPl} dari ${PL24_AKHIR.length} pemenang P/L 2024.`;
 
       renderHistogram();
       renderVisualSuite();
@@ -2579,7 +2587,7 @@
         <text x="${X0}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="middle">30 (Ketat)</text>
         <text x="${mx}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="middle">65 (Sedang)</text>
         <text x="${X1}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="end">100 (Sangat Aman)</text>
-        <text x="${(X0 + X1) / 2}" y="${Y1 + 50}" font-size="13" font-weight="800" class="svg-txt" text-anchor="middle">Skor Peluang Lolos (Dinamis SKD ${curSkd}) &rarr;</text>
+        <text x="${(X0 + X1) / 2}" y="${Y1 + 50}" font-size="13" font-weight="800" class="svg-txt" text-anchor="middle">${curSkb === 0 ? `Skor Peluang Lolos (SKD ${curSkd} &bull; acuan SKB median P/L 2024)` : `Skor Peluang Lolos (Dinamis SKD ${curSkd} + SKB ${curSkb})`} &rarr;</text>
         ${bubbles}
       `;
 
@@ -2630,16 +2638,19 @@
       }).join("");
 
       const ux = xOf(curSkd);
-      const uy = yOf(curSkb);
+      const reqSkbAvg = Math.max(45, Math.min(82, (73.2 - (curSkd / 550) * 40) / 0.6));
+      const isEmptySkb = curSkb === 0;
+      const uy = isEmptySkb ? yOf(reqSkbAvg) : yOf(curSkb);
       const curAkh = (curSkd / 550) * 40 + curSkb * 0.6;
       const sb = document.getElementById("scatter-badge");
-      if (curAkh >= 73.2) { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Di Atas Rata-rata P/L (73,2)`; sb.className = "badge b-high"; }
+      if (isEmptySkb) { sb.textContent = `SKB Kosong • Modal SKD ${curSkd} → Kejar SKB ≥ ${reqSkbAvg.toFixed(1).replace(".", ",")} (Avg P/L)`; sb.className = "badge b-med"; }
+      else if (curAkh >= 73.2) { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Di Atas Rata-rata P/L (73,2)`; sb.className = "badge b-high"; }
       else if (curAkh >= 68.0) { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Zona Bersaing`; sb.className = "badge b-med"; }
       else { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Zona Rawan`; sb.className = "badge b-tight"; }
 
       // Pill "ANDA" ikut mengecil saat zoom agar tidak menutupi titik lain
       const pk = 1 / Math.pow(zLevel, 0.85);
-      const pillW = 132 * pk, pillH = 25 * pk;
+      const pillW = (isEmptySkb ? 196 : 132) * pk, pillH = 25 * pk;
       const youR = 10 / Math.pow(zLevel, 0.7);
       const pillX = Math.min(SX1 - pillW, ux + youR + 6 * pk);
       const pillY = Math.max(SY0 - 14, uy - youR - pillH - 2 * pk);
@@ -2673,11 +2684,12 @@
         ${circles}
 
         <!-- YOU marker -->
+        ${isEmptySkb ? `<line x1="${ux.toFixed(1)}" y1="${SY1}" x2="${ux.toFixed(1)}" y2="${uy.toFixed(1)}" stroke="#0284c7" stroke-width="${(2.6 * pk).toFixed(2)}" stroke-dasharray="5 4" />` : ""}
         <g transform="translate(${ux.toFixed(1)} ${uy.toFixed(1)}) scale(${(youR / 10).toFixed(3)})"><circle class="you-pulse" cx="0" cy="0" r="8" fill="none" stroke="#0284c7" stroke-width="2" /></g>
         <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="${youR.toFixed(1)}" fill="#0284c7" stroke="#ffffff" stroke-width="${(2 * pk).toFixed(2)}" />
         <text x="${ux.toFixed(1)}" y="${(uy + youR * 0.42).toFixed(1)}" font-size="${(youR * 1.25).toFixed(1)}" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none">&#9733;</text>
         <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH.toFixed(1)}" rx="${(6 * pk).toFixed(1)}" fill="#0284c7" style="pointer-events:none" />
-        <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + pillH * 0.66).toFixed(1)}" font-size="${(12 * pk).toFixed(1)}" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none">ANDA (${curSkd} / ${curSkb})</text>
+        <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + pillH * 0.66).toFixed(1)}" font-size="${(12 * pk).toFixed(1)}" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none">${isEmptySkb ? `KEJAR SKB ≥ ${reqSkbAvg.toFixed(1).replace(".", ",")} (SKD ${curSkd})` : `ANDA (${curSkd} / ${curSkb})`}</text>
       `;
 
       svg.querySelectorAll(".scatter-pt").forEach(c => {
@@ -2743,7 +2755,10 @@
     document.getElementById("s-zout").addEventListener("click", () => scatZoom.zoomOut());
     document.getElementById("s-zrst").addEventListener("click", () => scatZoom.reset());
     document.getElementById("s-full").addEventListener("click", () => openChartModal("scat"));
-    document.getElementById("s-fyou").addEventListener("click", () => scatZoom.focus(scX(curSkd), scY(curSkb), 3));
+    document.getElementById("s-fyou").addEventListener("click", () => {
+      const targetY = curSkb > 0 ? scY(curSkb) : scY(Math.max(45, Math.min(82, (73.2 - (curSkd / 550) * 40) / 0.6)));
+      scatZoom.focus(scX(curSkd), targetY, 2.8);
+    });
     document.getElementById("s-fclu").addEventListener("click", () => scatZoom.focus(scX(440), scY(64), 2.4));
 
     document.getElementById("m-zin").addEventListener("click", () => modalZoom.zoomIn());
@@ -3371,15 +3386,30 @@
         <text x="${xOf(v).toFixed(1)}" y="285" font-size="9.5" class="svg-muted" text-anchor="middle">${v}</text>
       `).join("");
 
+      const skbEmpty = st.skbKkp === 0;
+      const sSkd40 = (st.skd / 550) * 40;
       const pYou = st.passPG ? predProb(st.akhirKkp) * 100 : 0;
       const ux = xOf(st.akhirKkp);
       const uy = yOf(pYou);
       const boxX = Math.min(455, Math.max(60, ux - 55));
       const boxY = Math.max(28, uy - 30);
 
-      document.getElementById("siml-curve-lbl").textContent = st.passPG
-        ? `Akhir ${fmtID(st.akhirKkp)} • ${fmtID(pYou, 1)}%`
-        : `Gugur PG (0%)`;
+      document.getElementById("siml-curve-lbl").textContent = !st.passPG
+        ? `Gugur PG (0%)`
+        : (skbEmpty ? `SKB Kosong • Modal ${fmtID(sSkd40)}` : `Akhir ${fmtID(st.akhirKkp)} • ${fmtID(pYou, 1)}%`);
+
+      const targetZoneSvg = skbEmpty && st.passPG ? `
+        <rect x="${xOf(AGG_S1_STATS.min).toFixed(1)}" y="26" width="${(xOf(SIM_TARGETS[1].stats.min + 3) - xOf(AGG_S1_STATS.min)).toFixed(1)}" height="242" fill="#059669" fill-opacity="0.09" />
+        <rect x="78" y="218" width="470" height="36" rx="8" fill="#0284c7" fill-opacity="0.93" />
+        <text x="313" y="233" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">SKB KOSONG (Modal SKD ${st.skd} = ${fmtID(sSkd40)} poin)</text>
+        <text x="313" y="246" font-size="8.6" font-weight="700" fill="#e0f2fe" text-anchor="middle">Kejar SKB min. ${fmtID(Math.max(0, (SIM_TARGETS[0].stats.min - sSkd40) / 0.6), 1)}–${fmtID(Math.max(0, (SIM_TARGETS[1].stats.min - sSkd40) / 0.6), 1)} (Aman ${fmtID(Math.max(0, (SIM_TARGETS[0].stats.min + 3 - sSkd40) / 0.6), 1)}–${fmtID(Math.max(0, (SIM_TARGETS[1].stats.min + 3 - sSkd40) / 0.6), 1)}) agar tembus zona cutoff &rarr;</text>
+      ` : `
+        <circle class="you-pulse" cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="8" fill="none" stroke="${st.passPG ? "#0284c7" : "#dc2626"}" stroke-width="2" />
+        <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="7.5" fill="${st.passPG ? "#0284c7" : "#dc2626"}" stroke="#ffffff" stroke-width="2" />
+        <text x="${ux.toFixed(1)}" y="${(uy + 3.5).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">&#9733;</text>
+        <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="116" height="20" rx="5" fill="${st.passPG ? "#0284c7" : "#dc2626"}" />
+        <text x="${(boxX + 58).toFixed(1)}" y="${(boxY + 13.5).toFixed(1)}" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">ANDA: ${fmtID(st.akhirKkp)} (${fmtID(pYou, 0)}%)</text>
+      `;
 
       probSvg.innerHTML = `
         <line x1="56" y1="268" x2="572" y2="268" class="svg-grid" stroke-width="1.5" />
@@ -3389,11 +3419,7 @@
         ${cutLines}
         <polyline fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" points="${pts.join(" ")}" />
         ${empDots.join("")}
-        <circle class="you-pulse" cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="8" fill="none" stroke="${st.passPG ? "#0284c7" : "#dc2626"}" stroke-width="2" />
-        <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="7.5" fill="${st.passPG ? "#0284c7" : "#dc2626"}" stroke="#ffffff" stroke-width="2" />
-        <text x="${ux.toFixed(1)}" y="${(uy + 3.5).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">&#9733;</text>
-        <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="116" height="20" rx="5" fill="${st.passPG ? "#0284c7" : "#dc2626"}" />
-        <text x="${(boxX + 58).toFixed(1)}" y="${(boxY + 13.5).toFixed(1)}" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">ANDA: ${fmtID(st.akhirKkp)} (${fmtID(pYou, 0)}%)</text>
+        ${targetZoneSvg}
         <text x="16" y="148" font-size="9.5" font-weight="800" class="svg-muted" text-anchor="middle" transform="rotate(-90 16 148)">Peluang Lulus (%)</text>
         <text x="314" y="306" font-size="10" font-weight="800" class="svg-txt" text-anchor="middle">Nilai Akhir Integrasi (40% SKD + 60% SKB) &rarr;</text>
       `;
@@ -3430,22 +3456,30 @@
           sub: `TWK ${st.twk} (PG ≥ 65) • TIU ${st.tiu} (PG ≥ 80) • TKP ${st.tkp} (PG ≥ 166). Satu subtes gagal = gugur otomatis.`,
         },
         {
-          ico: curAkhir >= cutAman ? "✅" : (curAkhir >= cutMin ? "⚠️" : "❌"),
-          title: curAkhir >= cutAman
-            ? `Nilai Akhir (${fmtID(curAkhir)}) ≥ Cutoff Aman (${fmtID(cutAman)})`
-            : (curAkhir >= cutMin
-              ? `Nilai Akhir (${fmtID(curAkhir)}) lolos Cutoff Min (${fmtID(cutMin)}), tapi belum aman margin afirmasi (${fmtID(cutAman)})`
-              : `Nilai Akhir (${fmtID(curAkhir)}) masih di bawah Cutoff 2024 (${fmtID(cutMin)})`),
+          ico: curSkbVal === 0 ? "🎯" : (curAkhir >= cutAman ? "✅" : (curAkhir >= cutMin ? "⚠️" : "❌")),
+          title: curSkbVal === 0
+            ? `SKB Belum Diisi (Baru Modal SKD ${fmtID(curAkhir)}) — Butuh Tambahan ≥ ${fmtID(Math.max(0, cutMin - curAkhir))} Poin Akhir (Aman +${fmtID(Math.max(0, cutAman - curAkhir))})`
+            : (curAkhir >= cutAman
+              ? `Nilai Akhir (${fmtID(curAkhir)}) ≥ Cutoff Aman (${fmtID(cutAman)})`
+              : (curAkhir >= cutMin
+                ? `Nilai Akhir (${fmtID(curAkhir)}) lolos Cutoff Min (${fmtID(cutMin)}), tapi belum aman margin afirmasi (${fmtID(cutAman)})`
+                : `Nilai Akhir (${fmtID(curAkhir)}) masih di bawah Cutoff 2024 (${fmtID(cutMin)})`)),
           sub: `Cutoff 2024: ${fmtID(cutMin)} | Margin antisipasi afirmasi ${t.isKem ? "+6,00 (sertifikat kehutanan +10%)" : "+3,00 (KDKMP/KNMP TPK ≥ 120)"}.`,
         },
         {
-          ico: curSkbVal >= skbAman ? "✅" : (curSkbVal >= skbMin ? "⚠️" : "❌"),
-          title: t.isKem
-            ? `Target SKB CAT Kemenhut: Saat ini ${st.cat} (Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)})`
-            : `Target Komponen SKB KKP: Terbobot ${fmtID(curSkbVal, 1)} (Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)})`,
+          ico: curSkbVal === 0 ? "🎯" : (curSkbVal >= skbAman ? "✅" : (curSkbVal >= skbMin ? "⚠️" : "❌")),
+          title: curSkbVal === 0
+            ? (t.isKem
+              ? `Target SKB CAT Kemenhut yang Harus Dikejar: Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)}`
+              : `Target SKB KKP yang Harus Dikejar: Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)}`)
+            : (t.isKem
+              ? `Target SKB CAT Kemenhut: Saat ini ${st.cat} (Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)})`
+              : `Target Komponen SKB KKP: Terbobot ${fmtID(curSkbVal, 1)} (Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)})`),
           sub: t.isKem
             ? `Full CAT Penyuluhan Kehutanan (tanpa fisik). Tanpa sertifikat +10%, kejar skor CAT ≥ ${fmtID(skbAman, 1)}.`
-            : `Rincian Anda: CAT ${st.cat} (50%) • SJT ${st.sjt} (20%) • IQ ${st.iq} (20%) • Karakter ${st.pot} (10%).`,
+            : (curSkbVal === 0
+              ? `Target aman (${fmtID(skbAman, 1)}): CAT ${fmtID(Math.max(50, skbAman - 3), 0)} (50%) • SJT ${fmtID(Math.min(95, skbAman + 4), 0)} (20%) • IQ ${fmtID(Math.min(95, skbAman + 2), 0)} (20%) • Karakter ${fmtID(Math.min(95, skbAman + 3), 0)} (10%).`
+              : `Rincian Anda: CAT ${st.cat} (50%) • SJT ${st.sjt} (20%) • IQ ${st.iq} (20%) • Karakter ${st.pot} (10%).`),
         },
         {
           ico: pspMatch ? "✅" : (profProdi === "LAIN" ? "⚠️" : "❌"),
@@ -3510,13 +3544,21 @@
       document.getElementById("row-siml-tiu").classList.toggle("pg-fail", st.tiu < 80);
       document.getElementById("row-siml-tkp").classList.toggle("pg-fail", st.tkp < 166);
 
+      const skbEmpty = st.skbKkp === 0;
+      const btnSkb0 = document.getElementById("btn-siml-skb0");
+      const btnSkbAman = document.getElementById("btn-siml-skbaman");
+      const btnSkb75 = document.getElementById("btn-siml-skb75");
+      if (btnSkb0) btnSkb0.classList.toggle("active", skbEmpty);
+      if (btnSkbAman) btnSkbAman.classList.toggle("active", st.cat === 68 && st.sjt === 68 && st.iq === 68 && st.pot === 68);
+      if (btnSkb75) btnSkb75.classList.toggle("active", st.cat === 75 && st.sjt === 75 && st.iq === 75 && st.pot === 75);
+
       const pgEl = document.getElementById("siml-pg-banner");
       const topSt = document.getElementById("siml-top-status");
       if (st.passPG) {
         pgEl.className = "siml-pg-banner siml-pg-ok";
         pgEl.textContent = `✅ Lulus Ambang Batas (PG) SKD 2026 — TWK ${st.twk} (≥65), TIU ${st.tiu} (≥80), TKP ${st.tkp} (≥166).`;
-        topSt.className = "badge b-high";
-        topSt.textContent = `PG Lulus • Akhir ${fmtID(st.akhirKkp)}`;
+        topSt.className = skbEmpty ? "badge b-med" : "badge b-high";
+        topSt.textContent = skbEmpty ? `PG Lulus • SKB Kosong (Mode Target Kejar)` : `PG Lulus • Akhir ${fmtID(st.akhirKkp)}`;
       } else {
         pgEl.className = "siml-pg-banner siml-pg-bad";
         pgEl.textContent = `❌ ${st.failPG.join(" • ")} — Satu subtes gagal PG = otomatis gugur di tahap SKD.`;
@@ -3540,32 +3582,47 @@
       const winP = windowProb(st.akhirKkp);
       document.getElementById("siml-out-skd").textContent = st.skd;
       document.getElementById("siml-out-skd40").textContent = `Modal ${fmtID(sSkd40)} poin (40%)`;
-      document.getElementById("siml-out-skb").textContent = fmtID(st.skbKkp);
-      document.getElementById("siml-out-skb60").textContent = `Skor ${fmtID(sSkb60)} poin (Kemenhut CAT: ${st.skbKem})`;
+      document.getElementById("siml-out-skb").textContent = skbEmpty ? "Kosong (0)" : fmtID(st.skbKkp);
+      document.getElementById("siml-out-skb60").textContent = skbEmpty
+        ? "Belum tes SKB — lihat target yang harus dikejar di bawah"
+        : `Skor ${fmtID(sSkb60)} poin (Kemenhut CAT: ${st.skbKem})`;
       document.getElementById("siml-out-akhir").textContent = fmtID(st.akhirKkp);
-      document.getElementById("siml-out-akhir-kem").textContent = `Nilai Akhir Kemenhut: ${fmtID(st.akhirKem)}`;
-      document.getElementById("siml-out-baseprob").textContent = st.passPG ? `${fmtID(baseP, 1)}%` : "0% (Gugur PG)";
-      document.getElementById("siml-out-baseprob").style.color = st.passPG ? (baseP >= 75 ? "var(--success)" : baseP >= 45 ? "var(--primary)" : "var(--danger)") : "var(--danger)";
-      document.getElementById("siml-out-winprob").textContent = winP.n > 0
-        ? `Pembanding ±1,5: ${fmtID(winP.pct, 0)}% P/L (n=${winP.n})`
-        : "Pembanding ±1,5: di luar rentang sampel 2024";
+      document.getElementById("siml-out-akhir-kem").textContent = skbEmpty
+        ? `Baru modal SKD ${st.skd} (SKB masih kosong)`
+        : `Nilai Akhir Kemenhut: ${fmtID(st.akhirKem)}`;
+      document.getElementById("siml-out-baseprob").textContent = !st.passPG
+        ? "0% (Gugur PG)"
+        : (skbEmpty ? "Belum SKB" : `${fmtID(baseP, 1)}%`);
+      document.getElementById("siml-out-baseprob").style.color = !st.passPG
+        ? "var(--danger)"
+        : (skbEmpty ? "var(--primary)" : (baseP >= 75 ? "var(--success)" : baseP >= 45 ? "var(--primary)" : "var(--danger)"));
+      document.getElementById("siml-out-winprob").textContent = skbEmpty
+        ? "Peluang saat SKB 0: <1% • Kejar SKB min. 57,6–63,3"
+        : (winP.n > 0
+          ? `Pembanding ±1,5: ${fmtID(winP.pct, 0)}% P/L (n=${winP.n})`
+          : "Pembanding ±1,5: di luar rentang sampel 2024");
 
       // 5 Formation Cards
       document.getElementById("siml-cards").innerHTML = SIM_TARGETS.map(t => {
         const akhir = t.isKem ? st.akhirKem : st.akhirKkp;
+        const curSkbForT = t.isKem ? st.skbKem : st.skbKkp;
+        const cardEmpty = curSkbForT === 0;
         const prob = formationProbRange(t, akhir, st.passPG);
-        const bm = probBadgeMeta(prob.mid, st.passPG);
+        const bm = cardEmpty && st.passPG
+          ? { txt: "Target Kejar", cls: "b-med", color: t.color }
+          : probBadgeMeta(prob.mid, st.passPG);
         const cutMin = t.stats.min;
         const cutAman = cutMin + t.afirmMargin;
         const skbMin = clampNum((cutMin - sSkd40) / 0.6, 0, 100);
         const skbAman = clampNum((cutAman - sSkd40) / 0.6, 0, 100);
-        const dash = ((prob.mid / 100) * 188.5).toFixed(1); // r=30 -> C=188.5
+        const gaugeVal = cardEmpty && st.passPG ? skbAman : prob.mid;
+        const dash = ((gaugeVal / 100) * 188.5).toFixed(1); // r=30 -> C=188.5
         const formScore = calcScore(t.item);
 
         // Realistic KKP breakdown for SKB Aman
         const compTxt = t.isKem
-          ? `Full CAT Penyuluhan: target minimal <strong>${fmtID(skbMin, 1)}</strong>, atau <strong>${fmtID(skbAman, 1)}</strong> untuk menutupi +10% sertifikat pesaing.`
-          : `Rekomendasi aman (${fmtID(skbAman, 1)}): rata semua <strong>${fmtID(skbAman, 1)}</strong>, atau kombinasi CAT <strong>${fmtID(Math.max(50, skbAman - 3), 0)}</strong> · SJT <strong>${fmtID(Math.min(95, skbAman + 4), 0)}</strong> · IQ <strong>${fmtID(Math.min(95, skbAman + 2), 0)}</strong> · Karakter <strong>${fmtID(Math.min(95, skbAman + 3), 0)}</strong>.`;
+          ? `Full CAT Penyuluhan: kejar minimal <strong>${fmtID(skbMin, 1)}</strong>, atau <strong>${fmtID(skbAman, 1)}</strong> untuk menutupi +10% sertifikat pesaing.`
+          : `Target kejar aman (${fmtID(skbAman, 1)}): rata semua <strong>${fmtID(skbAman, 1)}</strong>, atau CAT <strong>${fmtID(Math.max(50, skbAman - 3), 0)}</strong> · SJT <strong>${fmtID(Math.min(95, skbAman + 4), 0)}</strong> · IQ <strong>${fmtID(Math.min(95, skbAman + 2), 0)}</strong> · Karakter <strong>${fmtID(Math.min(95, skbAman + 3), 0)}</strong>.`;
 
         return `
           <div class="siml-fcard" style="border-top: 3px solid ${t.color}">
@@ -3577,17 +3634,17 @@
               <span class="badge ${bm.cls}">${bm.txt}</span>
             </div>
             <div class="siml-gauge-row">
-              <svg viewBox="0 0 76 76" width="76" height="76" style="flex-shrink:0" role="img" aria-label="Peluang ${prob.mid}%">
+              <svg viewBox="0 0 76 76" width="76" height="76" style="flex-shrink:0" role="img" aria-label="${cardEmpty && st.passPG ? `Target SKB Aman ${fmtID(skbAman, 1)}` : `Peluang ${prob.mid}%`}">
                 <circle cx="38" cy="38" r="30" fill="none" class="svg-ring-bg" stroke-width="8" />
                 <circle cx="38" cy="38" r="30" fill="none" stroke="${bm.color}" stroke-width="8"
                   stroke-dasharray="${dash} 188.5" stroke-linecap="round" transform="rotate(-90 38 38)" />
-                <text x="38" y="36" font-size="13.5" font-weight="800" class="svg-txt" text-anchor="middle">${st.passPG ? `${prob.mid}%` : "0%"}</text>
-                <text x="38" y="48" font-size="7.5" font-weight="700" class="svg-muted" text-anchor="middle">${st.passPG ? `${prob.lo}–${prob.hi}%` : "Gugur PG"}</text>
+                <text x="38" y="36" font-size="${cardEmpty && st.passPG ? "12" : "13.5"}" font-weight="800" class="svg-txt" text-anchor="middle">${!st.passPG ? "0%" : (cardEmpty ? `≥${fmtID(skbAman, 1)}` : `${prob.mid}%`)}</text>
+                <text x="38" y="48" font-size="7.3" font-weight="700" class="svg-muted" text-anchor="middle">${!st.passPG ? "Gugur PG" : (cardEmpty ? "SKB Aman" : `${prob.lo}–${prob.hi}%`)}</text>
               </svg>
               <div class="siml-metrics">
                 <div class="siml-mitem"><span>Cutoff / Med / Avg</span><strong>${fmtID(cutMin, 1)} / ${fmtID(t.stats.med, 1)} / ${fmtID(t.stats.mean, 1)}</strong></div>
-                <div class="siml-mitem"><span>Nilai Akhir Anda</span><strong>${fmtID(akhir)}</strong></div>
-                <div class="siml-mitem"><span>SKB Minimum</span><strong>${fmtID(skbMin, 1)}</strong></div>
+                <div class="siml-mitem"><span>${cardEmpty ? "Status Saat Ini" : "Nilai Akhir Anda"}</span><strong>${cardEmpty ? `SKB Kosong (${st.passPG ? `${prob.mid}%` : "0%"})` : fmtID(akhir)}</strong></div>
+                <div class="siml-mitem"><span>SKB Wajib Min</span><strong>${fmtID(skbMin, 1)}</strong></div>
                 <div class="siml-mitem"><span>SKB Aman (+${fmtID(t.afirmMargin, 0)})</span><strong style="color:${t.color}">${fmtID(skbAman, 1)}</strong></div>
               </div>
             </div>
@@ -3608,13 +3665,19 @@
           : (t.isKem
             ? `CAT Penyuluhan ≥ <strong>${fmtID(Math.max(0, reqSkb), 1)}</strong> (atau +10% sertifikat)`
             : `Rata <strong>${fmtID(Math.max(0, reqSkb), 1)}</strong> (CAT ${fmtID(Math.max(0, reqSkb - 2), 0)} · SJT ${fmtID(Math.min(100, reqSkb + 3), 0)} · IQ ${fmtID(Math.min(100, reqSkb + 1), 0)} · Kar ${fmtID(Math.min(100, reqSkb + 2), 0)})`);
+        const statusCls = !st.passPG ? "b-hard" : (curSkbForT === 0 ? "b-med" : (ok ? "b-high" : "b-tight"));
+        const statusTxt = !st.passPG
+          ? "Gugur PG"
+          : (curSkbForT === 0
+            ? (reqSkb > 100 ? "Butuh Naik SKD" : `Kejar ≥ ${fmtID(Math.max(0, reqSkb), 1)}`)
+            : (ok ? `Tercapai (${fmtID(curSkbForT, 1)})` : `Kurang ${fmtID(Math.max(0, reqSkb - curSkbForT), 1)} poin`));
         return `
           <tr>
             <td><strong>${t.label}</strong><span class="unit-sub">${t.item.kuota} kursi${t.thin ? " • estimasi, data tipis" : ""}</span></td>
             <td class="num">${fmtID(reqAkhir)}</td>
             <td class="num">${reqSkb > 100 ? "&gt; 100" : fmtID(Math.max(0, reqSkb), 2)}</td>
             <td>${compStr}</td>
-            <td><span class="badge ${ok ? "b-high" : "b-tight"}">${!st.passPG ? "Gugur PG" : (ok ? `Tercapai (${fmtID(curSkbForT, 1)})` : `Kurang ${fmtID(Math.max(0, reqSkb - curSkbForT), 1)} poin`)}</span></td>
+            <td><span class="badge ${statusCls}">${statusTxt}</span></td>
           </tr>
         `;
       }).join("");
@@ -3624,8 +3687,20 @@
       const base24Prob = predProb(base24Akhir) * 100;
       const curSimProb = st.passPG ? predProb(st.akhirKkp) * 100 : 0;
 
+      const h3El = document.getElementById("siml-twk-h3");
+      const h5El = document.getElementById("siml-twk-h5");
+      if (h3El) h3El.textContent = skbEmpty ? "Modal SKD" : "Akhir Baru";
+      if (h5El) h5El.textContent = skbEmpty ? "Target SKB Min (Inspektur)" : "Peluang Dasar";
+
       const recBox = document.getElementById("siml-twk-rec");
-      if (st.skd <= 441 || !st.passPG) {
+      if (skbEmpty) {
+        const minInsp = Math.max(0, (SIM_TARGETS[0].stats.min - (441 / 550) * 40) / 0.6);
+        const amanInsp = Math.max(0, (SIM_TARGETS[0].stats.min + 3 - (441 / 550) * 40) / 0.6);
+        const minPk = Math.max(0, (SIM_TARGETS[1].stats.min - (441 / 550) * 40) / 0.6);
+        const amanPk = Math.max(0, (SIM_TARGETS[1].stats.min + 3 - (441 / 550) * 40) / 0.6);
+        recBox.innerHTML = `<strong>Rekomendasi Otomatis: PAKAI NILAI SKD 2024 (441).</strong><br>
+          Dengan modal SKD 441 (<strong>32,07</strong> poin), target SKB yang harus Anda kejar hanya <strong>${fmtID(minInsp, 1)}–${fmtID(minPk, 1)}</strong> (atau <strong>${fmtID(amanInsp, 1)}–${fmtID(amanPk, 1)}</strong> untuk aman dari afirmasi). Tes ulang untuk naik TWK +15 hanya menghemat <strong>1,82 poin SKB</strong>, sedangkan risiko kehilangan SKD 441 (TIU 155 &amp; TKP 201) atau gugur PG jauh lebih besar.`;
+      } else if (st.skd <= 441 || !st.passPG) {
         recBox.innerHTML = `<strong>Rekomendasi Otomatis: PAKAI NILAI SKD 2024 (441).</strong><br>
           Dengan SKB ${fmtID(st.skbKkp, 1)}, SKD 2024 (441) memberi Nilai Akhir <strong>${fmtID(base24Akhir)}</strong> (peluang dasar <strong>${fmtID(base24Prob, 1)}%</strong>). Tes ulang berisiko menurunkan TIU (155) / TKP (201) yang sudah jauh di atas rata-rata pemenang 2024, bahkan risiko gugur PG — dan begitu ikut SKD 2026, nilai 441 otomatis hangus.`;
       } else {
@@ -3642,17 +3717,19 @@
       document.getElementById("siml-twk-tbody").innerHTML = deltas.map(d => {
         const twkNew = 85 + d;
         const skdNew = 441 + d;
-        const akhNew = (skdNew / 550) * 40 + st.skbKkp * 0.6;
+        const modalNew = (skdNew / 550) * 40;
+        const akhNew = modalNew + st.skbKkp * 0.6;
         const skbHemat = ((d / 550) * 40) / 0.6;
         const pNew = predProb(akhNew) * 100;
         const dp = pNew - base24Prob;
+        const reqSkbInsp = Math.max(0, (SIM_TARGETS[0].stats.min - modalNew) / 0.6);
         return `
           <tr class="${d === 0 ? "row-you" : ""}">
             <td><strong>${d === 0 ? "Baseline 2024 (TWK 85)" : `TWK 85 &rarr; ${twkNew} (+${d})`}</strong></td>
             <td class="num">${skdNew}</td>
             <td class="num">${fmtID(akhNew)}</td>
             <td class="num">${d === 0 ? "0,00" : `-${fmtID(skbHemat)} poin`}</td>
-            <td class="num">${fmtID(pNew, 1)}% ${d > 0 ? `<span style="color:var(--success); font-size:0.74rem">(+${fmtID(dp, 1)}%)</span>` : ""}</td>
+            <td class="num">${skbEmpty ? `<strong>${fmtID(reqSkbInsp, 1)}</strong>` : `${fmtID(pNew, 1)}% ${d > 0 ? `<span style="color:var(--success); font-size:0.74rem">(+${fmtID(dp, 1)}%)</span>` : ""}`}</td>
           </tr>
         `;
       }).join("");
@@ -3687,6 +3764,10 @@
     document.getElementById("btn-siml-twk100").addEventListener("click", () => {
       elUse24.checked = false;
       elTwk.value = 100; elTiu.value = 155; elTkp.value = 201;
+      renderSimulatorKelulusan();
+    });
+    document.getElementById("btn-siml-skbaman").addEventListener("click", () => {
+      elCat.value = 68; elSjt.value = 68; elIq.value = 68; elPot.value = 68;
       renderSimulatorKelulusan();
     });
     document.getElementById("btn-siml-skb75").addEventListener("click", () => {
@@ -3741,7 +3822,7 @@
     updateSim = function(skipBackSync = false) {
       origUpdateSim();
       const sbChip = document.getElementById("sb-score-val");
-      if (sbChip) sbChip.textContent = `${curSkd} • ${document.getElementById("out-akhir").textContent}`;
+      if (sbChip) sbChip.textContent = curSkb === 0 ? `${curSkd} • SKB Kosong` : `${curSkd} • ${document.getElementById("out-akhir").textContent}`;
       if (!skipBackSync && !syncingSim) {
         syncingSim = true;
         // Adjust TWK smoothly to reflect Hero SKD change while keeping TIU/TKP clamped
