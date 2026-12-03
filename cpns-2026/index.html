@@ -575,8 +575,7 @@
     .st-card .st-s { font-size: 0.78rem; color: var(--text-2); }
 
     /* Visual Analytics Suite */
-    .viz-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; margin-bottom: 20px; }
-    @media (max-width: 960px) { .viz-grid { grid-template-columns: 1fr; } }
+    .viz-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px; }
     .viz-box { position: relative; }
     .viz-tip {
       position: fixed;
@@ -656,6 +655,26 @@
       touch-action: none;
     }
     .viz-stage.panning { cursor: grabbing; }
+    .viz-stage line { vector-effect: non-scaling-stroke; }
+    .viz-stage:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .viz-stage { position: relative; }
+    .z-badge {
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .z-badge.show { opacity: 1; }
     .viz-hint { font-size: 0.72rem; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .svg-pill-bg { fill: var(--surface); stroke: var(--border); }
 
@@ -877,6 +896,176 @@
       .sb-overlay.open { display: block; }
       .app-main .container { padding: 16px 14px 60px; }
     }
+
+    /* Simulator Kelulusan Module */
+    .siml-grid-2 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .siml-grid-2 { grid-template-columns: minmax(0, 1fr); } }
+    .siml-grid-2 > *, #simulator-lulus .card, #simulator-lulus .table-wrap, #simulator-lulus .viz-stage { min-width: 0; max-width: 100%; }
+    #simulator-lulus select { max-width: 100%; }
+    #simulator-lulus .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #viz-prob-curve { width: 100%; max-width: 100%; height: auto; aspect-ratio: 600 / 320; display: block; }
+    .siml-ctrl-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .siml-ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .siml-ctrl-head h3 { margin: 0; font-size: 0.92rem; font-weight: 800; }
+    .siml-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .siml-toggle input { accent-color: var(--primary); cursor: pointer; }
+    .siml-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+    @media (max-width: 560px) { .siml-sliders { grid-template-columns: 1fr; } }
+    .siml-srow label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 3px;
+    }
+    .siml-srow input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .siml-srow.pg-fail label { color: var(--danger); }
+    .siml-srow.pg-fail input[type="range"] { accent-color: var(--danger); }
+    .siml-pg-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .siml-pg-ok { background: var(--success-soft); color: var(--success); border-color: rgba(5,150,105,0.28); }
+    .siml-pg-bad { background: var(--danger-soft); color: var(--danger); border-color: rgba(220,38,38,0.32); }
+    .siml-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .siml-profile-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+    .siml-profile-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text-2);
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    .siml-profile-bar select {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      max-width: 100%;
+    }
+    .siml-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .siml-stat .sl-l { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .siml-stat .sl-v { font-size: 1.22rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .siml-stat .sl-s { font-size: 0.74rem; color: var(--muted); }
+
+    .siml-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 440px) {
+      .siml-cards { grid-template-columns: 1fr; }
+      .siml-gauge-row { flex-direction: column; align-items: stretch; }
+      .siml-gauge-row svg { align-self: center; }
+    }
+    .siml-fcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .siml-fhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .siml-ftitle { font-weight: 800; font-size: 0.92rem; line-height: 1.3; }
+    .siml-fsub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .siml-gauge-row { display: flex; align-items: center; gap: 14px; }
+    .siml-metrics { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.77rem; }
+    .siml-mitem { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+    .siml-mitem span { display: block; font-size: 0.67rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .siml-mitem strong { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .siml-comp-line {
+      font-size: 0.76rem;
+      color: var(--text-2);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px dashed var(--border);
+    }
+    .siml-rec-box {
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--text);
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .chk-list { display: flex; flex-direction: column; gap: 8px; }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .chk-ico { font-size: 1rem; line-height: 1.3; flex-shrink: 0; }
+    .chk-item strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .chk-item span { color: var(--muted); font-size: 0.77rem; }
+    .chk-item input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -918,6 +1107,10 @@
         <button type="button" class="sb-item" data-view="pemetaan-2024">
           <span class="sb-item-l"><span>🎯</span><span>Pemetaan 2024</span></span>
           <span class="sb-tag">S1–3</span>
+        </button>
+        <button type="button" class="sb-item" data-view="simulator-lulus">
+          <span class="sb-item-l"><span>🎓</span><span>Simulator Kelulusan</span></span>
+          <span class="sb-tag">Baru</span>
         </button>
       </div>
 
@@ -968,7 +1161,7 @@
           </div>
           <div class="sim-row">
             <label for="sl-skb"><span>Target SKB (60%)</span><strong id="lbl-skb">75 / 100</strong></label>
-            <input id="sl-skb" type="range" min="40" max="95" value="75" />
+            <input id="sl-skb" type="range" min="0" max="100" value="75" />
           </div>
           <div class="sim-out">
             <div>
@@ -996,14 +1189,14 @@
         <div class="k-sub">9 unit kerja (170 kursi KKP + 2 kursi Kemenhut BKSDA Wil. II)</div>
       </div>
       <div class="kpi">
-        <div class="k-label">Peluang Tertinggi (#1)</div>
+        <div class="k-label">Kuota Terbesar (#1)</div>
         <div class="k-val">99 Kursi</div>
-        <div class="k-sub">KKP Inspektur Mutu Pusat • Median SKD P/L 2024 = 440</div>
+        <div class="k-sub">KKP Inspektur Mutu Pusat • Median SKD P/L 2024 = <span data-med-skd="INSPEKTUR MUTU HASIL PERIKANAN AHLI PERTAMA">440</span></div>
       </div>
       <div class="kpi">
         <div class="k-label">Terbaik di Sumatera (#3)</div>
         <div class="k-val">5 Kursi</div>
-        <div class="k-sub">KKP Balai PRL Padang • Median SKD P/L 2024 = 434</div>
+        <div class="k-sub">KKP Balai PRL Padang • Median SKD P/L 2024 = <span data-med-skd="PENATA KELOLA KELAUTAN DAN PERIKANAN">434</span></div>
       </div>
       <div class="kpi">
         <div class="k-label">Terdekat Domisili (#5)</div>
@@ -1039,6 +1232,11 @@
         <div class="hub-title">Pemetaan 2024 &amp; Afirmasi</div>
         <div class="hub-desc">Sesi 1 KKP (99 S-1/D-IV + nama &gt;441), Sesi 2 Kemenhut, Sesi 3 KDKMP/KNMP.</div>
       </div>
+      <div class="hub-card" data-jump="simulator-lulus" style="border-color: var(--primary);">
+        <div class="hub-top"><span>Modul 6 • Baru</span><span>Buka &rarr;</span></div>
+        <div class="hub-title">Simulator Kelulusan</div>
+        <div class="hub-desc">SKB minimum/aman, skenario naik TWK, kurva peluang logistik 2024, mode terbalik &amp; checklist syarat.</div>
+      </div>
     </section>
 
     <!-- Peta Visual Interaktif (Kuadran 5 Pilihan + Scatter 2024 + Profil Subtes) -->
@@ -1063,11 +1261,12 @@
               <button type="button" class="z-btn" id="q-full">&#x26F6; Perbesar</button>
             </div>
           </div>
-          <div class="viz-stage" id="stage-quad">
-            <svg id="viz-quadrant" viewBox="0 0 600 350" width="100%" style="display:block; min-height:310px;" role="img" aria-label="Kuadran Matriks Keputusan 5 Pilihan"></svg>
+          <div class="viz-stage" id="stage-quad" tabindex="0" aria-label="Area grafik kuadran, gunakan + dan - untuk zoom, panah untuk geser">
+            <span class="z-badge" id="q-zbadge">100%</span>
+            <svg id="viz-quadrant" viewBox="0 0 960 420" width="100%" style="display:block;" role="img" aria-label="Kuadran Matriks Keputusan 5 Pilihan"></svg>
           </div>
           <div class="viz-hint">
-            <span>Scroll mouse untuk zoom &bull; Klik &amp; geser (drag) untuk pindah area</span>
+            <span>Scroll / pinch untuk zoom &bull; Klik dua kali = zoom 2&times; &bull; Drag untuk geser &bull; Tombol + &minus; 0 &amp; panah di keyboard</span>
             <span>Klik gelembung &rarr; Detail 2024</span>
           </div>
         </div>
@@ -1075,7 +1274,7 @@
         <div class="card viz-box" style="margin-bottom:0">
           <div class="card-head" style="margin-bottom:10px">
             <div>
-              <h2>Peta Sebaran SKD &times; SKB 2024 (99 Peserta S-1/D-IV)</h2>
+              <h2>Peta Sebaran SKD &times; SKB 2024 (97 Peserta Hadir S-1/D-IV)</h2>
               <p class="desc">Zoom ke area padat (420–460) untuk melihat tiap peserta &amp; posisi <strong>&#9733; ANDA</strong>.</p>
             </div>
             <span class="badge b-med" id="scatter-badge">Zona Lulus</span>
@@ -1090,6 +1289,8 @@
                 <option value="ANALIS PASAR">Analis Pasar (14)</option>
               </select>
               <button type="button" class="z-btn" id="sc-labels">Label Skor: Auto</button>
+              <button type="button" class="z-btn" id="s-fyou">&#127919; Fokus Posisi Anda</button>
+              <button type="button" class="z-btn" id="s-fclu">Klaster 420–460</button>
             </div>
             <div class="viz-ctrl-group">
               <button type="button" class="z-btn" id="s-zin">+ Zoom</button>
@@ -1105,11 +1306,12 @@
             <span><span class="leg-dot" style="background:#0284c7"></span>&#9733; Posisi Anda</span>
             <span><span class="leg-dot" style="background:#0d9488"></span>Garis Rata-rata P/L (Akhir 73,2)</span>
           </div>
-          <div class="viz-stage" id="stage-scat">
-            <svg id="viz-scatter" viewBox="0 0 640 340" width="100%" style="display:block; min-height:310px;" role="img" aria-label="Scatter Plot SKD vs SKB 2024"></svg>
+          <div class="viz-stage" id="stage-scat" tabindex="0" aria-label="Area grafik sebaran, gunakan + dan - untuk zoom, panah untuk geser">
+            <span class="z-badge" id="s-zbadge">100%</span>
+            <svg id="viz-scatter" viewBox="0 0 960 420" width="100%" style="display:block;" role="img" aria-label="Scatter Plot SKD vs SKB 2024"></svg>
           </div>
           <div class="viz-hint">
-            <span>Scroll untuk zoom ke klaster padat &bull; Drag untuk geser</span>
+            <span>Scroll / pinch untuk zoom ke klaster padat &bull; Klik dua kali = zoom 2&times; (Shift = keluar) &bull; Drag untuk geser</span>
             <span>Label otomatis muncul saat zoom &ge; 150%</span>
           </div>
         </div>
@@ -1213,21 +1415,21 @@
               <span class="rec-title">1. KKP — Inspektur Mutu Hasil Perikanan (Jakarta / Pusat)</span>
               <span class="badge b-high">Peluang #1 • 99 Kursi</span>
             </div>
-            <p class="rec-body">Kuota raksasa (~297 masuk SKB). Median SKD pemenang 2024 = <strong>440</strong> (0 TL punya SKD &gt; 441). <span class="click-hint">Buka riset 2024 &rarr;</span></p>
+            <p class="rec-body">Kuota raksasa (~297 masuk SKB). Median SKD pemenang 2024 = <strong data-med-skd="INSPEKTUR MUTU HASIL PERIKANAN AHLI PERTAMA">440</strong> (0 TL punya SKD &gt; 441). <span class="click-hint">Buka riset 2024 &rarr;</span></p>
           </div>
           <div class="rec-item top" data-rec="1">
             <div class="rec-head">
               <span class="rec-title">2. KKP — Penata Kelola KP (Jakarta / Pusat — 5 Dit. PRL)</span>
               <span class="badge b-high">Peluang #2 • 6–19 Kursi/Dit.</span>
             </div>
-            <p class="rec-body">Pilih Direktorat <strong>19 kursi</strong> (Kolom Perairan / Pengendalian PRL). Median SKD pemenang 2024 = <strong>434</strong>. <span class="click-hint">Buka riset 2024 &rarr;</span></p>
+            <p class="rec-body">Pilih Direktorat <strong>19 kursi</strong> (Kolom Perairan / Pengendalian PRL). Median SKD pemenang 2024 = <strong data-med-skd="PENATA KELOLA KELAUTAN DAN PERIKANAN">434</strong>. <span class="click-hint">Buka riset 2024 &rarr;</span></p>
           </div>
           <div class="rec-item top" data-rec="2">
             <div class="rec-head">
               <span class="rec-title">3. KKP — Penata Kelola KP (Balai PRL Padang)</span>
               <span class="badge b-high">Terbaik Sumatera • 5 Kursi</span>
             </div>
-            <p class="rec-body">Pilihan Sumatera paling aman (5 kursi), dekat Jambi, tanpa wajib ANKAPIN. Median SKD P/L 2024 = <strong>434</strong>. <span class="click-hint">Buka riset 2024 &rarr;</span></p>
+            <p class="rec-body">Pilihan Sumatera paling aman (5 kursi), dekat Jambi, tanpa wajib ANKAPIN. Median SKD P/L 2024 = <strong data-med-skd="PENATA KELOLA KELAUTAN DAN PERIKANAN">434</strong>. <span class="click-hint">Buka riset 2024 &rarr;</span></p>
           </div>
           <div class="rec-item" data-rec="3">
             <div class="rec-head">
@@ -1622,6 +1824,236 @@
         </div>
       </div>
     </div>
+
+    <!-- Modul 6: Simulator Kelulusan -->
+    <section id="simulator-lulus" data-sec="simulator-lulus">
+      <!-- Panel Input Utama -->
+      <div class="card" style="border-top: 4px solid var(--primary);">
+        <div class="card-head">
+          <div>
+            <h2>Simulator Kelulusan CPNS 2026 (Berbasis Data 2024)</h2>
+            <p class="desc">Hitung kebutuhan SKB minimum &amp; aman, peluang lulus empiris (regresi logistik <code>all2024</code>), skenario tes ulang TWK, mode terbalik target peluang, dan checklist syarat lolos.</p>
+          </div>
+          <span class="badge b-high" id="siml-top-status">Siap Simulasi</span>
+        </div>
+
+        <div class="siml-profile-bar" aria-label="Profil Peserta">
+          <label for="siml-prof-prodi">Prodi:
+            <select id="siml-prof-prodi">
+              <option value="PSP" selected>S-1 Pemanfaatan Sumber Daya Perikanan (PSP)</option>
+              <option value="TANGKAP">S-1 Perikanan Tangkap</option>
+              <option value="LAIN">Prodi Lain (Cek Manual)</option>
+            </select>
+          </label>
+          <label for="siml-prof-dom">Domisili:
+            <select id="siml-prof-dom">
+              <option value="JAMBI" selected>Jambi</option>
+              <option value="PADANG">Padang / Sumbar</option>
+              <option value="PUSAT">Jabodetabek / Pusat</option>
+              <option value="LAIN">Luar Wilayah</option>
+            </select>
+          </label>
+          <span style="color:var(--muted); font-weight:600;">Afirmasi peserta: <strong>Tidak ada</strong> (afirmasi pesaing dihitung sebagai margin aman)</span>
+        </div>
+
+        <div class="siml-grid-2">
+          <!-- Input SKD per Subtes -->
+          <div class="siml-ctrl-box">
+            <div class="siml-ctrl-head">
+              <h3>1. Nilai SKD per Subtes (Bobot 40%)</h3>
+              <label class="siml-toggle">
+                <input type="checkbox" id="siml-use2024" checked />
+                <span>Pakai SKD 2024 (441)</span>
+              </label>
+            </div>
+            <div class="siml-sliders">
+              <div class="siml-srow" id="row-siml-twk">
+                <label for="siml-twk"><span>TWK (PG &ge; 65)</span><strong id="v-siml-twk">85 / 150</strong></label>
+                <input id="siml-twk" type="range" min="50" max="150" step="5" value="85" />
+              </div>
+              <div class="siml-srow" id="row-siml-tiu">
+                <label for="siml-tiu"><span>TIU (PG &ge; 80)</span><strong id="v-siml-tiu">155 / 175</strong></label>
+                <input id="siml-tiu" type="range" min="60" max="175" step="5" value="155" />
+              </div>
+              <div class="siml-srow" id="row-siml-tkp">
+                <label for="siml-tkp"><span>TKP (PG &ge; 166)</span><strong id="v-siml-tkp">201 / 225</strong></label>
+                <input id="siml-tkp" type="range" min="140" max="225" step="1" value="201" />
+              </div>
+              <div class="siml-srow">
+                <label><span>Pembanding Avg P/L 2024</span><span>TWK 100,3 · TIU 144,4 · TKP 193,7</span></label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                  <button type="button" class="z-btn" id="btn-siml-reset24">Reset 441 (2024)</button>
+                  <button type="button" class="z-btn" id="btn-siml-twk100">Simulasi TWK 100</button>
+                </div>
+              </div>
+            </div>
+            <div class="siml-pg-banner siml-pg-ok" id="siml-pg-banner">✅ Lulus Ambang Batas (PG) SKD 2026 (TWK &ge; 65, TIU &ge; 80, TKP &ge; 166).</div>
+          </div>
+
+          <!-- Input SKB per Komponen + Mode Terbalik -->
+          <div class="siml-ctrl-box">
+            <div class="siml-ctrl-head">
+              <h3>2. Nilai SKB per Komponen (Bobot 60%)</h3>
+              <div class="viz-ctrl-group">
+                <button type="button" class="z-btn" id="btn-siml-skb75">Set Rata 75</button>
+                <button type="button" class="z-btn" id="btn-siml-skb0">Uji SKB 0</button>
+              </div>
+            </div>
+            <div class="siml-sliders">
+              <div class="siml-srow">
+                <label for="siml-cat"><span>CAT BKN (KKP 50% / Kemenhut 100%)</span><strong id="v-siml-cat">75</strong></label>
+                <input id="siml-cat" type="range" min="0" max="100" step="1" value="75" />
+              </div>
+              <div class="siml-srow">
+                <label for="siml-sjt"><span>SJT Online (KKP 20%)</span><strong id="v-siml-sjt">75</strong></label>
+                <input id="siml-sjt" type="range" min="0" max="100" step="1" value="75" />
+              </div>
+              <div class="siml-srow">
+                <label for="siml-iq"><span>Tes IQ Online (KKP 20%)</span><strong id="v-siml-iq">75</strong></label>
+                <input id="siml-iq" type="range" min="0" max="100" step="1" value="75" />
+              </div>
+              <div class="siml-srow">
+                <label for="siml-pot"><span>Potensi &amp; Karakter (KKP 10%)</span><strong id="v-siml-pot">75</strong></label>
+                <input id="siml-pot" type="range" min="0" max="100" step="1" value="75" />
+              </div>
+            </div>
+            <div class="siml-srow" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+              <label for="siml-target-prob"><span>Mode Terbalik — Target Peluang Lulus (%)</span><strong id="v-siml-target-prob" style="color:var(--primary)">80%</strong></label>
+              <input id="siml-target-prob" type="range" min="50" max="95" step="5" value="80" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Nilai Live -->
+        <div class="siml-summary-bar">
+          <div class="siml-stat">
+            <div class="sl-l">Total SKD (40%)</div>
+            <div class="sl-v" id="siml-out-skd">441</div>
+            <div class="sl-s" id="siml-out-skd40">Modal 32,07 poin</div>
+          </div>
+          <div class="siml-stat">
+            <div class="sl-l">SKB KKP Terbobot (60%)</div>
+            <div class="sl-v" id="siml-out-skb">75,00</div>
+            <div class="sl-s" id="siml-out-skb60">Skor 45,00 poin (Kemenhut CAT: 75)</div>
+          </div>
+          <div class="siml-stat">
+            <div class="sl-l">Nilai Akhir (KKP)</div>
+            <div class="sl-v" id="siml-out-akhir" style="color:var(--primary)">77,07</div>
+            <div class="sl-s" id="siml-out-akhir-kem">Nilai Akhir Kemenhut: 77,07</div>
+          </div>
+          <div class="siml-stat">
+            <div class="sl-l">Peluang Empiris Dasar</div>
+            <div class="sl-v" id="siml-out-baseprob" style="color:var(--success)">86,2%</div>
+            <div class="sl-s" id="siml-out-winprob">Pembanding &plusmn;1,5: 100%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Kartu Formasi Pilihan Final -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Estimasi Kelulusan &amp; Kebutuhan SKB — 5 Formasi Pilihan Final</h2>
+            <p class="desc">Cutoff diambil langsung dari <code>window.DEEP_DATA</code> (P/L terendah 2024). SKB Aman menambahkan margin afirmasi (+3,00 KKP untuk KDKMP/KNMP; +6,00 Kemenhut untuk sertifikat kehutanan).</p>
+          </div>
+          <span class="badge b-med" id="siml-logreg-meta">LogReg 255 peserta 2024</span>
+        </div>
+        <div class="siml-cards" id="siml-cards"></div>
+        <p class="note-foot">
+          <strong>Catatan Penting:</strong> Persentase peluang adalah <strong>estimasi historis</strong> berbasis regresi logistik pada <code>all2024</code> (255 peserta P/L &amp; TL), pembanding empiris rentang &plusmn;1,5 poin, dan koreksi rasio kuota 2026 &divide; jumlah P/L 2024 — <strong>bukan jaminan kelulusan</strong>. Jabatan tanpa sampel 2024 spesifik menggunakan agregat S-1/D-IV dan diberi label <em>"estimasi, data tipis / tidak ada data 2024"</em>.
+        </p>
+      </div>
+
+      <!-- Mode Terbalik -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Mode Terbalik: Target SKB untuk Mencapai Peluang <span id="siml-rev-hdr" style="color:var(--primary)">80%</span></h2>
+            <p class="desc">Otomatis membalik kurva peluang logistik + koreksi kuota untuk menghitung nilai SKB minimum &amp; target per komponen di tiap formasi.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Formasi Pilihan</th>
+                <th class="num">Nilai Akhir Target</th>
+                <th class="num">SKB Minimum Dibutuhkan</th>
+                <th>Rincian Target Komponen (CAT / SJT / IQ / Karakter)</th>
+                <th>Status dengan SKB Saat Ini</th>
+              </tr>
+            </thead>
+            <tbody id="siml-rev-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kurva Peluang (SVG + Zoom) & Skenario TWK -->
+      <div class="siml-grid-2">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head" style="margin-bottom:10px">
+            <div>
+              <h2>Kurva Peluang Lulus (Regresi Logistik 2024)</h2>
+              <p class="desc">Sumbu X = Nilai Akhir (60–85), Sumbu Y = Peluang Lulus (%). Scroll untuk zoom &amp; drag untuk geser.</p>
+            </div>
+          </div>
+          <div class="viz-toolbar">
+            <div class="viz-ctrl-group">
+              <button type="button" class="z-btn" id="p-zin">+ Zoom</button>
+              <button type="button" class="z-btn" id="p-zout">&minus;</button>
+              <span class="z-pct" id="p-zpct">100%</span>
+              <button type="button" class="z-btn" id="p-zrst">Reset</button>
+            </div>
+            <span class="badge b-med" id="siml-curve-lbl">Akhir 77,07</span>
+          </div>
+          <div class="viz-stage" id="stage-prob">
+            <svg id="viz-prob-curve" viewBox="0 0 600 320" width="100%" role="img" aria-label="Kurva Peluang Kelulusan Logistik 2024"></svg>
+          </div>
+          <div class="viz-hint">
+            <span>Garis putus-putus = Cutoff P/L 2024 tiap jabatan &bull; Titik = empiris <code>all2024</code></span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head" style="margin-bottom:10px">
+            <div>
+              <h2>Skenario Kenaikan TWK &amp; Keputusan Tes Ulang SKD</h2>
+              <p class="desc">Dampak kenaikan TWK (+5 s.d. +40 dari baseline TWK 85 / SKD 441) terhadap pengurangan target SKB &amp; kenaikan peluang.</p>
+            </div>
+          </div>
+          <div class="siml-rec-box" id="siml-twk-rec"></div>
+          <div class="table-wrap" style="max-height:285px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Skenario TWK</th>
+                  <th class="num">SKD Baru</th>
+                  <th class="num">Akhir Baru</th>
+                  <th class="num">Hemat SKB</th>
+                  <th class="num">Peluang Dasar</th>
+                </tr>
+              </thead>
+              <tbody id="siml-twk-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist Syarat Lolos -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Checklist "Yang Dibutuhkan untuk Lolos"</h2>
+            <p class="desc">Status otomatis (&#9989; / &#9888;&#65039; / &#10060;) dari simulasi Anda + checklist persiapan dokumen &amp; perangkat (tersimpan otomatis di browser).</p>
+          </div>
+          <div class="filter-group">
+            <label for="siml-chk-formasi">Formasi Target Checklist</label>
+            <select id="siml-chk-formasi" class="viz-select"></select>
+          </div>
+        </div>
+        <div class="chk-list" id="siml-checklist"></div>
+      </div>
+    </section>
       </div>
     </main>
   </div>
@@ -1640,11 +2072,12 @@
         </div>
       </div>
       <div class="cm-body">
-        <div class="viz-stage" id="stage-modal">
-          <svg id="viz-modal-svg" viewBox="0 0 640 340" role="img" aria-label="Grafik Layar Penuh"></svg>
+        <div class="viz-stage" id="stage-modal" tabindex="0">
+          <span class="z-badge" id="m-zbadge">100%</span>
+          <svg id="viz-modal-svg" viewBox="0 0 960 420" role="img" aria-label="Grafik Layar Penuh"></svg>
         </div>
         <div class="viz-hint">
-          <span>Scroll mouse untuk zoom hingga 500% &bull; Drag untuk menggeser grafik &bull; Tekan ESC untuk menutup</span>
+          <span>Scroll / pinch untuk zoom hingga 500% &bull; Klik dua kali = zoom 2&times; &bull; Drag untuk menggeser grafik &bull; Tekan ESC untuk menutup</span>
         </div>
       </div>
     </div>
@@ -1672,37 +2105,109 @@
     const FORMASI = [
       // SHORTLIST FINAL (S-1 Pemanfaatan Sumber Daya Perikanan — UMUM)
       // 1. KKP — Inspektur Mutu Pusat
-      { instansi: "KKP", jabatan: "Inspektur Mutu Hasil Perikanan Ahli Pertama", lokasi: "Kementerian Kelautan dan Perikanan | Badan Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 99, gaji: "8,0 – 8,5 jt", baseMult: 1.0, catatan: "⭐ Peluang #1 — Kuota terbesar (99 kursi); median SKD P/L 2024 = 440; SKB 50% CAT + 50% Online" },
+      { instansi: "KKP", jabatan: "Inspektur Mutu Hasil Perikanan Ahli Pertama", lokasi: "Kementerian Kelautan dan Perikanan | Badan Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 99, gaji: "8,0 – 8,5 jt", catatan: "⭐ Peluang #1 — Kuota terbesar (99 kursi); median SKD P/L 2024 = 440; SKB 50% CAT + 50% Online" },
 
       // 2. KKP — Penata Kelola Pusat (5 Direktorat Ditjen PRL)
-      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pemanfaatan Ruang Kolom Perairan dan Dasar Laut", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 19, gaji: "7,6 – 7,8 jt", baseMult: 0.98, catatan: "⭐ Kuota besar (19 kursi); median SKD P/L 2024 = 434" },
-      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pengendalian Pemanfaatan Ruang Laut", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 19, gaji: "7,6 – 7,8 jt", baseMult: 0.98, catatan: "⭐ Kuota besar (19 kursi); median SKD P/L 2024 = 434" },
-      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Perencanaan Ruang Perairan", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 12, gaji: "7,6 – 7,8 jt", baseMult: 0.96, catatan: "Kuota 12 kursi; median SKD P/L 2024 = 434" },
-      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pembinaan Penataan Ruang Laut", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 8, gaji: "7,6 – 7,8 jt", baseMult: 0.95, catatan: "Kuota 8 kursi; median SKD P/L 2024 = 434" },
-      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pemanfaatan Ruang Pesisir dan Pulau-Pulau Kecil", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 6, gaji: "7,6 – 7,8 jt", baseMult: 0.94, catatan: "Kuota 6 kursi; median SKD P/L 2024 = 434" },
+      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pemanfaatan Ruang Kolom Perairan dan Dasar Laut", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 19, gaji: "7,6 – 7,8 jt", catatan: "⭐ Kuota besar (19 kursi); median SKD P/L 2024 = 434" },
+      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pengendalian Pemanfaatan Ruang Laut", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 19, gaji: "7,6 – 7,8 jt", catatan: "⭐ Kuota besar (19 kursi); median SKD P/L 2024 = 434" },
+      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Perencanaan Ruang Perairan", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 12, gaji: "7,6 – 7,8 jt", catatan: "Kuota 12 kursi; median SKD P/L 2024 = 434" },
+      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pembinaan Penataan Ruang Laut", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 8, gaji: "7,6 – 7,8 jt", catatan: "Kuota 8 kursi; median SKD P/L 2024 = 434" },
+      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Direktorat Pemanfaatan Ruang Pesisir dan Pulau-Pulau Kecil", kota: "Jakarta / Pusat", wilayah: "JAKARTA_PUSAT", prodi: ["PSP"], kuota: 6, gaji: "7,6 – 7,8 jt", catatan: "Kuota 6 kursi; median SKD P/L 2024 = 434" },
 
       // 3. KKP — Penata Kelola Padang
-      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Balai Penataan Ruang Laut Padang", kota: "Padang, Sumbar", wilayah: "PADANG", prodi: ["PSP"], kuota: 5, gaji: "7,6 – 7,8 jt", baseMult: 0.96, catatan: "⭐ Opsi Sumatera terbaik (5 kursi); median SKD P/L 2024 = 434; tanpa wajib ANKAPIN" },
+      { instansi: "KKP", jabatan: "Penata Kelola Kelautan dan Perikanan", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Penataan Ruang Laut | Balai Penataan Ruang Laut Padang", kota: "Padang, Sumbar", wilayah: "PADANG", prodi: ["PSP"], kuota: 5, gaji: "7,6 – 7,8 jt", catatan: "⭐ Opsi Sumatera terbaik (5 kursi); median SKD P/L 2024 = 434; tanpa wajib ANKAPIN" },
 
       // 4. KKP — Pengelola Produksi Padang
-      { instansi: "KKP", jabatan: "Pengelola Produksi Perikanan Tangkap Ahli Pertama", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Perikanan Tangkap | Pelabuhan Perikanan Samudera Bungus", kota: "Padang, Sumbar (PPS Bungus)", wilayah: "PADANG", prodi: ["PSP"], kuota: 2, gaji: "8,0 – 8,5 jt", baseMult: 0.88, catatan: "Linear murni S-1 PSP (perikanan tangkap); kuota 2 kursi di Padang" },
+      { instansi: "KKP", jabatan: "Pengelola Produksi Perikanan Tangkap Ahli Pertama", lokasi: "Kementerian Kelautan dan Perikanan | Ditjen Perikanan Tangkap | Pelabuhan Perikanan Samudera Bungus", kota: "Padang, Sumbar (PPS Bungus)", wilayah: "PADANG", prodi: ["PSP"], kuota: 2, gaji: "8,0 – 8,5 jt", catatan: "Linear murni S-1 PSP (perikanan tangkap); kuota 2 kursi di Padang" },
 
       // 5. Kemenhut — Penyuluh Kehutanan BKSDA Jambi Wil II
-      { instansi: "Kemenhut", jabatan: "Penyuluh Kehutanan Ahli Pertama", lokasi: "Kementerian Kehutanan | Direktorat Jenderal Konservasi Sumber Daya Alam dan Ekosistem | Balai Konservasi Sumber Daya Alam Jambi | Seksi Konservasi Sumber Daya Alam Wilayah II", kota: "Muara Bulian, Kab. Batanghari (Jl. Gajah Mada RT 17, Teratai)", wilayah: "JAMBI", prodi: ["PSP"], kuota: 2, gaji: "2,8 – 8,0 jt", baseMult: 0.63, catatan: "Paling dekat domisili, tapi paling ketat: 2 kursi, 50+ jurusan pesaing, afirmasi +10% sertifikat kehutanan" },
+      { instansi: "Kemenhut", jabatan: "Penyuluh Kehutanan Ahli Pertama", lokasi: "Kementerian Kehutanan | Direktorat Jenderal Konservasi Sumber Daya Alam dan Ekosistem | Balai Konservasi Sumber Daya Alam Jambi | Seksi Konservasi Sumber Daya Alam Wilayah II", kota: "Muara Bulian, Kab. Batanghari (Jl. Gajah Mada RT 17, Teratai)", wilayah: "JAMBI", prodi: ["PSP"], kuota: 2, gaji: "2,8 – 8,0 jt", catatan: "Paling dekat domisili, tapi paling ketat: 2 kursi, 50+ jurusan pesaing, afirmasi +10% sertifikat kehutanan" },
     ];
 
     const DEEP = window.DEEP_DATA || { hist2024: {}, kual2026: {}, all2024: [] };
     const ALL24 = DEEP.all2024 || [];
     const PL24_AKHIR = ALL24.filter(x => x.p === 1 && x.a > 0).map(x => x.a);
 
+    // ===== Statistik turunan data 2024 — dihitung dari deep_data.js, bukan diketik manual =====
+    const isPL = ket => String(ket).startsWith("P/L");
+    function median(arr) {
+      if (!arr.length) return NaN;
+      const s = [...arr].sort((a, b) => a - b);
+      const m = s.length >> 1;
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    }
+    const fmtNum = v => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ","));
+    const PL24_MED_AKHIR = median(PL24_AKHIR);
+
+    // Model peluang: regresi logistik P(lulus P/L | nilai akhir) dari 266 peserta all2024 (Newton-Raphson)
+    const LOGIT = (() => {
+      const X = ALL24.filter(x => x.a > 0);
+      if (X.length < 10) return null;
+      const mu = X.reduce((t, x) => t + x.a, 0) / X.length;
+      let b0 = 0, b1 = 0;
+      for (let it = 0; it < 60; it++) {
+        let g0 = 0, g1 = 0, h00 = 0, h01 = 0, h11 = 0;
+        for (const x of X) {
+          const t = x.a - mu;
+          const p = 1 / (1 + Math.exp(-(b0 + b1 * t)));
+          const w = p * (1 - p);
+          g0 += x.p - p; g1 += (x.p - p) * t;
+          h00 += w; h01 += w * t; h11 += w * t * t;
+        }
+        const det = h00 * h11 - h01 * h01;
+        if (!det) break;
+        const d0 = (h11 * g0 - h01 * g1) / det;
+        const d1 = (h00 * g1 - h01 * g0) / det;
+        b0 += d0; b1 += d1;
+        if (Math.abs(d0) + Math.abs(d1) < 1e-9) break;
+      }
+      return { b0, b1, mu };
+    })();
+    function pLulus(akhir) {
+      if (!LOGIT) return 0.5;
+      return 1 / (1 + Math.exp(-(LOGIT.b0 + LOGIT.b1 * (akhir - LOGIT.mu))));
+    }
+
+    function histKeyFor(r) {
+      const jabUp = r.jabatan.toUpperCase();
+      if (jabUp.includes("INSPEKTUR MUTU")) return "INSPEKTUR MUTU HASIL PERIKANAN AHLI PERTAMA";
+      if (jabUp.includes("PENATA KELOLA")) return "PENATA KELOLA KELAUTAN DAN PERIKANAN";
+      if (jabUp.includes("ANALIS PASAR")) return "ANALIS PASAR HASIL PERIKANAN AHLI PERTAMA";
+      return null;
+    }
+    function statsByKey(key) {
+      const rows = key && DEEP.hist2024[key];
+      if (!rows) return null;
+      const pl = rows.filter(x => isPL(x.ket));
+      if (pl.length < 3) return null;
+      return { key, n: rows.length, nPl: pl.length, medSkd: median(pl.map(x => x.skd)), medAkhir: median(pl.map(x => x.akhir)) };
+    }
+    const jabStats = r => statsByKey(histKeyFor(r));
+    // Formasi tanpa data 2024 memakai pergeseran paling ketat dari formasi yang punya data
+    const KNOWN_SHIFTS = FORMASI.map(jabStats).filter(Boolean).map(s => s.medAkhir - PL24_MED_AKHIR);
+    const SHIFT_KETAT = KNOWN_SHIFTS.length ? Math.max(...KNOWN_SHIFTS) : 0;
+
+    // Catatan "median SKD P/L 2024" di FORMASI & teks halaman diisi dari data
+    FORMASI.forEach(r => {
+      const st = jabStats(r);
+      if (st) r.catatan = r.catatan.replace(/median SKD P\/L 2024 = [\d.,]+/i, `median SKD P/L 2024 = ${fmtNum(st.medSkd)}`);
+    });
+    document.querySelectorAll("[data-med-skd]").forEach(el => {
+      const st = statsByKey(el.dataset.medSkd);
+      if (st) el.textContent = fmtNum(st.medSkd);
+    });
+
     const BINS = [
-      { label: "< 390", lo: 0, hi: 389, pl: 34, tl: 48, x: 65 },
-      { label: "390–410", lo: 390, hi: 410, pl: 22, tl: 34, x: 145 },
-      { label: "411–430", lo: 411, hi: 430, pl: 28, tl: 32, x: 225 },
-      { label: "431–441", lo: 431, hi: 441, pl: 24, tl: 8, x: 305 },
-      { label: "442–460", lo: 442, hi: 460, pl: 16, tl: 14, x: 385 },
-      { label: "> 460", lo: 461, hi: 600, pl: 6, tl: 0, x: 465 },
-    ];
+      { label: "< 390", lo: 0, hi: 389, x: 65 },
+      { label: "390–410", lo: 390, hi: 410, x: 145 },
+      { label: "411–430", lo: 411, hi: 430, x: 225 },
+      { label: "431–441", lo: 431, hi: 441, x: 305 },
+      { label: "442–460", lo: 442, hi: 460, x: 385 },
+      { label: "> 460", lo: 461, hi: 600, x: 465 },
+    ].map(b => {
+      const inBin = ALL24.filter(x => x.s >= b.lo && x.s <= b.hi);
+      return { ...b, pl: inBin.filter(x => x.p === 1).length, tl: inBin.filter(x => x.p !== 1).length };
+    });
 
     let curSkd = 441;
     let curSkb = 75;
@@ -1723,11 +2228,13 @@
     const elCountKem = document.getElementById("count-kemenhut");
     const elCount = document.getElementById("count-info");
 
+    // Skor = peluang historis (%) lulus P/L 2024 untuk nilai akhir simulasi (SKD + SKB),
+    // digeser sesuai median nilai akhir P/L jabatan tsb vs median P/L keseluruhan.
     function calcScore(r) {
-      const skdPct = ALL24.length ? (ALL24.filter(x => x.s <= curSkd).length / ALL24.length) * 100 : 86.5;
-      const quotaBonus = Math.min(18, Math.log2(r.kuota + 1) * 3.8);
-      const raw = (skdPct * 0.78 + quotaBonus) * r.baseMult;
-      return Math.max(18, Math.min(98, Math.round(raw)));
+      const akhir = (curSkd / 550) * 40 + curSkb * 0.6;
+      const st = jabStats(r);
+      const shift = st ? st.medAkhir - PL24_MED_AKHIR : SHIFT_KETAT;
+      return Math.max(1, Math.min(99, Math.round(pLulus(akhir - shift) * 100)));
     }
 
     function scoreMeta(sc) {
@@ -1754,7 +2261,9 @@
       const lePct = ALL24.length ? ((leCount / ALL24.length) * 100).toFixed(1).replace(".", ",") : "86,5";
       const gtPct = ALL24.length ? ((gtCount / ALL24.length) * 100).toFixed(1).replace(".", ",") : "13,5";
 
-      const scale = 150 / 90;
+      const yMax = Math.max(10, Math.ceil(Math.max(...BINS.map(b => b.pl + b.tl)) / 10) * 10);
+      const scale = 150 / yMax;
+      const tick = q => Math.round(yMax * q);
       const bars = BINS.map(b => {
         const hPl = Math.round(b.pl * scale);
         const hTl = Math.round(b.tl * scale);
@@ -1777,10 +2286,10 @@
         <line x1="42" y1="138" x2="545" y2="138" class="svg-grid" stroke-dasharray="3 3" />
         <line x1="42" y1="175" x2="545" y2="175" class="svg-grid" stroke-width="1.5" />
         <text x="36" y="178" font-size="10" class="svg-muted" text-anchor="end">0</text>
-        <text x="36" y="141" font-size="10" class="svg-muted" text-anchor="end">22</text>
-        <text x="36" y="103" font-size="10" class="svg-muted" text-anchor="end">45</text>
-        <text x="36" y="66" font-size="10" class="svg-muted" text-anchor="end">67</text>
-        <text x="36" y="29" font-size="10" class="svg-muted" text-anchor="end">90</text>
+        <text x="36" y="141" font-size="10" class="svg-muted" text-anchor="end">${tick(0.25)}</text>
+        <text x="36" y="103" font-size="10" class="svg-muted" text-anchor="end">${tick(0.5)}</text>
+        <text x="36" y="66" font-size="10" class="svg-muted" text-anchor="end">${tick(0.75)}</text>
+        <text x="36" y="29" font-size="10" class="svg-muted" text-anchor="end">${yMax}</text>
         ${bars}
         <line x1="${mx}" y1="22" x2="${mx}" y2="180" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3" />
         <rect x="${pillX}" y="3" width="108" height="20" rx="6" fill="#0284c7" />
@@ -1837,83 +2346,161 @@
     }
     function hideTip() { vizTip.style.display = "none"; }
 
-    function createZoomController(svg, stage, baseW, baseH, pctEl, onZoomChange) {
-      let vb = { x: 0, y: 0, w: baseW, h: baseH };
-      let dragging = false, startPt = null, startVb = null, moved = false;
+    // Zoom & geser berbasis viewBox: animasi halus, wheel/pinch, double-click, drag, keyboard.
+    function createZoomController(svg, stage, baseW, baseH, pctEl, onZoomChange, badgeEl) {
+      const MAX_Z = 5;
+      let vb = { x: 0, y: 0, w: baseW, h: baseH }; // yang tampil (dianimasikan)
+      let tgt = { ...vb };                           // tujuan animasi
+      let raf = 0, moved = false;
+      const pointers = new Map();
+      let pan = null, pinch = null;
 
-      function apply() {
+      function clampBox(b) {
+        b.w = Math.max(baseW / MAX_Z, Math.min(baseW, b.w));
+        b.h = b.w * (baseH / baseW);
+        const padX = baseW * 0.06, padY = baseH * 0.06;
+        b.x = Math.max(-padX, Math.min(baseW - b.w + padX, b.x));
+        b.y = Math.max(-padY, Math.min(baseH - b.h + padY, b.y));
+        return b;
+      }
+      function apply(settled) {
         svg.setAttribute("viewBox", `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
         const z = baseW / vb.w;
-        if (pctEl) pctEl.textContent = `${Math.round(z * 100)}%`;
-        if (onZoomChange) onZoomChange(z);
+        const txt = `${Math.round(z * 100)}%`;
+        if (pctEl) pctEl.textContent = txt;
+        if (badgeEl) {
+          badgeEl.textContent = txt;
+          badgeEl.classList.toggle("show", z > 1.02);
+        }
+        if (onZoomChange) onZoomChange(z, settled);
       }
-      function clamp() {
-        vb.w = Math.max(baseW / 5, Math.min(baseW, vb.w));
-        vb.h = Math.max(baseH / 5, Math.min(baseH, vb.h));
-        vb.x = Math.max(-baseW * 0.08, Math.min(baseW - vb.w + baseW * 0.08, vb.x));
-        vb.y = Math.max(-baseH * 0.08, Math.min(baseH - vb.h + baseH * 0.08, vb.y));
+      function step() {
+        let done = true;
+        for (const k of ["x", "y", "w", "h"]) {
+          const d = tgt[k] - vb[k];
+          if (Math.abs(d) > 0.08) { vb[k] += d * 0.2; done = false; }
+          else vb[k] = tgt[k];
+        }
+        apply(done);
+        raf = done ? 0 : requestAnimationFrame(step);
       }
-      function zoomAt(factor, clientX, clientY) {
-        const rect = svg.getBoundingClientRect();
-        const rx = rect.width ? (clientX - rect.left) / rect.width : 0.5;
-        const ry = rect.height ? (clientY - rect.top) / rect.height : 0.5;
-        const newW = Math.max(baseW / 5, Math.min(baseW, vb.w / factor));
-        const newH = newW * (baseH / baseW);
-        vb.x += (vb.w - newW) * rx;
-        vb.y += (vb.h - newH) * ry;
-        vb.w = newW;
-        vb.h = newH;
-        clamp();
-        apply();
+      function animate() { if (!raf) raf = requestAnimationFrame(step); }
+      function jump() {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        vb = { ...tgt };
+        apply(true);
+      }
+      // Posisi relatif (0..1) titik layar terhadap viewBox yang tampil (memperhitungkan letterbox).
+      function rel(clientX, clientY) {
+        const ctm = svg.getScreenCTM();
+        if (!ctm) return { x: 0.5, y: 0.5 };
+        const p = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+        return {
+          x: Math.max(0, Math.min(1, (p.x - vb.x) / vb.w)),
+          y: Math.max(0, Math.min(1, (p.y - vb.y) / vb.h)),
+        };
+      }
+      function zoomAt(factor, clientX, clientY, immediate) {
+        const r = rel(clientX, clientY);
+        const px = tgt.x + r.x * tgt.w, py = tgt.y + r.y * tgt.h;
+        const nw = Math.max(baseW / MAX_Z, Math.min(baseW, tgt.w / factor));
+        const nh = nw * (baseH / baseW);
+        tgt = clampBox({ x: px - r.x * nw, y: py - r.y * nh, w: nw, h: nh });
+        immediate ? jump() : animate();
       }
       function zoomCenter(factor) {
         const rect = svg.getBoundingClientRect();
         zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
       }
+      function focus(cx, cy, z) {
+        const w = baseW / Math.max(1, Math.min(MAX_Z, z));
+        const h = w * (baseH / baseW);
+        tgt = clampBox({ x: cx - w / 2, y: cy - h / 2, w, h });
+        animate();
+      }
+      function panBy(dxUnits, dyUnits) {
+        tgt = clampBox({ ...tgt, x: tgt.x + dxUnits, y: tgt.y + dyUnits });
+        animate();
+      }
       function reset() {
-        vb = { x: 0, y: 0, w: baseW, h: baseH };
-        apply();
+        tgt = { x: 0, y: 0, w: baseW, h: baseH };
+        animate();
+      }
+      function unitsPerPx() {
+        const ctm = svg.getScreenCTM();
+        return ctm && ctm.a ? 1 / ctm.a : vb.w / (svg.getBoundingClientRect().width || 1);
       }
 
       stage.addEventListener("wheel", e => {
         e.preventDefault();
-        zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY);
+        const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        const factor = Math.max(0.6, Math.min(1.6, Math.exp(-dy * 0.0022)));
+        zoomAt(factor, e.clientX, e.clientY);
       }, { passive: false });
 
-      stage.addEventListener("mousedown", e => {
-        if (e.button !== 0) return;
-        dragging = true;
-        moved = false;
-        startPt = { x: e.clientX, y: e.clientY };
-        startVb = { ...vb };
-        stage.classList.add("panning");
-      });
-      window.addEventListener("mousemove", e => {
-        if (!dragging) return;
-        const rect = svg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dx = e.clientX - startPt.x;
-        const dy = e.clientY - startPt.y;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-        vb.x = startVb.x - dx * (startVb.w / rect.width);
-        vb.y = startVb.y - dy * (startVb.h / rect.height);
-        clamp();
-        apply();
-      });
-      window.addEventListener("mouseup", () => {
-        if (!dragging) return;
-        dragging = false;
-        stage.classList.remove("panning");
+      stage.addEventListener("dblclick", e => {
+        e.preventDefault();
+        zoomAt(e.shiftKey ? 0.5 : 2, e.clientX, e.clientY);
       });
 
-      apply();
+      stage.addEventListener("keydown", e => {
+        const stepU = tgt.w * 0.12;
+        const map = {
+          "+": () => zoomCenter(1.4), "=": () => zoomCenter(1.4),
+          "-": () => zoomCenter(1 / 1.4), "_": () => zoomCenter(1 / 1.4),
+          "0": () => reset(),
+          ArrowLeft: () => panBy(-stepU, 0), ArrowRight: () => panBy(stepU, 0),
+          ArrowUp: () => panBy(0, -stepU), ArrowDown: () => panBy(0, stepU),
+        };
+        if (map[e.key]) { e.preventDefault(); map[e.key](); }
+      });
+
+      stage.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        moved = false;
+        if (pointers.size === 1) {
+          pan = { x: e.clientX, y: e.clientY, vb: { ...tgt }, upp: unitsPerPx() };
+          stage.classList.add("panning");
+        } else if (pointers.size === 2) {
+          const [a, b] = [...pointers.values()];
+          pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+          pan = null;
+        }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch && pointers.size >= 2) {
+          const [a, b] = [...pointers.values()];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+          zoomAt(dist / pinch.dist, (a.x + b.x) / 2, (a.y + b.y) / 2, true);
+          pinch.dist = dist;
+          moved = true;
+        } else if (pan) {
+          const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+          tgt = clampBox({ ...pan.vb, x: pan.vb.x - dx * pan.upp, y: pan.vb.y - dy * pan.upp });
+          jump();
+        }
+      });
+      const endPointer = e => {
+        if (!pointers.delete(e.pointerId)) return;
+        if (pointers.size < 2) pinch = null;
+        if (pointers.size === 0) { pan = null; stage.classList.remove("panning"); }
+      };
+      window.addEventListener("pointerup", endPointer);
+      window.addEventListener("pointercancel", endPointer);
+
+      apply(true);
       return {
-        zoomIn: () => zoomCenter(1.3),
-        zoomOut: () => zoomCenter(1 / 1.3),
+        zoomIn: () => zoomCenter(1.4),
+        zoomOut: () => zoomCenter(1 / 1.4),
         reset,
+        focus,
         getZoom: () => baseW / vb.w,
         wasDragged: () => moved,
-        setBase: (nw, nh) => { baseW = nw; baseH = nh; reset(); }
+        setBase: (nw, nh) => { baseW = nw; baseH = nh; tgt = { x: 0, y: 0, w: nw, h: nh }; jump(); }
       };
     }
 
@@ -1930,58 +2517,69 @@
         { idx: 7, short: "Pengelola Prod. Padang", prox: 74, r: 13, color: "#6366f1", side: "left" },
         { idx: 8, short: "Kemenhut Wil. II", prox: 89, r: 13, color: "#ef4444", side: "right" },
       ];
-      // ViewBox 600 x 350 | Plot x [74..568] for score [30..100], y [28..302] for prox [100..0]
-      const xOf = sc => 74 + ((Math.max(30, Math.min(100, sc)) - 30) / 70) * 484;
-      const yOf = pr => 302 - (pr / 100) * 268;
+      // ViewBox QW x QH | Plot x [X0..X1] untuk skor [30..100], y [Y0..Y1] untuk kedekatan [100..0]
+      const X0 = 96, X1 = 930, Y0 = 34, Y1 = 352;
+      const xOf = sc => X0 + ((Math.max(30, Math.min(100, sc)) - 30) / 70) * (X1 - X0);
+      const yOf = pr => Y1 - (pr / 100) * (Y1 - Y0);
+      const mx = xOf(65), my = yOf(50);
+      const S = 1.35; // skala ukuran gelembung & label terhadap versi lama
 
       const bubbles = nodes.map(n => {
         const item = FORMASI[n.idx];
         const sc = calcScore(item);
+        const r = Math.round(n.r * S);
         const cx = Math.round(xOf(sc));
         const cy = Math.round(yOf(n.prox));
-        const isLeft = n.side === "left" || cx > 420;
-        const boxW = 152, boxH = 30;
-        const bx = isLeft ? Math.max(78, cx - n.r - boxW - 10) : Math.min(564 - boxW, cx + n.r + 10);
-        const by = Math.max(32, Math.min(270, cy - boxH / 2));
-        const lineX1 = isLeft ? cx - n.r : cx + n.r;
+        const isLeft = n.side === "left" || cx > X1 - 220;
+        const boxW = 196, boxH = 40;
+        const bx = isLeft ? Math.max(X0 + 4, cx - r - boxW - 14) : Math.min(X1 - 4 - boxW, cx + r + 14);
+        const by = Math.max(Y0 + 4, Math.min(Y1 - boxH - 4, cy - boxH / 2));
+        const lineX1 = isLeft ? cx - r : cx + r;
         const lineX2 = isLeft ? bx + boxW : bx;
         return `
           <g class="bubble-g" data-fidx="${n.idx}" data-sc="${sc}">
-            <line x1="${lineX1}" y1="${cy}" x2="${lineX2}" y2="${by + boxH / 2}" stroke="${n.color}" stroke-width="1.2" stroke-opacity="0.6" />
-            <circle cx="${cx}" cy="${cy}" r="${n.r}" fill="${n.color}" fill-opacity="0.22" stroke="${n.color}" stroke-width="2.4" />
-            <text x="${cx}" y="${cy + 4.5}" font-size="${n.r > 20 ? 13 : 10.5}" font-weight="800" fill="${n.color}" text-anchor="middle">${item.kuota}</text>
-            <rect x="${bx}" y="${by}" width="${boxW}" height="${boxH}" rx="6" class="svg-pill-bg" stroke-width="1.2" />
-            <text x="${bx + 8}" y="${by + 12.5}" font-size="10" font-weight="800" class="svg-txt">${n.short}</text>
-            <text x="${bx + 8}" y="${by + 24.5}" font-size="8.8" font-weight="700" fill="${n.color}">Skor ${sc}/100 &bull; ${item.kuota} kursi</text>
+            <line x1="${lineX1}" y1="${cy}" x2="${lineX2}" y2="${by + boxH / 2}" stroke="${n.color}" stroke-width="1.5" stroke-opacity="0.6" />
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#qg-${n.idx})" stroke="${n.color}" stroke-width="2.6" />
+            <text x="${cx}" y="${cy + 5.5}" font-size="${r > 27 ? 17 : 13.5}" font-weight="800" fill="${n.color}" text-anchor="middle">${item.kuota}</text>
+            <rect x="${bx}" y="${by}" width="${boxW}" height="${boxH}" rx="8" class="svg-pill-bg" stroke-width="1.2" />
+            <rect x="${bx}" y="${by}" width="4" height="${boxH}" rx="2" fill="${n.color}" />
+            <text x="${bx + 12}" y="${by + 16.5}" font-size="13" font-weight="800" class="svg-txt">${n.short}</text>
+            <text x="${bx + 12}" y="${by + 32}" font-size="11.5" font-weight="700" fill="${n.color}">Skor ${sc}/100 &bull; ${item.kuota} kursi</text>
           </g>
         `;
       }).join("");
+      const grads = nodes.map(n => `
+        <radialGradient id="qg-${n.idx}" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="${n.color}" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="${n.color}" stop-opacity="0.12" />
+        </radialGradient>`).join("");
 
       svg.innerHTML = `
+        <defs>${grads}</defs>
         <!-- Quadrant shading -->
-        <rect x="316" y="28" width="252" height="137" rx="8" fill="#059669" fill-opacity="0.08" />
-        <rect x="74" y="28" width="242" height="137" rx="8" fill="#ef4444" fill-opacity="0.05" />
-        <rect x="316" y="165" width="252" height="137" rx="8" fill="#0284c7" fill-opacity="0.06" />
-        <text x="560" y="45" font-size="9.5" font-weight="800" fill="#059669" text-anchor="end">ZONA IDEAL (Dekat &amp; Aman)</text>
-        <text x="82" y="45" font-size="9.5" font-weight="800" fill="#ef4444" text-anchor="start">DEKAT TAPI KETAT</text>
-        <text x="560" y="294" font-size="9.5" font-weight="800" fill="#0284c7" text-anchor="end">KUOTA RAKSASA (Rantau Jakarta)</text>
+        <rect x="${mx}" y="${Y0}" width="${X1 - mx}" height="${my - Y0}" rx="10" fill="#059669" fill-opacity="0.09" />
+        <rect x="${X0}" y="${Y0}" width="${mx - X0}" height="${my - Y0}" rx="10" fill="#ef4444" fill-opacity="0.06" />
+        <rect x="${mx}" y="${my}" width="${X1 - mx}" height="${Y1 - my}" rx="10" fill="#0284c7" fill-opacity="0.07" />
+        <text x="${X1 - 10}" y="${Y0 + 20}" font-size="12" font-weight="800" fill="#059669" text-anchor="end" letter-spacing="0.4">ZONA IDEAL (Dekat &amp; Aman)</text>
+        <text x="${X0 + 10}" y="${Y0 + 20}" font-size="12" font-weight="800" fill="#ef4444" text-anchor="start" letter-spacing="0.4">DEKAT TAPI KETAT</text>
+        <text x="${mx + 10}" y="${Y1 - 10}" font-size="12" font-weight="800" fill="#0284c7" text-anchor="start" letter-spacing="0.4">KUOTA RAKSASA (Rantau Jakarta)</text>
 
         <!-- Grid -->
-        <line x1="74" y1="165" x2="568" y2="165" class="svg-grid" stroke-dasharray="4 4" />
-        <line x1="316" y1="28" x2="316" y2="302" class="svg-grid" stroke-dasharray="4 4" />
-        <line x1="74" y1="302" x2="568" y2="302" class="svg-grid" stroke-width="1.5" />
-        <line x1="74" y1="28" x2="74" y2="302" class="svg-grid" stroke-width="1.5" />
+        <line x1="${X0}" y1="${my}" x2="${X1}" y2="${my}" class="svg-grid" stroke-dasharray="5 5" />
+        <line x1="${mx}" y1="${Y0}" x2="${mx}" y2="${Y1}" class="svg-grid" stroke-dasharray="5 5" />
+        <line x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}" class="svg-grid" stroke-width="1.5" />
+        <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}" class="svg-grid" stroke-width="1.5" />
 
         <!-- Y-axis -->
-        <text x="65" y="64" font-size="10.5" font-weight="800" class="svg-muted" text-anchor="end">Jambi</text>
-        <text x="65" y="148" font-size="10.5" font-weight="800" class="svg-muted" text-anchor="end">Padang</text>
-        <text x="65" y="254" font-size="10.5" font-weight="800" class="svg-muted" text-anchor="end">Jakarta</text>
+        <text x="${X0 - 10}" y="${yOf(89) + 4}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">Jambi</text>
+        <text x="${X0 - 10}" y="${yOf(57) + 4}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">Padang</text>
+        <text x="${X0 - 10}" y="${yOf(18) + 4}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">Jakarta</text>
 
         <!-- X-axis -->
-        <text x="74" y="320" font-size="10" class="svg-muted" text-anchor="middle">30 (Ketat)</text>
-        <text x="316" y="320" font-size="10" class="svg-muted" text-anchor="middle">65 (Sedang)</text>
-        <text x="558" y="320" font-size="10" class="svg-muted" text-anchor="end">100 (Sangat Aman)</text>
-        <text x="321" y="340" font-size="10.5" font-weight="800" class="svg-txt" text-anchor="middle">Skor Peluang Lolos (Dinamis SKD ${curSkd}) &rarr;</text>
+        <text x="${X0}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="middle">30 (Ketat)</text>
+        <text x="${mx}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="middle">65 (Sedang)</text>
+        <text x="${X1}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="end">100 (Sangat Aman)</text>
+        <text x="${(X0 + X1) / 2}" y="${Y1 + 50}" font-size="13" font-weight="800" class="svg-txt" text-anchor="middle">Skor Peluang Lolos (Dinamis SKD ${curSkd}) &rarr;</text>
         ${bubbles}
       `;
 
@@ -1999,19 +2597,23 @@
       });
     }
 
+    // ViewBox SCW x SCH | X: SKD [370..480] -> [SX0..SX1], Y: SKB [45..82] -> [SY1..SY0]
+    const QW = 960, QH = 420, SCW = 960, SCH = 420;
+    const SX0 = 70, SX1 = 936, SY0 = 28, SY1 = 352;
+    const scX = skd => SX0 + ((Math.max(370, Math.min(480, skd)) - 370) / 110) * (SX1 - SX0);
+    const scY = skb => SY1 - ((Math.max(45, Math.min(82, skb)) - 45) / 37) * (SY1 - SY0);
+
     function drawScatterTo(svg, zLevel) {
       const jabFilter = document.getElementById("sc-jab").value;
-      const pts = (DEEP.s1Fish2024 || []).filter(p => p.skb > 0 && (jabFilter === "ALL" || p.jab.toUpperCase().includes(jabFilter)));
-      // ViewBox 640 x 340 | X: SKD [370..480] -> [58..612], Y: SKB [45..82] -> [290..26]
-      const xOf = skd => 58 + ((Math.max(370, Math.min(480, skd)) - 370) / 110) * 554;
-      const yOf = skb => 290 - ((Math.max(45, Math.min(82, skb)) - 45) / 37) * 264;
+      const pts = (DEEP.s1Fish2024 || []).filter(p => p.ket !== "TH" && p.skb > 0 && (jabFilter === "ALL" || p.jab.toUpperCase().includes(jabFilter)));
+      const xOf = scX, yOf = scY;
 
       const skbAt375 = (73.2 - (375 / 550) * 40) / 0.6;
       const skbAt480 = (73.2 - (480 / 550) * 40) / 0.6;
 
       const showLabels = scLabelMode === "on" || (scLabelMode === "auto" && (zLevel >= 1.45 || pts.length <= 16));
-      const ptR = Math.max(2.6, 5.2 / Math.sqrt(zLevel));
-      const lblSize = Math.max(4.8, 8.2 / Math.sqrt(zLevel));
+      const ptR = 7 / Math.pow(zLevel, 0.7);
+      const lblSize = 11 / Math.pow(zLevel, 0.85);
 
       const circles = pts.map((p, idx) => {
         const cx = xOf(p.skd);
@@ -2021,7 +2623,7 @@
         const tag = p.nama ? `${p.skd} (${p.nama.split(" ")[0]})` : `${p.skd}`;
         return `
           <g>
-            <circle class="scatter-pt" data-pidx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(isPl ? ptR * 1.12 : ptR).toFixed(2)}" fill="${fill}" fill-opacity="${isPl ? 0.88 : 0.72}" stroke="#ffffff" stroke-width="${(0.8 / Math.sqrt(zLevel)).toFixed(2)}" />
+            <circle class="scatter-pt" data-pidx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(isPl ? ptR * 1.12 : ptR).toFixed(2)}" fill="${fill}" fill-opacity="${isPl ? 0.88 : 0.72}" stroke="#ffffff" stroke-width="${(0.9 / Math.pow(zLevel, 0.7)).toFixed(2)}" />
             ${showLabels ? `<text x="${(cx + ptR + 2).toFixed(1)}" y="${(cy + lblSize * 0.35).toFixed(1)}" font-size="${lblSize.toFixed(1)}" font-weight="700" fill="${fill}" style="pointer-events:none">${tag}</text>` : ""}
           </g>
         `;
@@ -2035,38 +2637,47 @@
       else if (curAkh >= 68.0) { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Zona Bersaing`; sb.className = "badge b-med"; }
       else { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Zona Rawan`; sb.className = "badge b-tight"; }
 
-      const pillX = Math.min(500, ux + 11);
-      const pillY = Math.max(12, uy - 14);
-      const gridY = [50, 60, 70, 80].map(v => `
-        <line x1="58" y1="${yOf(v).toFixed(1)}" x2="612" y2="${yOf(v).toFixed(1)}" class="svg-grid" stroke-dasharray="3 3" />
-        <text x="50" y="${(yOf(v) + 3.5).toFixed(1)}" font-size="10" class="svg-muted" text-anchor="end">${v}</text>
+      // Pill "ANDA" ikut mengecil saat zoom agar tidak menutupi titik lain
+      const pk = 1 / Math.pow(zLevel, 0.85);
+      const pillW = 132 * pk, pillH = 25 * pk;
+      const youR = 10 / Math.pow(zLevel, 0.7);
+      const pillX = Math.min(SX1 - pillW, ux + youR + 6 * pk);
+      const pillY = Math.max(SY0 - 14, uy - youR - pillH - 2 * pk);
+      const gridY = [50, 55, 60, 65, 70, 75, 80].map(v => `
+        <line x1="${SX0}" y1="${yOf(v).toFixed(1)}" x2="${SX1}" y2="${yOf(v).toFixed(1)}" class="svg-grid" stroke-dasharray="3 4" stroke-opacity="${v % 10 ? 0.45 : 1}" />
+        ${v % 10 ? "" : `<text x="${SX0 - 10}" y="${(yOf(v) + 4).toFixed(1)}" font-size="12" class="svg-muted" text-anchor="end">${v}</text>`}
       `).join("");
-      const gridX = [380, 400, 420, 441, 460, 480].map(v => `
-        <line x1="${xOf(v).toFixed(1)}" y1="26" x2="${xOf(v).toFixed(1)}" y2="290" ${v === 441 ? 'stroke="#0284c7" stroke-opacity="0.45"' : 'class="svg-grid"'} stroke-dasharray="3 3" />
-        <text x="${xOf(v).toFixed(1)}" y="307" font-size="10" ${v === 441 ? 'font-weight="800" fill="#0284c7"' : 'class="svg-muted"'} text-anchor="middle">${v}</text>
-      `).join("");
+      const gridX = [380, 390, 400, 410, 420, 430, 441, 450, 460, 470, 480].map(v => {
+        const major = v % 20 === 0 || v === 441;
+        return `
+        <line x1="${xOf(v).toFixed(1)}" y1="${SY0}" x2="${xOf(v).toFixed(1)}" y2="${SY1}" ${v === 441 ? 'stroke="#0284c7" stroke-opacity="0.5" stroke-width="1.5"' : `class="svg-grid" stroke-opacity="${major ? 1 : 0.45}"`} stroke-dasharray="3 4" />
+        ${major ? `<text x="${xOf(v).toFixed(1)}" y="${SY1 + 20}" font-size="12" ${v === 441 ? 'font-weight="800" fill="#0284c7"' : 'class="svg-muted"'} text-anchor="middle">${v}</text>` : ""}`;
+      }).join("");
+      const zonePl = `${xOf(375).toFixed(1)},${yOf(skbAt375).toFixed(1)} ${xOf(480).toFixed(1)},${yOf(skbAt480).toFixed(1)} ${xOf(480).toFixed(1)},${SY0} ${xOf(375).toFixed(1)},${SY0}`;
 
       svg.innerHTML = `
-        <line x1="58" y1="290" x2="612" y2="290" class="svg-grid" stroke-width="1.5" />
-        <line x1="58" y1="26" x2="58" y2="290" class="svg-grid" stroke-width="1.5" />
+        <!-- Zona di atas rata-rata P/L -->
+        <polygon points="${zonePl}" fill="#059669" fill-opacity="0.06" />
+        <line x1="${SX0}" y1="${SY1}" x2="${SX1}" y2="${SY1}" class="svg-grid" stroke-width="1.5" />
+        <line x1="${SX0}" y1="${SY0}" x2="${SX0}" y2="${SY1}" class="svg-grid" stroke-width="1.5" />
         ${gridY}
         ${gridX}
 
         <!-- Iso-line Akhir 73.2 -->
-        <line x1="${xOf(375).toFixed(1)}" y1="${yOf(skbAt375).toFixed(1)}" x2="${xOf(480).toFixed(1)}" y2="${yOf(skbAt480).toFixed(1)}" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" />
-        <text x="608" y="${(yOf(skbAt480) - 6).toFixed(1)}" font-size="9.5" font-weight="800" fill="#0d9488" text-anchor="end">Batas Rata-rata P/L (Akhir 73,2)</text>
+        <line x1="${xOf(375).toFixed(1)}" y1="${yOf(skbAt375).toFixed(1)}" x2="${xOf(480).toFixed(1)}" y2="${yOf(skbAt480).toFixed(1)}" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="7 5" />
+        <text x="${(xOf(375) + 6).toFixed(1)}" y="${(yOf(skbAt375) - 10).toFixed(1)}" font-size="12" font-weight="800" fill="#0d9488" text-anchor="start">Batas Rata-rata P/L (Akhir 73,2) &darr;</text>
 
-        <text x="18" y="160" font-size="10" font-weight="800" class="svg-muted" text-anchor="middle" transform="rotate(-90 18 160)">Nilai SKB (60%)</text>
-        <text x="335" y="328" font-size="10.5" font-weight="800" class="svg-txt" text-anchor="middle">Total Nilai SKD (40%) &bull; Menampilkan ${pts.length} peserta &rarr;</text>
+        <text x="22" y="${(SY0 + SY1) / 2}" font-size="12.5" font-weight="800" class="svg-muted" text-anchor="middle" transform="rotate(-90 22 ${(SY0 + SY1) / 2})">Nilai SKB (60%)</text>
+        <text x="${(SX0 + SX1) / 2}" y="${SY1 + 50}" font-size="13" font-weight="800" class="svg-txt" text-anchor="middle">Total Nilai SKD (40%) &bull; Menampilkan ${pts.length} peserta &rarr;</text>
 
         ${circles}
 
         <!-- YOU marker -->
-        <circle class="you-pulse" cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="8" fill="none" stroke="#0284c7" stroke-width="2" />
-        <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="${Math.max(4.5, 8 / Math.sqrt(zLevel)).toFixed(1)}" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
-        <text x="${ux.toFixed(1)}" y="${(uy + 3.5).toFixed(1)}" font-size="${Math.max(6, 10 / Math.sqrt(zLevel)).toFixed(1)}" font-weight="800" fill="#ffffff" text-anchor="middle">&#9733;</text>
-        <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="104" height="20" rx="5" fill="#0284c7" />
-        <text x="${(pillX + 52).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">ANDA (${curSkd} / ${curSkb})</text>
+        <g transform="translate(${ux.toFixed(1)} ${uy.toFixed(1)}) scale(${(youR / 10).toFixed(3)})"><circle class="you-pulse" cx="0" cy="0" r="8" fill="none" stroke="#0284c7" stroke-width="2" /></g>
+        <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="${youR.toFixed(1)}" fill="#0284c7" stroke="#ffffff" stroke-width="${(2 * pk).toFixed(2)}" />
+        <text x="${ux.toFixed(1)}" y="${(uy + youR * 0.42).toFixed(1)}" font-size="${(youR * 1.25).toFixed(1)}" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none">&#9733;</text>
+        <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH.toFixed(1)}" rx="${(6 * pk).toFixed(1)}" fill="#0284c7" style="pointer-events:none" />
+        <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + pillH * 0.66).toFixed(1)}" font-size="${(12 * pk).toFixed(1)}" font-weight="800" fill="#ffffff" text-anchor="middle" style="pointer-events:none">ANDA (${curSkd} / ${curSkb})</text>
       `;
 
       svg.querySelectorAll(".scatter-pt").forEach(c => {
@@ -2083,29 +2694,36 @@
     const modalSvg = document.getElementById("viz-modal-svg");
     const chartModalBd = document.getElementById("chart-modal-backdrop");
 
-    const quadZoom = createZoomController(quadSvg, document.getElementById("stage-quad"), 600, 350, document.getElementById("q-zpct"));
-    const scatZoom = createZoomController(scatSvg, document.getElementById("stage-scat"), 640, 340, document.getElementById("s-zpct"), z => {
-      const prev = scZoomLevel;
+    // Redraw scatter saat zoom berubah >6% atau animasi selesai, agar titik & label tetap tajam
+    let scDrawnZ = 1, modalDrawnZ = 1;
+    const quadZoom = createZoomController(quadSvg, document.getElementById("stage-quad"), QW, QH, document.getElementById("q-zpct"), null, document.getElementById("q-zbadge"));
+    const scatZoom = createZoomController(scatSvg, document.getElementById("stage-scat"), SCW, SCH, document.getElementById("s-zpct"), (z, settled) => {
       scZoomLevel = z;
-      if ((prev < 1.45 && z >= 1.45) || (prev >= 1.45 && z < 1.45) || Math.abs(z - prev) > 0.35) {
+      if (settled ? z !== scDrawnZ : Math.abs(z - scDrawnZ) / scDrawnZ > 0.06) {
+        scDrawnZ = z;
         drawScatterTo(scatSvg, z);
       }
-    });
-    const modalZoom = createZoomController(modalSvg, document.getElementById("stage-modal"), 640, 340, document.getElementById("m-zpct"), z => {
+    }, document.getElementById("s-zbadge"));
+    const modalZoom = createZoomController(modalSvg, document.getElementById("stage-modal"), SCW, SCH, document.getElementById("m-zpct"), (z, settled) => {
       modalZoomLevel = z;
-      if (modalMode === "scat") drawScatterTo(modalSvg, z);
-    });
+      if (modalMode !== "scat") return;
+      if (settled ? z !== modalDrawnZ : Math.abs(z - modalDrawnZ) / modalDrawnZ > 0.06) {
+        modalDrawnZ = z;
+        drawScatterTo(modalSvg, z);
+      }
+    }, document.getElementById("m-zbadge"));
 
     function openChartModal(mode) {
       modalMode = mode;
       document.getElementById("cm-title").textContent = mode === "quad"
         ? "Kuadran Keputusan: Kedekatan vs Peluang (Layar Penuh)"
-        : "Peta Sebaran SKD × SKB 2024 — 99 Peserta S-1/D-IV (Layar Penuh)";
+        : "Peta Sebaran SKD × SKB 2024 — 97 Peserta Hadir S-1/D-IV (Layar Penuh)";
       if (mode === "quad") {
-        modalZoom.setBase(600, 350);
+        modalZoom.setBase(QW, QH);
         drawQuadrantTo(modalSvg, modalZoom);
       } else {
-        modalZoom.setBase(640, 340);
+        modalZoom.setBase(SCW, SCH);
+        modalDrawnZ = 1;
         drawScatterTo(modalSvg, 1);
       }
       chartModalBd.classList.add("open");
@@ -2125,6 +2743,8 @@
     document.getElementById("s-zout").addEventListener("click", () => scatZoom.zoomOut());
     document.getElementById("s-zrst").addEventListener("click", () => scatZoom.reset());
     document.getElementById("s-full").addEventListener("click", () => openChartModal("scat"));
+    document.getElementById("s-fyou").addEventListener("click", () => scatZoom.focus(scX(curSkd), scY(curSkb), 3));
+    document.getElementById("s-fclu").addEventListener("click", () => scatZoom.focus(scX(440), scY(64), 2.4));
 
     document.getElementById("m-zin").addEventListener("click", () => modalZoom.zoomIn());
     document.getElementById("m-zout").addEventListener("click", () => modalZoom.zoomOut());
@@ -2263,11 +2883,7 @@
       dTitle.textContent = `${r.instansi} — ${r.jabatan}`;
       dSub.textContent = `${r.lokasi} (${r.kota})`;
 
-      const jabUp = r.jabatan.toUpperCase();
-      let histKey = null;
-      if (jabUp.includes("INSPEKTUR MUTU")) histKey = "INSPEKTUR MUTU HASIL PERIKANAN AHLI PERTAMA";
-      else if (jabUp.includes("PENATA KELOLA")) histKey = "PENATA KELOLA KELAUTAN DAN PERIKANAN";
-      else if (jabUp.includes("ANALIS PASAR")) histKey = "ANALIS PASAR HASIL PERIKANAN AHLI PERTAMA";
+      const histKey = histKeyFor(r);
 
       const histRows = histKey && DEEP.hist2024[histKey] ? DEEP.hist2024[histKey] : null;
       const kualTxt = DEEP.kual2026[r.jabatan] || (
@@ -2535,6 +3151,7 @@
       "aturan-skb": { title: "Aturan & Simulasi Bobot SKB 2026", sub: "Perbandingan KKP (50/20/20/10 + simulator mini) vs Kemenhut (Full CAT +10% sertifikat)." },
       "tabel-formasi": { title: "Tabel Formasi Terpisah (KKP & Kemenhut)", sub: "Filter wilayah cepat & teks penempatan persis SSCASN." },
       "pemetaan-2024": { title: "Pemetaan 2024 & Afirmasi (Sesi 1–3)", sub: "Posisi TWK 85 / TIU 155 / TKP 201 vs peserta TL/PL 2024 + KDKMP/KNMP." },
+      "simulator-lulus": { title: "Simulator Kelulusan (Empiris 2024)", sub: "Kebutuhan SKB minimum/aman, peluang logistik, skenario TWK, mode terbalik & checklist." },
     };
 
     const sidebarEl = document.getElementById("sidebar");
@@ -2548,6 +3165,538 @@
       sbOverlay.classList.toggle("open");
     });
     sbOverlay.addEventListener("click", closeMobMenu);
+
+    // =========================================================================
+    // MODUL 6: SIMULATOR KELULUSAN (EMPIRIS 2024 — LOGISTIC + WINDOW + QUOTA)
+    // =========================================================================
+    const fmtID = (v, d = 2) => Number(v).toFixed(d).replace(".", ",");
+    const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+    // 1. Fit Logistic Regression P(lulus | nilai_akhir) via Gradient Descent on all2024
+    const LOGREG = (() => {
+      const valid = ALL24.filter(x => (x.p === 0 || x.p === 1) && x.a > 0);
+      const n = valid.length;
+      if (!n) return { w: 1, b: 0, mean: 67.7, std: 5.7, n: 0 };
+      const mean = valid.reduce((s, r) => s + r.a, 0) / n;
+      const std = Math.sqrt(valid.reduce((s, r) => s + (r.a - mean) ** 2, 0) / n) || 1;
+      let w = 0, b = 0;
+      const lr = 0.1;
+      for (let it = 0; it < 1500; it++) {
+        let dw = 0, db = 0;
+        for (let i = 0; i < n; i++) {
+          const xn = (valid[i].a - mean) / std;
+          const z = clampNum(w * xn + b, -30, 30);
+          const p = 1 / (1 + Math.exp(-z));
+          const err = p - valid[i].p;
+          dw += err * xn;
+          db += err;
+        }
+        w -= lr * (dw / n);
+        b -= lr * (db / n);
+      }
+      return { w, b, mean, std, n, valid };
+    })();
+
+    function predLogit(akhir, logitShift = 0) {
+      const xn = (akhir - LOGREG.mean) / LOGREG.std;
+      return LOGREG.w * xn + LOGREG.b + logitShift;
+    }
+    function predProb(akhir, logitShift = 0) {
+      const z = clampNum(predLogit(akhir, logitShift), -30, 30);
+      return 1 / (1 + Math.exp(-z));
+    }
+    function invProb(targetP, logitShift = 0) {
+      const p = clampNum(targetP, 0.01, 0.99);
+      const logit = Math.log(p / (1 - p));
+      const xn = (logit - LOGREG.b - logitShift) / (LOGREG.w || 1);
+      return xn * LOGREG.std + LOGREG.mean;
+    }
+    function windowProb(akhir, halfW = 1.5) {
+      const sub = (LOGREG.valid || []).filter(r => Math.abs(r.a - akhir) <= halfW);
+      if (!sub.length) return { pct: null, n: 0, pl: 0 };
+      const pl = sub.filter(r => r.p === 1).length;
+      return { pct: (pl / sub.length) * 100, n: sub.length, pl };
+    }
+
+    // 2. Compute 2024 Cutoffs & Baselines dynamically from DEEP (never hardcoding)
+    const S1_PL_AKH = (DEEP.s1Fish2024 || []).filter(x => x.ket.startsWith("P/L") && x.akh > 0).map(x => x.akh).sort((a, b) => a - b);
+    function statsOf(arr) {
+      if (!arr.length) return { min: 0, med: 0, mean: 0, n: 0 };
+      const s = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      const med = s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+      const mean = s.reduce((a, b) => a + b, 0) / s.length;
+      return { min: s[0], med, mean, n: s.length };
+    }
+    const AGG_S1_STATS = statsOf(S1_PL_AKH);
+
+    // Map the 5 final shortlist indices in FORMASI (using FORMASI & calcScore directly)
+    const SIM_TARGETS = [
+      { fIdx: 0, label: "KKP — Inspektur Mutu Pusat", histKey: "INSPEKTUR MUTU HASIL PERIKANAN AHLI PERTAMA", color: "#059669" },
+      { fIdx: 1, label: "KKP — Penata Kelola Pusat (19 kursi)", histKey: "PENATA KELOLA KELAUTAN DAN PERIKANAN", color: "#0284c7" },
+      { fIdx: 6, label: "KKP — Penata Kelola Padang", histKey: "PENATA KELOLA KELAUTAN DAN PERIKANAN", color: "#0d9488" },
+      { fIdx: 7, label: "KKP — Pengelola Produksi Padang", histKey: null, color: "#6366f1" },
+      { fIdx: 8, label: "Kemenhut — Penyuluh SKW II Muara Bulian", histKey: null, color: "#ef4444" },
+    ].map(t => {
+      const item = FORMASI[t.fIdx];
+      const histRows = t.histKey && DEEP.hist2024 && DEEP.hist2024[t.histKey] ? DEEP.hist2024[t.histKey] : [];
+      const plVals = histRows.filter(r => r.ket.startsWith("P/L") && r.akhir > 0).map(r => r.akhir);
+      const thin = plVals.length < 5;
+      const st = thin ? AGG_S1_STATS : statsOf(plVals);
+      const pl24Count = thin ? Math.max(1, Math.round(AGG_S1_STATS.n / 10)) : plVals.length;
+      const isKem = item.instansi === "Kemenhut";
+      // Quota correction in logit space: log2(kuota2026 / pl2024) * 0.35 (+ Kemenhut multi-major & +10% cert threat)
+      const qShift = clampNum(Math.log2(item.kuota / Math.max(1, pl24Count)) * 0.35, -0.75, 0.95) + (isKem ? -0.65 : 0);
+      const afirmMargin = isKem ? 6.0 : 3.0; // Kemenhut +10% sertifikat = +6,00 Akhir; KKP KDKMP/KNMP +10% CAT = +3,00 Akhir
+      return {
+        ...t,
+        item,
+        stats: st,
+        thin,
+        noDataNote: isKem ? "tidak ada data 2024 (estimasi agregat S-1)" : (thin ? "tidak ada data 2024 spesifik (estimasi, data tipis)" : `${histRows.length} peserta SKB • ${plVals.length} P/L 2024`),
+        pl24Count,
+        qShift,
+        afirmMargin,
+        isKem,
+      };
+    });
+
+    // DOM refs for Simulator Kelulusan
+    const elUse24 = document.getElementById("siml-use2024");
+    const elTwk = document.getElementById("siml-twk");
+    const elTiu = document.getElementById("siml-tiu");
+    const elTkp = document.getElementById("siml-tkp");
+    const elCat = document.getElementById("siml-cat");
+    const elSjt = document.getElementById("siml-sjt");
+    const elIq = document.getElementById("siml-iq");
+    const elPot = document.getElementById("siml-pot");
+    const elTgtProb = document.getElementById("siml-target-prob");
+    const elChkSel = document.getElementById("siml-chk-formasi");
+    const elProfProdi = document.getElementById("siml-prof-prodi");
+    const elProfDom = document.getElementById("siml-prof-dom");
+
+    elChkSel.innerHTML = SIM_TARGETS.map((t, i) => `<option value="${i}">${t.label} (${t.item.kuota} kursi)</option>`).join("");
+    document.getElementById("siml-logreg-meta").textContent = `LogReg ${LOGREG.n} peserta 2024 (w=${fmtID(LOGREG.w, 2)})`;
+
+    const probSvg = document.getElementById("viz-prob-curve");
+    const probZoom = createZoomController(probSvg, document.getElementById("stage-prob"), 600, 320, document.getElementById("p-zpct"));
+    document.getElementById("p-zin").addEventListener("click", () => probZoom.zoomIn());
+    document.getElementById("p-zout").addEventListener("click", () => probZoom.zoomOut());
+    document.getElementById("p-zrst").addEventListener("click", () => probZoom.reset());
+
+    let syncingSim = false;
+
+    function getSimState() {
+      const twk = Number(elTwk.value);
+      const tiu = Number(elTiu.value);
+      const tkp = Number(elTkp.value);
+      const skd = twk + tiu + tkp;
+      const cat = Number(elCat.value);
+      const sjt = Number(elSjt.value);
+      const iq = Number(elIq.value);
+      const pot = Number(elPot.value);
+      const skbKkp = cat * 0.5 + sjt * 0.2 + iq * 0.2 + pot * 0.1;
+      const skbKem = cat;
+      const akhirKkp = (skd / 550) * 40 + skbKkp * 0.6;
+      const akhirKem = (skd / 550) * 40 + skbKem * 0.6;
+      const failPG = [];
+      if (twk < 65) failPG.push("Gugur PG TWK (< 65)");
+      if (tiu < 80) failPG.push("Gugur PG TIU (< 80)");
+      if (tkp < 166) failPG.push("Gugur PG TKP (< 166)");
+      return { twk, tiu, tkp, skd, cat, sjt, iq, pot, skbKkp, skbKem, akhirKkp, akhirKem, failPG, passPG: failPG.length === 0 };
+    }
+
+    function formationProbRange(t, akhir, passPG) {
+      if (!passPG) return { mid: 0, lo: 0, hi: 0, win: windowProb(akhir) };
+      const pLog = predProb(akhir, t.qShift) * 100;
+      const win = windowProb(akhir);
+      const dLogit = t.thin ? 0.50 : 0.32;
+      let lo = predProb(akhir, t.qShift - dLogit) * 100;
+      let hi = predProb(akhir, t.qShift + dLogit) * 100;
+      if (win.n >= 5 && win.pct !== null) {
+        const adjWin = clampNum(win.pct + t.qShift * 10, 1, 99);
+        lo = Math.min(lo, (pLog + adjWin) / 2 - 3);
+        hi = Math.max(hi, (pLog + adjWin) / 2 + 3);
+      }
+      const midC = Math.round(clampNum(pLog, 1, 99));
+      const loC = Math.round(clampNum(Math.min(lo, midC), 1, 99));
+      const hiC = Math.round(clampNum(Math.max(hi, midC), 1, 99));
+      return { mid: midC, lo: loC, hi: hiC, win };
+    }
+
+    function probBadgeMeta(mid, passPG) {
+      if (!passPG) return { txt: "Gugur PG", cls: "b-hard", color: "#dc2626" };
+      if (mid >= 75) return { txt: "Aman", cls: "b-high", color: "#059669" };
+      if (mid >= 45) return { txt: "Bersaing", cls: "b-med", color: "#0284c7" };
+      return { txt: "Rawan", cls: "b-hard", color: "#dc2626" };
+    }
+
+    function drawProbCurve(st) {
+      // ViewBox 600 x 320 | X: Akhir [60..85] -> [56..572], Y: Prob [0..100%] -> [268..26]
+      const minX = 60, maxX = 85;
+      const xOf = a => 56 + ((clampNum(a, minX, maxX) - minX) / (maxX - minX)) * 516;
+      const yOf = p => 268 - (clampNum(p, 0, 100) / 100) * 242;
+
+      // Logistic curve polyline
+      const pts = [];
+      for (let a = minX; a <= maxX; a += 0.5) {
+        pts.push(`${xOf(a).toFixed(1)},${yOf(predProb(a) * 100).toFixed(1)}`);
+      }
+
+      // Empirical binned points from all2024 (bin width 2.0)
+      const empDots = [];
+      for (let a = 61; a <= 81; a += 2) {
+        const w = windowProb(a, 1.0);
+        if (w.n >= 3) {
+          empDots.push(`<circle cx="${xOf(a).toFixed(1)}" cy="${yOf(w.pct).toFixed(1)}" r="4" fill="#64748b" fill-opacity="0.65"><title>Empiris ~${a}: ${fmtID(w.pct,0)}% P/L (n=${w.n})</title></circle>`);
+        }
+      }
+
+      // Cutoff lines (deduped)
+      const cutLines = [
+        { val: AGG_S1_STATS.min, lbl: `Agregat S-1 (${fmtID(AGG_S1_STATS.min, 1)})`, color: "#6366f1", yLbl: 42 },
+        { val: SIM_TARGETS[0].stats.min, lbl: `Inspektur (${fmtID(SIM_TARGETS[0].stats.min, 1)})`, color: "#059669", yLbl: 56 },
+        { val: SIM_TARGETS[1].stats.min, lbl: `Penata Kelola (${fmtID(SIM_TARGETS[1].stats.min, 1)})`, color: "#0284c7", yLbl: 70 },
+      ].map(c => `
+        <line x1="${xOf(c.val).toFixed(1)}" y1="26" x2="${xOf(c.val).toFixed(1)}" y2="268" stroke="${c.color}" stroke-width="1.5" stroke-dasharray="5 3" />
+        <text x="${(xOf(c.val) + 4).toFixed(1)}" y="${c.yLbl}" font-size="8.8" font-weight="800" fill="${c.color}">${c.lbl}</text>
+      `).join("");
+
+      const gridY = [0, 25, 50, 75, 100].map(v => `
+        <line x1="56" y1="${yOf(v).toFixed(1)}" x2="572" y2="${yOf(v).toFixed(1)}" class="svg-grid" stroke-dasharray="3 3" />
+        <text x="48" y="${(yOf(v) + 3.5).toFixed(1)}" font-size="9.5" class="svg-muted" text-anchor="end">${v}%</text>
+      `).join("");
+      const gridX = [60, 65, 70, 75, 80, 85].map(v => `
+        <line x1="${xOf(v).toFixed(1)}" y1="26" x2="${xOf(v).toFixed(1)}" y2="268" class="svg-grid" stroke-dasharray="3 3" />
+        <text x="${xOf(v).toFixed(1)}" y="285" font-size="9.5" class="svg-muted" text-anchor="middle">${v}</text>
+      `).join("");
+
+      const pYou = st.passPG ? predProb(st.akhirKkp) * 100 : 0;
+      const ux = xOf(st.akhirKkp);
+      const uy = yOf(pYou);
+      const boxX = Math.min(455, Math.max(60, ux - 55));
+      const boxY = Math.max(28, uy - 30);
+
+      document.getElementById("siml-curve-lbl").textContent = st.passPG
+        ? `Akhir ${fmtID(st.akhirKkp)} • ${fmtID(pYou, 1)}%`
+        : `Gugur PG (0%)`;
+
+      probSvg.innerHTML = `
+        <line x1="56" y1="268" x2="572" y2="268" class="svg-grid" stroke-width="1.5" />
+        <line x1="56" y1="26" x2="56" y2="268" class="svg-grid" stroke-width="1.5" />
+        ${gridY}
+        ${gridX}
+        ${cutLines}
+        <polyline fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" points="${pts.join(" ")}" />
+        ${empDots.join("")}
+        <circle class="you-pulse" cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="8" fill="none" stroke="${st.passPG ? "#0284c7" : "#dc2626"}" stroke-width="2" />
+        <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="7.5" fill="${st.passPG ? "#0284c7" : "#dc2626"}" stroke="#ffffff" stroke-width="2" />
+        <text x="${ux.toFixed(1)}" y="${(uy + 3.5).toFixed(1)}" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">&#9733;</text>
+        <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="116" height="20" rx="5" fill="${st.passPG ? "#0284c7" : "#dc2626"}" />
+        <text x="${(boxX + 58).toFixed(1)}" y="${(boxY + 13.5).toFixed(1)}" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">ANDA: ${fmtID(st.akhirKkp)} (${fmtID(pYou, 0)}%)</text>
+        <text x="16" y="148" font-size="9.5" font-weight="800" class="svg-muted" text-anchor="middle" transform="rotate(-90 16 148)">Peluang Lulus (%)</text>
+        <text x="314" y="306" font-size="10" font-weight="800" class="svg-txt" text-anchor="middle">Nilai Akhir Integrasi (40% SKD + 60% SKB) &rarr;</text>
+      `;
+    }
+
+    function renderChecklist(st) {
+      const t = SIM_TARGETS[Number(elChkSel.value) || 0];
+      const item = t.item;
+      const curAkhir = t.isKem ? st.akhirKem : st.akhirKkp;
+      const curSkbVal = t.isKem ? st.skbKem : st.skbKkp;
+      const cutMin = t.stats.min;
+      const cutAman = cutMin + t.afirmMargin;
+      const skbMin = Math.max(0, (cutMin - (st.skd / 550) * 40) / 0.6);
+      const skbAman = Math.max(0, (cutAman - (st.skd / 550) * 40) / 0.6);
+
+      // Check qualification in DEEP.kual2026 based on active profile prodi
+      const profProdi = elProfProdi ? elProfProdi.value : "PSP";
+      const profDom = elProfDom ? elProfDom.value : "JAMBI";
+      const kualRaw = DEEP.kual2026 && DEEP.kual2026[item.jabatan] ? DEEP.kual2026[item.jabatan] : "";
+      const pspMatch = profProdi === "PSP"
+        ? (t.isKem ? true : kualRaw.toUpperCase().includes("PEMANFAATAN SUMBER DAYA PERIKANAN"))
+        : (profProdi === "TANGKAP"
+          ? (!t.isKem && (item.prodi.includes("TANGKAP") || kualRaw.toUpperCase().includes("PERIKANAN TANGKAP")))
+          : false);
+      const prodiLabel = profProdi === "PSP" ? "S-1 Pemanfaatan Sumber Daya Perikanan" : (profProdi === "TANGKAP" ? "S-1 Perikanan Tangkap" : "Prodi Lain");
+      const domMatch = item.wilayah === profDom;
+
+      const savedChecks = JSON.parse(localStorage.getItem("cpns-siml-checks") || "{}");
+
+      const autoItems = [
+        {
+          ico: st.passPG ? "✅" : "❌",
+          title: st.passPG ? "Lolos Ambang Batas (PG) Ketiga Subtes SKD 2026" : `Gagal Ambang Batas SKD: ${st.failPG.join(", ")}`,
+          sub: `TWK ${st.twk} (PG ≥ 65) • TIU ${st.tiu} (PG ≥ 80) • TKP ${st.tkp} (PG ≥ 166). Satu subtes gagal = gugur otomatis.`,
+        },
+        {
+          ico: curAkhir >= cutAman ? "✅" : (curAkhir >= cutMin ? "⚠️" : "❌"),
+          title: curAkhir >= cutAman
+            ? `Nilai Akhir (${fmtID(curAkhir)}) ≥ Cutoff Aman (${fmtID(cutAman)})`
+            : (curAkhir >= cutMin
+              ? `Nilai Akhir (${fmtID(curAkhir)}) lolos Cutoff Min (${fmtID(cutMin)}), tapi belum aman margin afirmasi (${fmtID(cutAman)})`
+              : `Nilai Akhir (${fmtID(curAkhir)}) masih di bawah Cutoff 2024 (${fmtID(cutMin)})`),
+          sub: `Cutoff 2024: ${fmtID(cutMin)} | Margin antisipasi afirmasi ${t.isKem ? "+6,00 (sertifikat kehutanan +10%)" : "+3,00 (KDKMP/KNMP TPK ≥ 120)"}.`,
+        },
+        {
+          ico: curSkbVal >= skbAman ? "✅" : (curSkbVal >= skbMin ? "⚠️" : "❌"),
+          title: t.isKem
+            ? `Target SKB CAT Kemenhut: Saat ini ${st.cat} (Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)})`
+            : `Target Komponen SKB KKP: Terbobot ${fmtID(curSkbVal, 1)} (Min ${fmtID(skbMin, 1)} | Aman ${fmtID(skbAman, 1)})`,
+          sub: t.isKem
+            ? `Full CAT Penyuluhan Kehutanan (tanpa fisik). Tanpa sertifikat +10%, kejar skor CAT ≥ ${fmtID(skbAman, 1)}.`
+            : `Rincian Anda: CAT ${st.cat} (50%) • SJT ${st.sjt} (20%) • IQ ${st.iq} (20%) • Karakter ${st.pot} (10%).`,
+        },
+        {
+          ico: pspMatch ? "✅" : (profProdi === "LAIN" ? "⚠️" : "❌"),
+          title: pspMatch ? `Kualifikasi Pendidikan Sesuai (${prodiLabel})` : `Kualifikasi Pendidikan Tidak Cocok / Perlu Cek (${prodiLabel})`,
+          sub: t.isKem
+            ? (profProdi === "PSP" ? "Terverifikasi pada SSCASN 2026: S-1 PEMANFAATAN SUMBER DAYA PERIKANAN masuk daftar Penyuluh Kehutanan." : "Kemenhut Penyuluh Kehutanan hanya diverifikasi untuk S-1 PSP — cek nomenklatur prodi Anda di SSCASN.")
+            : (kualRaw ? `Data kual2026: ${pspMatch ? `memuat ${prodiLabel}` : `${prodiLabel} tidak tercantum`}. Domisili ${domMatch ? "satu wilayah penempatan" : "lintas wilayah (siap penempatan)"}.` : "Cek pengumuman resmi SSCASN 2026."),
+        },
+      ];
+
+      const manualItems = [
+        { id: "doc_ijazah", title: "Dokumen Administrasi: Ijazah & Transkrip Asli Berwarna, IPK Memenuhi Syarat", sub: "Pastikan nama prodi di ijazah persis S-1 Pemanfaatan Sumber Daya Perikanan, bukan fotokopi legalisir." },
+        { id: "doc_nik", title: "KTP / NIK Sama dengan CPNS 2024 + Surat Lamaran Bermeterai", sub: "Syarat wajib agar nilai SKD 2024 (441) dapat digunakan ulang di SSCASN 2026 (jenjang S-1 sama)." },
+        { id: "doc_sert", title: t.isKem ? "Sertifikat Kompetensi / Pelatihan / Magang Kehutanan (+10% SKB)" : "Cek Syarat Khusus Tambahan (Tanpa ANKAPIN untuk PRL/Inspektur)", sub: t.isKem ? "Jika belum punya, tandai kosong dan kompensasi dengan +10 poin lebih tinggi di CAT Penyuluh." : "Penata Kelola di Ditjen PRL & Inspektur Mutu tidak wajib ANKAPIN/ATKAPIN; pastikan pas foto & surat pernyataan siap." },
+        { id: "dev_online", title: "Perangkat SKB Tambahan Online (KKP 3–12 Apr 2027)", sub: "Laptop/PC berkamera & audio aktif + HP/tablet untuk Zoom pengawasan mengarah ke peserta & layar + internet stabil." },
+        { id: "sched_cat", title: "Jadwal & Lokasi SKB CAT BKN Dicatat (30 Mar – 6 Apr 2027)", sub: "Pilih titik lokasi SKB CAT (18–20 Mar 2027) & pantau jadwal pengumuman akhir (15–20 Apr 2027)." },
+      ];
+
+      document.getElementById("siml-checklist").innerHTML =
+        autoItems.map(a => `
+          <div class="chk-item">
+            <span class="chk-ico">${a.ico}</span>
+            <div><strong>${a.title}</strong><span>${a.sub}</span></div>
+          </div>
+        `).join("") +
+        manualItems.map(m => {
+          const checked = !!savedChecks[m.id];
+          return `
+            <label class="chk-item" style="cursor:pointer;">
+              <input type="checkbox" data-chk="${m.id}" ${checked ? "checked" : ""} />
+              <div><strong>${checked ? "✅ " : "⚠️ "}${m.title}</strong><span>${m.sub}</span></div>
+            </label>
+          `;
+        }).join("");
+
+      document.querySelectorAll("#siml-checklist input[data-chk]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const cur = JSON.parse(localStorage.getItem("cpns-siml-checks") || "{}");
+          cur[cb.dataset.chk] = cb.checked;
+          localStorage.setItem("cpns-siml-checks", JSON.stringify(cur));
+          renderChecklist(getSimState());
+        });
+      });
+    }
+
+    function renderSimulatorKelulusan(fromHero = false) {
+      const st = getSimState();
+
+      // Update labels & PG styling
+      document.getElementById("v-siml-twk").textContent = `${st.twk} / 150`;
+      document.getElementById("v-siml-tiu").textContent = `${st.tiu} / 175`;
+      document.getElementById("v-siml-tkp").textContent = `${st.tkp} / 225`;
+      document.getElementById("v-siml-cat").textContent = st.cat;
+      document.getElementById("v-siml-sjt").textContent = st.sjt;
+      document.getElementById("v-siml-iq").textContent = st.iq;
+      document.getElementById("v-siml-pot").textContent = st.pot;
+      const tgtProbPct = Number(elTgtProb.value);
+      document.getElementById("v-siml-target-prob").textContent = `${tgtProbPct}%`;
+      document.getElementById("siml-rev-hdr").textContent = `${tgtProbPct}%`;
+
+      document.getElementById("row-siml-twk").classList.toggle("pg-fail", st.twk < 65);
+      document.getElementById("row-siml-tiu").classList.toggle("pg-fail", st.tiu < 80);
+      document.getElementById("row-siml-tkp").classList.toggle("pg-fail", st.tkp < 166);
+
+      const pgEl = document.getElementById("siml-pg-banner");
+      const topSt = document.getElementById("siml-top-status");
+      if (st.passPG) {
+        pgEl.className = "siml-pg-banner siml-pg-ok";
+        pgEl.textContent = `✅ Lulus Ambang Batas (PG) SKD 2026 — TWK ${st.twk} (≥65), TIU ${st.tiu} (≥80), TKP ${st.tkp} (≥166).`;
+        topSt.className = "badge b-high";
+        topSt.textContent = `PG Lulus • Akhir ${fmtID(st.akhirKkp)}`;
+      } else {
+        pgEl.className = "siml-pg-banner siml-pg-bad";
+        pgEl.textContent = `❌ ${st.failPG.join(" • ")} — Satu subtes gagal PG = otomatis gugur di tahap SKD.`;
+        topSt.className = "badge b-hard";
+        topSt.textContent = st.failPG[0];
+      }
+
+      // Sync with Hero sliders (without loop)
+      if (!fromHero && !syncingSim) {
+        syncingSim = true;
+        slSkd.value = clampNum(st.skd, 311, 510);
+        slSkb.value = clampNum(Math.round(st.skbKkp), 0, 100);
+        updateSim(true);
+        syncingSim = false;
+      }
+
+      // Summary bar
+      const sSkd40 = (st.skd / 550) * 40;
+      const sSkb60 = st.skbKkp * 0.6;
+      const baseP = st.passPG ? predProb(st.akhirKkp) * 100 : 0;
+      const winP = windowProb(st.akhirKkp);
+      document.getElementById("siml-out-skd").textContent = st.skd;
+      document.getElementById("siml-out-skd40").textContent = `Modal ${fmtID(sSkd40)} poin (40%)`;
+      document.getElementById("siml-out-skb").textContent = fmtID(st.skbKkp);
+      document.getElementById("siml-out-skb60").textContent = `Skor ${fmtID(sSkb60)} poin (Kemenhut CAT: ${st.skbKem})`;
+      document.getElementById("siml-out-akhir").textContent = fmtID(st.akhirKkp);
+      document.getElementById("siml-out-akhir-kem").textContent = `Nilai Akhir Kemenhut: ${fmtID(st.akhirKem)}`;
+      document.getElementById("siml-out-baseprob").textContent = st.passPG ? `${fmtID(baseP, 1)}%` : "0% (Gugur PG)";
+      document.getElementById("siml-out-baseprob").style.color = st.passPG ? (baseP >= 75 ? "var(--success)" : baseP >= 45 ? "var(--primary)" : "var(--danger)") : "var(--danger)";
+      document.getElementById("siml-out-winprob").textContent = winP.n > 0
+        ? `Pembanding ±1,5: ${fmtID(winP.pct, 0)}% P/L (n=${winP.n})`
+        : "Pembanding ±1,5: di luar rentang sampel 2024";
+
+      // 5 Formation Cards
+      document.getElementById("siml-cards").innerHTML = SIM_TARGETS.map(t => {
+        const akhir = t.isKem ? st.akhirKem : st.akhirKkp;
+        const prob = formationProbRange(t, akhir, st.passPG);
+        const bm = probBadgeMeta(prob.mid, st.passPG);
+        const cutMin = t.stats.min;
+        const cutAman = cutMin + t.afirmMargin;
+        const skbMin = clampNum((cutMin - sSkd40) / 0.6, 0, 100);
+        const skbAman = clampNum((cutAman - sSkd40) / 0.6, 0, 100);
+        const dash = ((prob.mid / 100) * 188.5).toFixed(1); // r=30 -> C=188.5
+        const formScore = calcScore(t.item);
+
+        // Realistic KKP breakdown for SKB Aman
+        const compTxt = t.isKem
+          ? `Full CAT Penyuluhan: target minimal <strong>${fmtID(skbMin, 1)}</strong>, atau <strong>${fmtID(skbAman, 1)}</strong> untuk menutupi +10% sertifikat pesaing.`
+          : `Rekomendasi aman (${fmtID(skbAman, 1)}): rata semua <strong>${fmtID(skbAman, 1)}</strong>, atau kombinasi CAT <strong>${fmtID(Math.max(50, skbAman - 3), 0)}</strong> · SJT <strong>${fmtID(Math.min(95, skbAman + 4), 0)}</strong> · IQ <strong>${fmtID(Math.min(95, skbAman + 2), 0)}</strong> · Karakter <strong>${fmtID(Math.min(95, skbAman + 3), 0)}</strong>.`;
+
+        return `
+          <div class="siml-fcard" style="border-top: 3px solid ${t.color}">
+            <div class="siml-fhead">
+              <div>
+                <div class="siml-ftitle">${t.label}</div>
+                <div class="siml-fsub">${t.item.kuota} kursi UMUM • Skor Indeks ${formScore}/100 • ${t.noDataNote}</div>
+              </div>
+              <span class="badge ${bm.cls}">${bm.txt}</span>
+            </div>
+            <div class="siml-gauge-row">
+              <svg viewBox="0 0 76 76" width="76" height="76" style="flex-shrink:0" role="img" aria-label="Peluang ${prob.mid}%">
+                <circle cx="38" cy="38" r="30" fill="none" class="svg-ring-bg" stroke-width="8" />
+                <circle cx="38" cy="38" r="30" fill="none" stroke="${bm.color}" stroke-width="8"
+                  stroke-dasharray="${dash} 188.5" stroke-linecap="round" transform="rotate(-90 38 38)" />
+                <text x="38" y="36" font-size="13.5" font-weight="800" class="svg-txt" text-anchor="middle">${st.passPG ? `${prob.mid}%` : "0%"}</text>
+                <text x="38" y="48" font-size="7.5" font-weight="700" class="svg-muted" text-anchor="middle">${st.passPG ? `${prob.lo}–${prob.hi}%` : "Gugur PG"}</text>
+              </svg>
+              <div class="siml-metrics">
+                <div class="siml-mitem"><span>Cutoff / Med / Avg</span><strong>${fmtID(cutMin, 1)} / ${fmtID(t.stats.med, 1)} / ${fmtID(t.stats.mean, 1)}</strong></div>
+                <div class="siml-mitem"><span>Nilai Akhir Anda</span><strong>${fmtID(akhir)}</strong></div>
+                <div class="siml-mitem"><span>SKB Minimum</span><strong>${fmtID(skbMin, 1)}</strong></div>
+                <div class="siml-mitem"><span>SKB Aman (+${fmtID(t.afirmMargin, 0)})</span><strong style="color:${t.color}">${fmtID(skbAman, 1)}</strong></div>
+              </div>
+            </div>
+            <div class="siml-comp-line">${compTxt}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Reverse Mode Table (Target Probability -> Required SKB)
+      const tgtP = tgtProbPct / 100;
+      document.getElementById("siml-rev-tbody").innerHTML = SIM_TARGETS.map(t => {
+        const reqAkhir = invProb(tgtP, t.qShift);
+        const reqSkb = (reqAkhir - sSkd40) / 0.6;
+        const curSkbForT = t.isKem ? st.skbKem : st.skbKkp;
+        const ok = st.passPG && curSkbForT >= reqSkb;
+        const compStr = reqSkb > 100
+          ? `<span style="color:var(--danger); font-weight:700;">Di luar batas (&gt;100) — butuh naik SKD</span>`
+          : (t.isKem
+            ? `CAT Penyuluhan ≥ <strong>${fmtID(Math.max(0, reqSkb), 1)}</strong> (atau +10% sertifikat)`
+            : `Rata <strong>${fmtID(Math.max(0, reqSkb), 1)}</strong> (CAT ${fmtID(Math.max(0, reqSkb - 2), 0)} · SJT ${fmtID(Math.min(100, reqSkb + 3), 0)} · IQ ${fmtID(Math.min(100, reqSkb + 1), 0)} · Kar ${fmtID(Math.min(100, reqSkb + 2), 0)})`);
+        return `
+          <tr>
+            <td><strong>${t.label}</strong><span class="unit-sub">${t.item.kuota} kursi${t.thin ? " • estimasi, data tipis" : ""}</span></td>
+            <td class="num">${fmtID(reqAkhir)}</td>
+            <td class="num">${reqSkb > 100 ? "&gt; 100" : fmtID(Math.max(0, reqSkb), 2)}</td>
+            <td>${compStr}</td>
+            <td><span class="badge ${ok ? "b-high" : "b-tight"}">${!st.passPG ? "Gugur PG" : (ok ? `Tercapai (${fmtID(curSkbForT, 1)})` : `Kurang ${fmtID(Math.max(0, reqSkb - curSkbForT), 1)} poin`)}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      // TWK Scenarios Table (base SKD 2024: TWK 85, TIU 155, TKP 201 = 441)
+      const base24Akhir = (441 / 550) * 40 + st.skbKkp * 0.6;
+      const base24Prob = predProb(base24Akhir) * 100;
+      const curSimProb = st.passPG ? predProb(st.akhirKkp) * 100 : 0;
+
+      const recBox = document.getElementById("siml-twk-rec");
+      if (st.skd <= 441 || !st.passPG) {
+        recBox.innerHTML = `<strong>Rekomendasi Otomatis: PAKAI NILAI SKD 2024 (441).</strong><br>
+          Dengan SKB ${fmtID(st.skbKkp, 1)}, SKD 2024 (441) memberi Nilai Akhir <strong>${fmtID(base24Akhir)}</strong> (peluang dasar <strong>${fmtID(base24Prob, 1)}%</strong>). Tes ulang berisiko menurunkan TIU (155) / TKP (201) yang sudah jauh di atas rata-rata pemenang 2024, bahkan risiko gugur PG — dan begitu ikut SKD 2026, nilai 441 otomatis hangus.`;
+      } else {
+        const gainP = curSimProb - base24Prob;
+        const savedSkb = ((st.skd - 441) / 550 * 40) / 0.6;
+        recBox.innerHTML = gainP >= 4
+          ? `<strong>Rekomendasi Otomatis: TES ULANG HANYA JIKA YAKIN TEMBUS SKD ${st.skd}+.</strong><br>
+             Simulasi Anda (SKD ${st.skd}) menaikkan peluang dasar <strong>+${fmtID(gainP, 1)}%</strong> (${fmtID(base24Prob, 1)}% &rarr; ${fmtID(curSimProb, 1)}%) dan menghemat target SKB <strong>${fmtID(savedSkb)} poin</strong>. Namun ingat risikonya: nilai SKD 2024 (441) hangus bila ikut tes ulang, dan jika salah satu subtes turun di bawah PG maka langsung gugur.`
+          : `<strong>Rekomendasi Otomatis: TETAP PAKAI SKD 2024 (441).</strong><br>
+             Kenaikan simulasi ke SKD ${st.skd} hanya menambah peluang dasar <strong>+${fmtID(gainP, 1)}%</strong> (hemat SKB ${fmtID(savedSkb)} poin) — tidak sebanding dengan risiko tes ulang (TIU 155 &amp; TKP 201 bisa turun atau gugur PG). Lebih efisien fokus mengejar SKB (bobot 60%).`;
+      }
+
+      const deltas = [0, 5, 10, 15, 20, 25, 30, 35, 40];
+      document.getElementById("siml-twk-tbody").innerHTML = deltas.map(d => {
+        const twkNew = 85 + d;
+        const skdNew = 441 + d;
+        const akhNew = (skdNew / 550) * 40 + st.skbKkp * 0.6;
+        const skbHemat = ((d / 550) * 40) / 0.6;
+        const pNew = predProb(akhNew) * 100;
+        const dp = pNew - base24Prob;
+        return `
+          <tr class="${d === 0 ? "row-you" : ""}">
+            <td><strong>${d === 0 ? "Baseline 2024 (TWK 85)" : `TWK 85 &rarr; ${twkNew} (+${d})`}</strong></td>
+            <td class="num">${skdNew}</td>
+            <td class="num">${fmtID(akhNew)}</td>
+            <td class="num">${d === 0 ? "0,00" : `-${fmtID(skbHemat)} poin`}</td>
+            <td class="num">${fmtID(pNew, 1)}% ${d > 0 ? `<span style="color:var(--success); font-size:0.74rem">(+${fmtID(dp, 1)}%)</span>` : ""}</td>
+          </tr>
+        `;
+      }).join("");
+
+      drawProbCurve(st);
+      renderChecklist(st);
+    }
+
+    // Input wiring for Simulator Kelulusan
+    elUse24.addEventListener("change", () => {
+      if (elUse24.checked) {
+        elTwk.value = 85; elTiu.value = 155; elTkp.value = 201;
+      }
+      renderSimulatorKelulusan();
+    });
+    [elTwk, elTiu, elTkp].forEach(el => {
+      el.addEventListener("input", () => {
+        elUse24.checked = (Number(elTwk.value) === 85 && Number(elTiu.value) === 155 && Number(elTkp.value) === 201);
+        renderSimulatorKelulusan();
+      });
+    });
+    [elCat, elSjt, elIq, elPot, elTgtProb].forEach(el => el.addEventListener("input", () => renderSimulatorKelulusan()));
+    elChkSel.addEventListener("change", () => renderChecklist(getSimState()));
+    if (elProfProdi) elProfProdi.addEventListener("change", () => renderChecklist(getSimState()));
+    if (elProfDom) elProfDom.addEventListener("change", () => renderChecklist(getSimState()));
+
+    document.getElementById("btn-siml-reset24").addEventListener("click", () => {
+      elUse24.checked = true;
+      elTwk.value = 85; elTiu.value = 155; elTkp.value = 201;
+      renderSimulatorKelulusan();
+    });
+    document.getElementById("btn-siml-twk100").addEventListener("click", () => {
+      elUse24.checked = false;
+      elTwk.value = 100; elTiu.value = 155; elTkp.value = 201;
+      renderSimulatorKelulusan();
+    });
+    document.getElementById("btn-siml-skb75").addEventListener("click", () => {
+      elCat.value = 75; elSjt.value = 75; elIq.value = 75; elPot.value = 75;
+      renderSimulatorKelulusan();
+    });
+    document.getElementById("btn-siml-skb0").addEventListener("click", () => {
+      elCat.value = 0; elSjt.value = 0; elIq.value = 0; elPot.value = 0;
+      renderSimulatorKelulusan();
+    });
 
     function setView(view) {
       if (!VIEW_META[view]) view = "all";
@@ -2574,6 +3723,9 @@
       if (view === "all" || view === "peta-visual") {
         setTimeout(() => renderVisualSuite(), 30);
       }
+      if (view === "all" || view === "simulator-lulus") {
+        setTimeout(() => drawProbCurve(getSimState()), 30);
+      }
     }
 
     document.querySelectorAll("#nav-tabs .sb-item[data-view]").forEach(btn => {
@@ -2584,20 +3736,36 @@
     });
     document.getElementById("btn-back-all").addEventListener("click", () => setView("all"));
 
-    // Update sidebar score chip whenever simulator moves
+    // Two-way sync between Hero sliders and Simulator Kelulusan + Sidebar chip
     const origUpdateSim = updateSim;
-    updateSim = function() {
+    updateSim = function(skipBackSync = false) {
       origUpdateSim();
       const sbChip = document.getElementById("sb-score-val");
       if (sbChip) sbChip.textContent = `${curSkd} • ${document.getElementById("out-akhir").textContent}`;
+      if (!skipBackSync && !syncingSim) {
+        syncingSim = true;
+        // Adjust TWK smoothly to reflect Hero SKD change while keeping TIU/TKP clamped
+        const diff = curSkd - (Number(elTwk.value) + Number(elTiu.value) + Number(elTkp.value));
+        if (diff !== 0) {
+          const nextTwk = clampNum(Math.round((Number(elTwk.value) + diff) / 5) * 5, 50, 150);
+          elTwk.value = nextTwk;
+          const rem = curSkd - (nextTwk + Number(elTiu.value) + Number(elTkp.value));
+          if (rem !== 0) elTkp.value = clampNum(Number(elTkp.value) + rem, 140, 225);
+          elUse24.checked = (Number(elTwk.value) === 85 && Number(elTiu.value) === 155 && Number(elTkp.value) === 201);
+        }
+        elCat.value = curSkb; elSjt.value = curSkb; elIq.value = curSkb; elPot.value = curSkb;
+        renderSimulatorKelulusan(true);
+        syncingSim = false;
+      }
     };
     slSkd.removeEventListener("input", origUpdateSim);
     slSkb.removeEventListener("input", origUpdateSim);
-    slSkd.addEventListener("input", updateSim);
-    slSkb.addEventListener("input", updateSim);
+    slSkd.addEventListener("input", () => updateSim(false));
+    slSkb.addEventListener("input", () => updateSim(false));
 
     syncRegionCards();
-    updateSim();
+    updateSim(false);
+    renderSimulatorKelulusan(true);
     setView("all");
   </script>
 </body>
