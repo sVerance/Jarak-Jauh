@@ -573,6 +573,43 @@
     .st-card .st-l { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .st-card .st-v { font-size: 1.35rem; font-weight: 800; margin: 2px 0; }
     .st-card .st-s { font-size: 0.78rem; color: var(--text-2); }
+
+    /* Visual Analytics Suite */
+    .viz-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 960px) { .viz-grid { grid-template-columns: 1fr; } }
+    .viz-box { position: relative; }
+    .viz-tip {
+      position: fixed;
+      z-index: 1200;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      max-width: 280px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+      display: none;
+    }
+    .bubble-g { cursor: pointer; transition: opacity 0.15s; }
+    .bubble-g:hover circle { stroke-width: 3; filter: brightness(1.08); }
+    .scatter-pt { cursor: pointer; transition: r 0.12s; }
+    .scatter-pt:hover { stroke: #fff; stroke-width: 2; }
+    @keyframes pulseRing {
+      0% { r: 7; opacity: 0.85; }
+      100% { r: 19; opacity: 0; }
+    }
+    .you-pulse { animation: pulseRing 1.8s ease-out infinite; }
+    .sub-comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .sub-comp-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px; padding: 13px 15px; }
+    .sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .sc-head strong { font-size: 0.86rem; }
+    .sc-bar-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .sc-line { display: grid; grid-template-columns: 76px 1fr 42px; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 700; }
+    .sc-track { height: 9px; background: var(--surface); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .sc-fill { height: 100%; border-radius: 999px; }
   </style>
 </head>
 <body>
@@ -583,7 +620,8 @@
         <span>CPNS 2026 Intelligence</span>
       </div>
       <div class="nav-links">
-        <a class="nav-pill" href="#infografik">Infografik 2024</a>
+        <a class="nav-pill" href="#peta-visual">Peta Visual</a>
+        <a class="nav-pill" href="#infografik">Distribusi 2024</a>
         <a class="nav-pill" href="#rekomendasi">Rekomendasi</a>
         <a class="nav-pill" href="#aturan-skb">Aturan SKB</a>
         <a class="nav-pill" href="#tabel-formasi">Tabel Formasi</a>
@@ -654,6 +692,50 @@
         <div class="k-label">Terdekat Domisili (#5)</div>
         <div class="k-val">2 Kursi</div>
         <div class="k-sub">Kemenhut SKW II Muara Bulian • 50+ jurusan &amp; +10% afirmasi</div>
+      </div>
+    </section>
+
+    <!-- Peta Visual Interaktif (Kuadran 5 Pilihan + Scatter 2024 + Profil Subtes) -->
+    <section id="peta-visual">
+      <div class="viz-grid">
+        <div class="card viz-box" style="margin-bottom:0">
+          <div class="card-head">
+            <div>
+              <h2>Kuadran Keputusan: Kedekatan vs Peluang (5 Pilihan)</h2>
+              <p class="desc">Ukuran lingkaran = <strong>Kuota Kursi</strong>. Arahkan kursor atau <strong>klik lingkaran</strong> untuk riset detail.</p>
+            </div>
+            <span class="badge b-high">Interaktif</span>
+          </div>
+          <svg id="viz-quadrant" viewBox="0 0 520 310" width="100%" style="display:block; max-height:320px;" role="img" aria-label="Kuadran Matriks Keputusan 5 Pilihan"></svg>
+        </div>
+
+        <div class="card viz-box" style="margin-bottom:0">
+          <div class="card-head">
+            <div>
+              <h2>Peta Sebaran SKD &times; SKB 2024 (99 Peserta S-1/D-IV)</h2>
+              <p class="desc">Bintang biru <strong>(&#9733; ANDA)</strong> bergerak otomatis mengikuti slider SKD &amp; SKB di atas. Hover titik untuk nama &amp; skor.</p>
+            </div>
+            <span class="badge b-med" id="scatter-badge">Zona Lulus</span>
+          </div>
+          <div class="legend-row" style="margin-bottom:4px">
+            <span><span class="leg-dot" style="background:#059669"></span>Lulus P/L (50)</span>
+            <span><span class="leg-dot" style="background:#ef4444"></span>Tidak Lulus TL (47)</span>
+            <span><span class="leg-dot" style="background:#0284c7"></span>&#9733; Posisi Anda</span>
+            <span><span class="leg-dot" style="background:#0d9488"></span>Garis Rata-rata P/L (73,2)</span>
+          </div>
+          <svg id="viz-scatter" viewBox="0 0 560 285" width="100%" style="display:block; max-height:295px;" role="img" aria-label="Scatter Plot SKD vs SKB 2024"></svg>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <div>
+            <h2>Profil Subtes Anda vs Rata-rata S-1/D-IV KKP 2024</h2>
+            <p class="desc">Perbandingan langsung <strong>TWK 85 | TIU 155 | TKP 201 (Total 441)</strong> melawan rata-rata 50 pemenang (P/L) dan 47 peserta gagal (TL).</p>
+          </div>
+          <span class="badge b-high">Keunggulan: TIU +10,6 &amp; TKP +7,3</span>
+        </div>
+        <div class="sub-comp-grid" id="viz-subtest"></div>
       </div>
     </section>
 
@@ -1154,6 +1236,9 @@
     </div>
   </div>
 
+  <!-- Floating Tooltip -->
+  <div class="viz-tip" id="viz-tip"></div>
+
   <!-- Slide-over Detail Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop">
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
@@ -1323,7 +1408,183 @@
       document.getElementById("ds-modal-sub").textContent = `Dengan target SKB ${curSkb} (${sSkb.toFixed(1).replace(".", ",")} poin), nilai akhir ${akhir.toFixed(2).replace(".", ",")} melampaui ${beatPl} dari ${PL24_AKHIR.length} pemenang P/L 2024.`;
 
       renderHistogram();
+      renderVisualSuite();
       render();
+    }
+
+    const vizTip = document.getElementById("viz-tip");
+    function showTip(e, html) {
+      vizTip.innerHTML = html;
+      vizTip.style.display = "block";
+      const x = Math.min(window.innerWidth - 295, e.clientX + 14);
+      const y = Math.min(window.innerHeight - 140, e.clientY + 14);
+      vizTip.style.left = Math.max(8, x) + "px";
+      vizTip.style.top = Math.max(8, y) + "px";
+    }
+    function hideTip() { vizTip.style.display = "none"; }
+
+    function renderQuadrant() {
+      const svg = document.getElementById("viz-quadrant");
+      // 5 Pilihan Final mapped to (proximityY: 0=Jakarta, 50=Padang, 92=Muara Bulian/Jambi)
+      const nodes = [
+        { idx: 0, short: "Inspektur Mutu", sub: "99 kursi • Pusat", prox: 18, r: 34, color: "#059669" },
+        { idx: 1, short: "Penata Kelola Pusat", sub: "19 kursi • Pusat", prox: 34, r: 22, color: "#0284c7" },
+        { idx: 6, short: "Penata Kelola Padang", sub: "5 kursi • Padang", prox: 60, r: 16, color: "#0d9488" },
+        { idx: 7, short: "Pengelola Prod. Padang", sub: "2 kursi • Padang", prox: 72, r: 12, color: "#6366f1" },
+        { idx: 8, short: "Kemenhut Wil. II", sub: "2 kursi • Batanghari", prox: 88, r: 12, color: "#ef4444" },
+      ];
+      // Plot area: x [62..495] for score [30..100], y [28..268] for prox [100..0]
+      const xOf = sc => 62 + ((Math.max(30, Math.min(100, sc)) - 30) / 70) * 425;
+      const yOf = pr => 268 - (pr / 100) * 238;
+
+      const bubbles = nodes.map(n => {
+        const item = FORMASI[n.idx];
+        const sc = calcScore(item);
+        const cx = Math.round(xOf(sc));
+        const cy = Math.round(yOf(n.prox));
+        const lblX = cx > 370 ? cx - n.r - 6 : cx + n.r + 6;
+        const anchor = cx > 370 ? "end" : "start";
+        return `
+          <g class="bubble-g" data-fidx="${n.idx}" data-sc="${sc}">
+            <circle cx="${cx}" cy="${cy}" r="${n.r}" fill="${n.color}" fill-opacity="0.24" stroke="${n.color}" stroke-width="2.2" />
+            <text x="${cx}" y="${cy + 3.5}" font-size="${n.r > 20 ? 11.5 : 9.5}" font-weight="800" fill="${n.color}" text-anchor="middle">${item.kuota}</text>
+            <text x="${lblX}" y="${cy - 2}" font-size="10" font-weight="800" class="svg-txt" text-anchor="${anchor}">${n.short}</text>
+            <text x="${lblX}" y="${cy + 10}" font-size="8.8" font-weight="600" class="svg-muted" text-anchor="${anchor}">Skor ${sc}/100 • ${item.kuota} kursi</text>
+          </g>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <!-- Ideal zone highlight (top-right: dekat & peluang tinggi) -->
+        <rect x="275" y="28" width="220" height="120" rx="8" fill="#059669" fill-opacity="0.07" />
+        <text x="488" y="44" font-size="9" font-weight="800" fill="#059669" text-anchor="end">ZONA IDEAL (Dekat &amp; Aman)</text>
+        <!-- Grid -->
+        <line x1="62" y1="148" x2="495" y2="148" class="svg-grid" stroke-dasharray="4 4" />
+        <line x1="275" y1="28" x2="275" y2="268" class="svg-grid" stroke-dasharray="4 4" />
+        <line x1="62" y1="268" x2="495" y2="268" class="svg-grid" stroke-width="1.5" />
+        <line x1="62" y1="28" x2="62" y2="268" class="svg-grid" stroke-width="1.5" />
+        <!-- Y-axis labels -->
+        <text x="54" y="56" font-size="9.5" font-weight="700" class="svg-muted" text-anchor="end">Jambi</text>
+        <text x="54" y="128" font-size="9.5" font-weight="700" class="svg-muted" text-anchor="end">Padang</text>
+        <text x="54" y="226" font-size="9.5" font-weight="700" class="svg-muted" text-anchor="end">Jakarta</text>
+        <!-- X-axis labels -->
+        <text x="62" y="285" font-size="9.5" class="svg-muted" text-anchor="middle">30 (Ketat)</text>
+        <text x="275" y="285" font-size="9.5" class="svg-muted" text-anchor="middle">65 (Sedang)</text>
+        <text x="485" y="285" font-size="9.5" class="svg-muted" text-anchor="middle">100 (Sangat Aman)</text>
+        <text x="278" y="302" font-size="10" font-weight="800" class="svg-txt" text-anchor="middle">Skor Peluang Lolos (Dinamis SKD ${curSkd}) &rarr;</text>
+        ${bubbles}
+      `;
+
+      svg.querySelectorAll(".bubble-g").forEach(g => {
+        const idx = Number(g.dataset.fidx);
+        const item = FORMASI[idx];
+        const sc = g.dataset.sc;
+        g.addEventListener("mousemove", e => showTip(e, `<strong>${item.instansi} — ${item.jabatan}</strong><br>${item.kota}<br>Kuota: <strong>${item.kuota} kursi</strong> | Skor: <strong>${sc}/100</strong><br><span style="color:#7dd3fc">Klik lingkaran untuk riset 2024</span>`));
+        g.addEventListener("mouseleave", hideTip);
+        g.addEventListener("click", () => openDrawer(item));
+      });
+    }
+
+    function renderScatter() {
+      const svg = document.getElementById("viz-scatter");
+      const pts = (DEEP.s1Fish2024 || []).filter(p => p.skb > 0);
+      // X: SKD [370..480] -> [52..538], Y: SKB [45..82] -> [242..22]
+      const xOf = skd => 52 + ((Math.max(370, Math.min(480, skd)) - 370) / 110) * 486;
+      const yOf = skb => 242 - ((Math.max(45, Math.min(82, skb)) - 45) / 37) * 220;
+
+      // Iso-line for Nilai Akhir = 73.2 (average P/L of S-1/D-IV 2024): skb = (73.2 - (skd/550)*40)/0.6
+      const skbAt380 = (73.2 - (380 / 550) * 40) / 0.6;
+      const skbAt480 = (73.2 - (480 / 550) * 40) / 0.6;
+
+      const circles = pts.map((p, idx) => {
+        const cx = xOf(p.skd).toFixed(1);
+        const cy = yOf(p.skb).toFixed(1);
+        const isPl = p.ket.startsWith("P/L");
+        const fill = isPl ? "#059669" : "#ef4444";
+        return `<circle class="scatter-pt" data-pidx="${idx}" cx="${cx}" cy="${cy}" r="${isPl ? 4.8 : 4.2}" fill="${fill}" fill-opacity="${isPl ? 0.85 : 0.68}" />`;
+      }).join("");
+
+      const ux = xOf(curSkd).toFixed(1);
+      const uy = yOf(curSkb).toFixed(1);
+      const curAkh = (curSkd / 550) * 40 + curSkb * 0.6;
+      const sb = document.getElementById("scatter-badge");
+      if (curAkh >= 73.2) { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Di Atas Rata-rata P/L (73,2)`; sb.className = "badge b-high"; }
+      else if (curAkh >= 68.0) { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Zona Bersaing`; sb.className = "badge b-med"; }
+      else { sb.textContent = `Akhir ${curAkh.toFixed(1)} • Zona Rawan`; sb.className = "badge b-tight"; }
+
+      svg.innerHTML = `
+        <!-- Grid -->
+        <line x1="52" y1="242" x2="538" y2="242" class="svg-grid" stroke-width="1.5" />
+        <line x1="52" y1="22" x2="52" y2="242" class="svg-grid" stroke-width="1.5" />
+        <line x1="52" y1="${yOf(60).toFixed(1)}" x2="538" y2="${yOf(60).toFixed(1)}" class="svg-grid" stroke-dasharray="3 3" />
+        <line x1="52" y1="${yOf(70).toFixed(1)}" x2="538" y2="${yOf(70).toFixed(1)}" class="svg-grid" stroke-dasharray="3 3" />
+        <line x1="${xOf(420).toFixed(1)}" y1="22" x2="${xOf(420).toFixed(1)}" y2="242" class="svg-grid" stroke-dasharray="3 3" />
+        <line x1="${xOf(441).toFixed(1)}" y1="22" x2="${xOf(441).toFixed(1)}" y2="242" stroke="#0284c7" stroke-opacity="0.35" stroke-dasharray="4 3" />
+
+        <!-- Iso-line Akhir 73.2 -->
+        <line x1="${xOf(380).toFixed(1)}" y1="${yOf(skbAt380).toFixed(1)}" x2="${xOf(480).toFixed(1)}" y2="${yOf(skbAt480).toFixed(1)}" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="534" y="${(yOf(skbAt480) - 6).toFixed(1)}" font-size="9" font-weight="800" fill="#0d9488" text-anchor="end">Batas Rata-rata P/L (Akhir 73,2)</text>
+
+        <!-- Axis labels -->
+        <text x="45" y="245" font-size="9.5" class="svg-muted" text-anchor="end">45</text>
+        <text x="45" y="${(yOf(60) + 3).toFixed(1)}" font-size="9.5" class="svg-muted" text-anchor="end">60</text>
+        <text x="45" y="${(yOf(70) + 3).toFixed(1)}" font-size="9.5" class="svg-muted" text-anchor="end">70</text>
+        <text x="45" y="27" font-size="9.5" class="svg-muted" text-anchor="end">82</text>
+        <text x="16" y="135" font-size="9.5" font-weight="800" class="svg-muted" text-anchor="middle" transform="rotate(-90 16 135)">Nilai SKB (60%)</text>
+
+        <text x="52" y="258" font-size="9.5" class="svg-muted" text-anchor="middle">370</text>
+        <text x="${xOf(400).toFixed(1)}" y="258" font-size="9.5" class="svg-muted" text-anchor="middle">400</text>
+        <text x="${xOf(420).toFixed(1)}" y="258" font-size="9.5" class="svg-muted" text-anchor="middle">420</text>
+        <text x="${xOf(441).toFixed(1)}" y="258" font-size="9.5" font-weight="800" fill="#0284c7" text-anchor="middle">441</text>
+        <text x="${xOf(460).toFixed(1)}" y="258" font-size="9.5" class="svg-muted" text-anchor="middle">460</text>
+        <text x="536" y="258" font-size="9.5" class="svg-muted" text-anchor="end">480</text>
+        <text x="295" y="276" font-size="10" font-weight="800" class="svg-txt" text-anchor="middle">Total Nilai SKD (40%) &rarr;</text>
+
+        ${circles}
+
+        <!-- YOU marker -->
+        <circle class="you-pulse" cx="${ux}" cy="${uy}" r="8" fill="none" stroke="#0284c7" stroke-width="2" />
+        <circle cx="${ux}" cy="${uy}" r="7.5" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+        <text x="${ux}" y="${Number(uy) + 3.5}" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">&#9733;</text>
+        <rect x="${Math.min(440, Number(ux) + 10)}" y="${Math.max(12, Number(uy) - 14)}" width="92" height="19" rx="5" fill="#0284c7" />
+        <text x="${Math.min(440, Number(ux) + 10) + 46}" y="${Math.max(12, Number(uy) - 14) + 13}" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">ANDA (${curSkd} / ${curSkb})</text>
+      `;
+
+      svg.querySelectorAll(".scatter-pt").forEach(c => {
+        const p = pts[Number(c.dataset.pidx)];
+        c.addEventListener("mousemove", e => showTip(e,
+          `${p.nama ? `<strong>${p.nama}</strong><br>` : ""}<strong>${p.jab}</strong><br>${p.deg}<br>SKD: <strong>${p.skd}</strong> (${p.twk}/${p.tiu}/${p.tkp}) • SKB: <strong>${p.skb}</strong><br>Akhir: <strong>${p.akh}</strong> • Status: <strong style="color:${p.ket.startsWith('P/L') ? '#34d399' : '#f87171'}">${p.ket}</strong>`
+        ));
+        c.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    function renderSubtestProfile() {
+      const items = [
+        { name: "TWK (Maks 150)", max: 150, you: 85, pl: 100.3, tl: 92.6, diff: "-15,3 vs P/L", cls: "b-tight" },
+        { name: "TIU (Maks 175)", max: 175, you: 155, pl: 144.4, tl: 139.9, diff: "+10,6 vs P/L", cls: "b-high" },
+        { name: "TKP (Maks 225)", max: 225, you: 201, pl: 193.7, tl: 193.1, diff: "+7,3 vs P/L", cls: "b-high" },
+        { name: "Total SKD (Maks 550)", max: 550, you: 441, pl: 438.4, tl: 425.6, diff: "+2,6 vs P/L", cls: "b-high" },
+      ];
+      document.getElementById("viz-subtest").innerHTML = items.map(m => `
+        <div class="sub-comp-card">
+          <div class="sc-head">
+            <strong>${m.name}</strong>
+            <span class="badge ${m.cls}">${m.diff}</span>
+          </div>
+          <div class="sc-bar-wrap">
+            <div class="sc-line"><span style="color:var(--primary)">Anda</span><div class="sc-track"><div class="sc-fill" style="width:${(m.you/m.max*100).toFixed(1)}%; background:var(--primary)"></div></div><span class="num">${m.you}</span></div>
+            <div class="sc-line"><span style="color:var(--success)">Avg P/L</span><div class="sc-track"><div class="sc-fill" style="width:${(m.pl/m.max*100).toFixed(1)}%; background:var(--success)"></div></div><span class="num">${m.pl}</span></div>
+            <div class="sc-line"><span style="color:var(--danger)">Avg TL</span><div class="sc-track"><div class="sc-fill" style="width:${(m.tl/m.max*100).toFixed(1)}%; background:#ef4444"></div></div><span class="num">${m.tl}</span></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderVisualSuite() {
+      renderQuadrant();
+      renderScatter();
+      renderSubtestProfile();
     }
 
     function render() {
