@@ -597,6 +597,47 @@
       padding: 12px 14px;
       min-width: 0;
     }
+    .p24-range-box.is-shadow {
+      background: transparent;
+      border: 1px dashed var(--border);
+      opacity: 0.88;
+    }
+    .p24-range-box.is-shadow .p24-rspan { opacity: 0.38; }
+    .p24-range-box.is-shadow .p24-rtrack { border-style: dashed; }
+    .p24-range-box.is-shadow .p24-rmed { opacity: 0.65; }
+    .p24-shadow-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .p24-shadow-note {
+      margin-top: 7px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .p24-shadow-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      font-size: 0.76rem;
+      color: var(--text-2);
+    }
+    #wrap-24 .col-shadow { color: var(--muted); font-weight: 500; opacity: 0.78; }
+    #wrap-24 th.col-shadow { font-style: italic; opacity: 0.85; }
+    #wrap-24 .col-shadow-start { border-left: 1px dashed var(--border); }
+    #wrap-24.hide-shadow .col-shadow { display: none; }
     .p24-range-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.79rem; font-weight: 800; color: var(--text); }
     .p24-range-title span { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
     .p24-rrow { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.74rem; }
@@ -1343,7 +1384,7 @@
           <div class="card-head" style="margin-bottom:10px">
             <div>
               <h2>Kuadran Keputusan: Kedekatan vs Peluang (5 Pilihan)</h2>
-              <p class="desc">Ukuran lingkaran = <strong>Kuota Kursi</strong>. Klik lingkaran untuk membuka panel riset 2024.</p>
+              <p class="desc">Ukuran lingkaran = <strong>Kuota Kursi</strong>. Sumbu Y = jarak garis lurus dari Kota Jambi. Skor = peluang historis lulus 2024 dari nilai akhir (SKD+SKB), disesuaikan median P/L jabatan; formasi tanpa data 2024 memakai asumsi paling ketat. Klik lingkaran untuk panel riset 2024.</p>
             </div>
             <span class="badge b-high">Zoom &amp; Klik</span>
           </div>
@@ -1372,7 +1413,7 @@
           <div class="card-head" style="margin-bottom:10px">
             <div>
               <h2>Peta Sebaran SKD &times; SKB 2024 (97 Peserta Hadir S-1/D-IV)</h2>
-              <p class="desc">Zoom ke area padat (420–460) untuk melihat tiap peserta &amp; posisi <strong>&#9733; ANDA</strong>.</p>
+              <p class="desc">Zoom ke area padat (420–460) untuk melihat sebaran SKD 2024. Sumbu Y (SKB 2024) hanya <strong>bayangan historis</strong> — bukan patokan, karena persaingan sesungguhnya ditentukan di SKB 2026.</p>
             </div>
             <span class="badge b-med" id="scatter-badge">Zona Lulus</span>
           </div>
@@ -1771,7 +1812,7 @@
       <div class="card-head">
         <div>
           <h2 id="p24-heading">Pemetaan Posisi Anda (TWK 85 | TIU 155 | TKP 201 = 441) vs Data 2024</h2>
-          <p class="desc">Perbandingan dinamis subtes, total SKD, dan selisih skor Anda terhadap <strong>99 peserta S-1/D-IV Rumpun Perikanan, Mutu &amp; Kelautan</strong> (Lolos P/L maupun Tidak Lolos TL).</p>
+          <p class="desc">Fokus utama: posisi modal <strong>SKD Anda</strong> terhadap <strong>99 peserta S-1/D-IV 2024</strong>. Data <strong>SKB &amp; Akhir 2024</strong> hanya ditampilkan redup sebagai <strong>bayangan historis</strong> — bukan patokan, karena begitu lolos perangkingan SKD, medan tempur sesungguhnya adalah persaingan SKB 2026.</p>
         </div>
         <span class="badge b-med" id="p24-rank-badge">Peringkat #—</span>
       </div>
@@ -1816,6 +1857,14 @@
           </div>
         </div>
 
+        <div class="p24-shadow-bar">
+          <span><strong>Fokus Adu Modal SKD (40%):</strong> Jika lolos ke SKB, persaingan dimulai di SKB 2026 — kolom SKB &amp; Akhir 2024 di sebelah kanan hanya bayangan historis, bukan patokan.</span>
+          <label class="siml-toggle" style="flex-shrink:0;">
+            <input type="checkbox" id="chk-24-shadow" checked />
+            <span>Tampilkan Bayangan SKB/Akhir 2024</span>
+          </label>
+        </div>
+
         <div class="table-wrap" id="wrap-24">
           <table>
             <thead>
@@ -1828,8 +1877,8 @@
                 <th class="num" data-s24="tkp">TKP</th>
                 <th class="num sort-active" data-s24="skd">SKD &#9660;</th>
                 <th class="num" title="Selisih SKD peserta terhadap Anda">&Delta; SKD</th>
-                <th class="num" data-s24="skb">SKB</th>
-                <th class="num" data-s24="akh">Akhir</th>
+                <th class="num col-shadow col-shadow-start" data-s24="skb" title="Hanya bayangan historis SKB 2024, bukan patokan SKB 2026">SKB (Bayangan)</th>
+                <th class="num col-shadow" data-s24="akh" title="Nilai akhir historis 2024, hanya gambaran">Akhir (2024)</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -1837,7 +1886,7 @@
           </table>
         </div>
         <p class="note-foot" style="margin-top:8px;">
-          <strong>Legenda Warna Tabel:</strong> Klik judul kolom untuk mengurutkan. Angka subtes <strong style="color:var(--success)">hijau</strong> = skor Anda unggul/sama; <strong style="color:var(--danger)">merah</strong> = pesaing lebih tinggi. Kolom <strong>&Delta; SKD</strong> menunjukkan selisih SKD pesaing dibanding posisi Anda.
+          <strong>Legenda Warna Tabel:</strong> Klik judul kolom untuk mengurutkan. Angka subtes <strong style="color:var(--success)">hijau</strong> = skor Anda unggul/sama; <strong style="color:var(--danger)">merah</strong> = pesaing lebih tinggi. Kolom <strong>&Delta; SKD</strong> menunjukkan selisih SKD pesaing dibanding modal SKD Anda. Kolom <em>SKB (Bayangan)</em> &amp; <em>Akhir (2024)</em> sengaja dibuat redup sebagai gambaran historis saja, bukan patokan kelulusan SKB 2026.
         </p>
       </div>
 
@@ -2643,13 +2692,25 @@
     let modalZoomLevel = 1;
 
     function drawQuadrantTo(svg, zoomCtrl) {
+      // Kedekatan = jarak garis lurus (haversine) dari domisili, bukan jarak tempuh jalan.
+      // Asumsi domisili: Kota Jambi — ubah HOME bila berbeda.
+      const HOME = { nama: "Kota Jambi", lat: -1.6101, lon: 103.6131 };
       const nodes = [
-        { idx: 0, short: "Inspektur Mutu", prox: 16, r: 36, color: "#059669", side: "left" },
-        { idx: 1, short: "Penata Kelola Pusat", prox: 35, r: 23, color: "#0284c7", side: "left" },
-        { idx: 6, short: "Penata Kelola Padang", prox: 58, r: 17, color: "#0d9488", side: "left" },
-        { idx: 7, short: "Pengelola Prod. Padang", prox: 74, r: 13, color: "#6366f1", side: "left" },
-        { idx: 8, short: "Kemenhut Wil. II", prox: 89, r: 13, color: "#ef4444", side: "right" },
+        { idx: 0, short: "Inspektur Mutu", lat: -6.1766, lon: 106.8300, r: 36, color: "#059669", side: "left" },
+        { idx: 1, short: "Penata Kelola Pusat", lat: -6.1766, lon: 106.8300, r: 23, color: "#0284c7", side: "right" },
+        { idx: 6, short: "Penata Kelola Padang", lat: -0.9492, lon: 100.3543, r: 17, color: "#0d9488", side: "right" },
+        { idx: 7, short: "Pengelola Prod. Padang", lat: -1.0631, lon: 100.3994, r: 13, color: "#6366f1", side: "left" },
+        { idx: 8, short: "Kemenhut Wil. II", lat: -1.7047, lon: 103.2587, r: 13, color: "#ef4444", side: "right" },
       ];
+      const kmDari = (lat, lon) => {
+        const rad = Math.PI / 180;
+        const dLat = (lat - HOME.lat) * rad, dLon = (lon - HOME.lon) * rad;
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(HOME.lat * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) ** 2;
+        return 2 * 6371 * Math.asin(Math.sqrt(h));
+      };
+      const KM_MAX = 800; // batas bawah sumbu Y
+      const proxOf = km => 100 * (1 - Math.min(KM_MAX, km) / KM_MAX);
+      nodes.forEach(n => { n.km = kmDari(n.lat, n.lon); n.prox = proxOf(n.km); });
       // ViewBox QW x QH | Plot x [X0..X1] untuk skor [30..100], y [Y0..Y1] untuk kedekatan [100..0]
       const X0 = 96, X1 = 930, Y0 = 34, Y1 = 352;
       const xOf = sc => X0 + ((Math.max(30, Math.min(100, sc)) - 30) / 70) * (X1 - X0);
@@ -2657,20 +2718,33 @@
       const mx = xOf(65), my = yOf(50);
       const S = 1.35; // skala ukuran gelembung & label terhadap versi lama
 
-      const bubbles = nodes.map(n => {
+      const boxW = 196, boxH = 40;
+      const lay = nodes.map(n => {
         const item = FORMASI[n.idx];
         const sc = calcScore(item);
         const r = Math.round(n.r * S);
         const cx = Math.round(xOf(sc));
         const cy = Math.round(yOf(n.prox));
-        const isLeft = n.side === "left" || cx > X1 - 220;
-        const boxW = 196, boxH = 40;
+        const isLeft = (n.side === "left" && cx - r - boxW - 14 >= X0 + 4) || cx > X1 - 220;
         const bx = isLeft ? Math.max(X0 + 4, cx - r - boxW - 14) : Math.min(X1 - 4 - boxW, cx + r + 14);
         const by = Math.max(Y0 + 4, Math.min(Y1 - boxH - 4, cy - boxH / 2));
+        return { n, item, sc, r, cx, cy, isLeft, bx, by };
+      });
+      // Geser label yang bertumpuk ke bawah (lalu naik bila keluar plot)
+      const sorted = [...lay].sort((a, b) => a.by - b.by);
+      for (let i = 1; i < sorted.length; i++) {
+        for (let j = 0; j < i; j++) {
+          const a = sorted[j], b = sorted[i];
+          if (Math.abs(a.bx - b.bx) < boxW + 6 && b.by < a.by + boxH + 6 && b.by + boxH + 6 > a.by) b.by = a.by + boxH + 6;
+        }
+      }
+      lay.forEach(l => { l.by = Math.min(l.by, Y1 - boxH - 4); });
+
+      const bubbles = lay.map(({ n, item, sc, r, cx, cy, isLeft, bx, by }) => {
         const lineX1 = isLeft ? cx - r : cx + r;
         const lineX2 = isLeft ? bx + boxW : bx;
         return `
-          <g class="bubble-g" data-fidx="${n.idx}" data-sc="${sc}">
+          <g class="bubble-g" data-fidx="${n.idx}" data-sc="${sc}" data-km="${Math.round(n.km)}">
             <line x1="${lineX1}" y1="${cy}" x2="${lineX2}" y2="${by + boxH / 2}" stroke="${n.color}" stroke-width="1.5" stroke-opacity="0.6" />
             <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#qg-${n.idx})" stroke="${n.color}" stroke-width="2.6" />
             <text x="${cx}" y="${cy + 5.5}" font-size="${r > 27 ? 17 : 13.5}" font-weight="800" fill="${n.color}" text-anchor="middle">${item.kuota}</text>
@@ -2704,9 +2778,14 @@
         <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}" class="svg-grid" stroke-width="1.5" />
 
         <!-- Y-axis -->
-        <text x="${X0 - 10}" y="${yOf(89) + 4}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">Jambi</text>
-        <text x="${X0 - 10}" y="${yOf(57) + 4}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">Padang</text>
-        <text x="${X0 - 10}" y="${yOf(18) + 4}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">Jakarta</text>
+        ${[
+          { nm: "Jambi", km: 0 },
+          { nm: "Padang", km: nodes.find(n => n.idx === 6).km },
+          { nm: "Jakarta", km: nodes.find(n => n.idx === 0).km },
+        ].map(c => `
+          <text x="${X0 - 10}" y="${yOf(proxOf(c.km)) + 2}" font-size="13" font-weight="800" class="svg-muted" text-anchor="end">${c.nm}</text>
+          <text x="${X0 - 10}" y="${yOf(proxOf(c.km)) + 16}" font-size="10.5" class="svg-muted" text-anchor="end">${Math.round(c.km)} km</text>`).join("")}
+        <text x="20" y="${(Y0 + Y1) / 2}" font-size="11" font-weight="800" class="svg-muted" text-anchor="middle" transform="rotate(-90 20 ${(Y0 + Y1) / 2})">&larr; Jarak dari ${HOME.nama} (garis lurus)</text>
 
         <!-- X-axis -->
         <text x="${X0}" y="${Y1 + 22}" font-size="12" class="svg-muted" text-anchor="middle">30 (Ketat)</text>
@@ -2720,7 +2799,7 @@
         const idx = Number(g.dataset.fidx);
         const item = FORMASI[idx];
         const sc = g.dataset.sc;
-        g.addEventListener("mousemove", e => showTip(e, `<strong>${item.instansi} — ${item.jabatan}</strong><br>${item.kota}<br>Kuota: <strong>${item.kuota} kursi</strong> | Skor: <strong>${sc}/100</strong><br><span style="color:#7dd3fc">Klik lingkaran untuk riset 2024</span>`));
+        g.addEventListener("mousemove", e => showTip(e, `<strong>${item.instansi} — ${item.jabatan}</strong><br>${item.kota} &bull; ±${g.dataset.km} km dari Kota Jambi (garis lurus)<br>Kuota: <strong>${item.kuota} kursi</strong> | Skor peluang: <strong>${sc}/100</strong><br><span style="color:#7dd3fc">Klik lingkaran untuk riset 2024</span>`));
         g.addEventListener("mouseleave", hideTip);
         g.addEventListener("click", () => {
           if (zoomCtrl && zoomCtrl.wasDragged()) return;
@@ -3457,14 +3536,16 @@
       const targetSkbRef = rSkbPl ? rSkbPl.med : 68.5;
       el24Ranges.innerHTML = `
         <div class="p24-range-box">
-          <div class="p24-range-title">Rentang SKD 2024: P/L vs TL <span>Garis biru = SKD Anda (${u.skd})</span></div>
+          <div class="p24-range-title">Rentang SKD 2024: P/L vs TL <span>Garis biru = Modal SKD Anda (${u.skd})</span></div>
           ${buildRangeRow("P/L", "#059669", rSkdPl, 380, 480, u.skd, 0)}
           ${buildRangeRow("TL", "#f59e0b", rSkdTl, 380, 480, u.skd, 0)}
+          <div class="p24-shadow-note">Modal SKD ${u.skd} menjadi keunggulan awal Anda sebelum masuk arena persaingan SKB 2026.</div>
         </div>
-        <div class="p24-range-box">
-          <div class="p24-range-title">Rentang SKB 2024: P/L vs TL <span>${u.skb > 0 ? `Garis biru = SKB Anda (${u.skb})` : `SKB kosong • Med P/L ${targetSkbRef.toFixed(1).replace(".", ",")}`}</span></div>
+        <div class="p24-range-box is-shadow">
+          <div class="p24-range-title">Bayangan SKB 2024 (P/L vs TL) <span class="p24-shadow-tag">Bayangan Saja &bull; Bukan Patokan</span></div>
           ${buildRangeRow("P/L", "#059669", rSkbPl, 45, 82, u.skb, 1)}
           ${buildRangeRow("TL", "#f59e0b", rSkbTl, 45, 82, u.skb, 1)}
+          <div class="p24-shadow-note">Hanya gambaran historis (Med P/L ${targetSkbRef.toFixed(1).replace(".", ",")})${u.skb > 0 ? ` &bull; Simulasi Anda: ${u.skb}` : ""}. Begitu lolos SKD, penentu sesungguhnya adalah persaingan SKB 2026.</div>
         </div>
       `;
 
@@ -3509,8 +3590,8 @@
         const dHtml = r.isYou
           ? `<span class="delta-zero">&mdash;</span>`
           : (dSkd > 0 ? `<span class="delta-pos">+${dSkd}</span>` : (dSkd < 0 ? `<span class="delta-neg">${dSkd}</span>` : `<span class="delta-zero">0</span>`));
-        const skbCell = r.isYou ? (u.skb > 0 ? fmt24Dec(u.skb, 1) : "<em>Kosong</em>") : fmt24Dec(r.skb, 2);
-        const akhCell = r.isYou ? (u.skb > 0 ? fmt24Dec(u.akh, 2) : `<em>${((u.skd / 550) * 40).toFixed(2).replace(".", ",")}*</em>`) : fmt24Dec(r.akh, 2);
+        const skbCell = r.isYou ? (u.skb > 0 ? `<em>Sim. ${fmt24Dec(u.skb, 0)}</em>` : "<em>Belum SKB</em>") : fmt24Dec(r.skb, 2);
+        const akhCell = r.isYou ? (u.skb > 0 ? `<em>~${fmt24Dec(u.akh, 2)}</em>` : `<em>Modal ${((u.skd / 550) * 40).toFixed(2).replace(".", ",")}</em>`) : fmt24Dec(r.akh, 2);
         const bCls = r.isYou ? "b-med" : (r.ket.startsWith("P/L") ? "b-high" : (r.ket === "TH" ? "b-gray" : "b-tight"));
         return `
           <tr class="${r.isYou ? "row-you" : ""}" ${r.isYou ? 'id="row-you-24"' : ""}>
@@ -3522,12 +3603,25 @@
             <td class="num ${subCls(r.tkp, u.tkp, r.isYou)}">${r.tkp}</td>
             <td class="num"><strong>${r.skd}</strong></td>
             <td class="num">${dHtml}</td>
-            <td class="num">${skbCell}</td>
-            <td class="num">${akhCell}</td>
+            <td class="num col-shadow col-shadow-start">${skbCell}</td>
+            <td class="num col-shadow">${akhCell}</td>
             <td><span class="badge ${bCls}">${escHtml(r.ket)}</span></td>
           </tr>
         `;
       }).join("");
+    }
+
+    const el24Shadow = document.getElementById("chk-24-shadow");
+    const elWrap24 = document.getElementById("wrap-24");
+    if (el24Shadow && elWrap24) {
+      el24Shadow.addEventListener("change", () => {
+        elWrap24.classList.toggle("hide-shadow", !el24Shadow.checked);
+        if (!el24Shadow.checked && (sort24Key === "skb" || sort24Key === "akh")) {
+          sort24Key = "skd";
+          sort24Dir = -1;
+          render24();
+        }
+      });
     }
 
     document.querySelectorAll("#wrap-24 th[data-s24]").forEach(th => {
