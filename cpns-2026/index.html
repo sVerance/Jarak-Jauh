@@ -554,7 +554,10 @@
     }
     .btn-apply:hover { opacity: 0.92; }
 
-    /* Sesi 1 & 2 Pemetaan */
+    /* Sesi 1, 2 & 3 Pemetaan 2024 */
+    #pemetaan-2024, #pemetaan-2024 .table-wrap { min-width: 0; max-width: 100%; }
+    #pemetaan-2024 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #pemetaan-2024 select, #pemetaan-2024 input[type="search"] { max-width: 100%; }
     .sesi-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .sesi-btn {
       padding: 8px 14px;
@@ -563,16 +566,110 @@
       background: var(--surface-alt);
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 800;
       cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
     }
-    .sesi-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .subtest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .st-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-    .st-card .st-l { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .st-card .st-v { font-size: 1.35rem; font-weight: 800; margin: 2px 0; }
-    .st-card .st-s { font-size: 0.78rem; color: var(--text-2); }
+    .sesi-btn:hover { border-color: var(--primary); color: var(--text); }
+    .sesi-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 8px var(--primary-soft); }
+    @media (max-width: 560px) {
+      .sesi-tabs { gap: 6px; }
+      .sesi-btn { padding: 6px 11px; font-size: 0.75rem; }
+    }
+    .subtest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); gap: 10px; margin-bottom: 14px; }
+    .st-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .st-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .st-card .st-l { font-size: 0.71rem; font-weight: 800; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+    .st-pct { font-size: 0.71rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); font-variant-numeric: tabular-nums; }
+    .st-card .st-v { font-size: 1.28rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .st-bar { height: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 2px 0; }
+    .st-bar > span { display: block; height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .st-card .st-s { font-size: 0.76rem; color: var(--text-2); line-height: 1.4; }
+
+    /* Mini Range Comparison Strip (P/L vs TL) */
+    .p24-range-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 780px) { .p24-range-grid { grid-template-columns: minmax(0, 1fr); } }
+    .p24-range-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+    .p24-range-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.79rem; font-weight: 800; color: var(--text); }
+    .p24-range-title span { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .p24-rrow { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.74rem; }
+    .p24-rrow:last-child { margin-bottom: 0; }
+    .p24-rlbl { font-weight: 800; white-space: nowrap; }
+    .p24-rtrack { position: relative; height: 14px; min-width: 70px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+    .p24-rspan { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; opacity: 0.82; }
+    .p24-rmed { position: absolute; top: -1px; bottom: -1px; width: 3px; border-radius: 2px; background: var(--text); transform: translateX(-50%); }
+    .p24-ryou { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: var(--primary); transform: translateX(-50%); box-shadow: 0 0 0 2px var(--primary-soft); z-index: 2; }
+    .p24-rval { font-variant-numeric: tabular-nums; text-align: right; color: var(--text-2); font-weight: 700; font-size: 0.72rem; white-space: nowrap; }
+    @media (max-width: 480px) {
+      .p24-rrow { grid-template-columns: 56px minmax(0, 1fr); row-gap: 3px; }
+      .p24-rval { grid-column: 1 / -1; text-align: left; }
+    }
+
+    /* Pemetaan 2024 Toolbar & Table Enhancements */
+    .p24-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+    .p24-toolbar .filter-group { min-width: 0; }
+    .p24-toolbar .filter-group select,
+    .p24-toolbar .filter-group input { width: 100%; min-width: 0; height: 38px; box-sizing: border-box; }
+    .p24-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; height: 38px; }
+    @media (max-width: 1120px) {
+      .p24-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .p24-toolbar-actions { grid-column: 1 / -1; height: auto; justify-content: space-between; flex-wrap: wrap; }
+    }
+    @media (max-width: 640px) {
+      .p24-toolbar { grid-template-columns: minmax(0, 1fr); }
+    }
+    #wrap-24 { max-height: 460px; overflow: auto; }
+    #wrap-24 thead th { position: sticky; top: 0; z-index: 3; background: var(--surface-alt); }
+    #wrap-24 th[data-s24] { cursor: pointer; user-select: none; white-space: nowrap; }
+    #wrap-24 th[data-s24]:hover { color: var(--primary); }
+    #wrap-24 th[data-s24].sort-active { color: var(--primary); }
+    .cell-win { color: var(--success); font-weight: 700; }
+    .cell-lose { color: var(--danger); font-weight: 700; }
+    .delta-pos { color: var(--danger); font-weight: 800; }
+    .delta-neg { color: var(--success); font-weight: 800; }
+    .delta-zero { color: var(--muted); font-weight: 700; }
+    @keyframes flashRow {
+      0%, 100% { box-shadow: inset 0 0 0 0 transparent; }
+      30% { box-shadow: inset 0 0 0 2px var(--primary); }
+    }
+    tr.row-flash { animation: flashRow 1.1s ease; }
+
+    /* Kemenhut Duel Mini Simulator & PHTC Stats */
+    .kem-duel-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .kem-duel-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 10px; }
+    @media (max-width: 760px) { .kem-duel-grid { grid-template-columns: minmax(0, 1fr); } }
+    .kem-duel-res {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .phtc-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 8px; margin-bottom: 10px; }
+    .phtc-mini-stat { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .phtc-mini-stat span { display: block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .phtc-mini-stat strong { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     /* Visual Analytics Suite */
     .viz-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px; }
@@ -1669,96 +1766,89 @@
       </div>
     </div>
 
-    <!-- Pemetaan Posisi 2024 (Sesi 1 KKP & Sesi 2 Kemenhut) -->
+    <!-- Pemetaan Posisi 2024 (Sesi 1 KKP, Sesi 2 Kemenhut & Sesi 3 KDKMP/KNMP) -->
     <div class="card" id="pemetaan-2024" data-sec="pemetaan-2024" style="border-top: 4px solid var(--accent);">
       <div class="card-head">
         <div>
-          <h2>Pemetaan Posisi Anda (TWK 85 | TIU 155 | TKP 201 = 441) vs Data 2024</h2>
-          <p class="desc">Perbandingan langsung subtes &amp; total SKD Anda terhadap peserta <strong>S-1/D-IV Rumpun Perikanan, Mutu &amp; Kelautan</strong> yang Tidak Lolos (TL) maupun Lolos (P/L).</p>
+          <h2 id="p24-heading">Pemetaan Posisi Anda (TWK 85 | TIU 155 | TKP 201 = 441) vs Data 2024</h2>
+          <p class="desc">Perbandingan dinamis subtes, total SKD, dan selisih skor Anda terhadap <strong>99 peserta S-1/D-IV Rumpun Perikanan, Mutu &amp; Kelautan</strong> (Lolos P/L maupun Tidak Lolos TL).</p>
         </div>
+        <span class="badge b-med" id="p24-rank-badge">Peringkat #—</span>
       </div>
 
       <div class="sesi-tabs">
-        <button type="button" class="sesi-btn active" data-sesi="kkp">Sesi 1: KKP 2024 (99 Peserta S-1/D-IV)</button>
-        <button type="button" class="sesi-btn" data-sesi="kemenhut">Sesi 2: Kemenhut 2024 &amp; Simulasi +10%</button>
-        <button type="button" class="sesi-btn" data-sesi="phtc">Sesi 3: Afirmasi KDKMP / KNMP (TPK &ge; 120)</button>
+        <button type="button" class="sesi-btn active" data-sesi="kkp">Sesi 1: KKP 2024 (99 Peserta)</button>
+        <button type="button" class="sesi-btn" data-sesi="kemenhut">Sesi 2: Kemenhut +10% Duel</button>
+        <button type="button" class="sesi-btn" data-sesi="phtc">Sesi 3: Afirmasi KDKMP / KNMP</button>
       </div>
 
       <div id="panel-sesi-kkp">
-        <div class="subtest-grid">
-          <div class="st-card">
-            <div class="st-l">TWK Anda: 85</div>
-            <div class="st-v">Titik Aman</div>
-            <div class="st-s">38 / 47 peserta TL punya TWK &ge; 85. Tertutup oleh TIU &amp; TKP.</div>
-          </div>
-          <div class="st-card">
-            <div class="st-l">TIU Anda: 155</div>
-            <div class="st-v" style="color:var(--primary)">Sangat Kuat</div>
-            <div class="st-s">Hanya <strong>10 / 47</strong> peserta TL yang TIU-nya &ge; 155.</div>
-          </div>
-          <div class="st-card">
-            <div class="st-l">TKP Anda: 201</div>
-            <div class="st-v" style="color:var(--success)">Paling Unggul</div>
-            <div class="st-s">Hanya <strong>5 / 47</strong> peserta TL yang TKP-nya &ge; 201.</div>
-          </div>
-          <div class="st-card">
-            <div class="st-l">Total SKD: 441</div>
-            <div class="st-v" style="color:var(--success)">72,3% TL Kalah</div>
-            <div class="st-s">34 / 47 peserta TL punya SKD &lt; 441; 33 / 50 pemenang P/L &le; 441.</div>
-          </div>
-        </div>
+        <!-- Kartu Subtes Dinamis (ikut filter & slider SKD) -->
+        <div class="subtest-grid" id="p24-subtest-grid"></div>
 
-        <div class="filters" style="margin-bottom:10px">
+        <!-- Mini Visual Strip: Rentang P/L vs TL (SKD & SKB) -->
+        <div class="p24-range-grid" id="p24-range-grid"></div>
+
+        <!-- Toolbar Filter, Cari, & Lompat ke Posisi Anda -->
+        <div class="p24-toolbar">
           <div class="filter-group">
             <label for="f-24-status">Status Kelulusan 2024</label>
             <select id="f-24-status">
-              <option value="TL" selected>Hanya Tidak Lolos (TL — 47 org)</option>
+              <option value="ALL" selected>Semua S-1/D-IV (99 org)</option>
               <option value="PL">Hanya Lolos (P/L — 50 org)</option>
-              <option value="ALL">Semua S-1/D-IV Perikanan/Mutu (99 org)</option>
+              <option value="TL">Hanya Tidak Lolos (TL — 47 org)</option>
+              <option value="TH">Tidak Hadir (TH — 2 org)</option>
             </select>
           </div>
           <div class="filter-group">
-            <label for="f-24-jab">Jabatan 2024</label>
+            <label for="f-24-jab">Jabatan 2024 (8 Jabatan)</label>
             <select id="f-24-jab">
               <option value="ALL">Semua Jabatan S-1/D-IV</option>
-              <option value="INSPEKTUR MUTU">Inspektur Mutu Hasil Perikanan</option>
-              <option value="PEMBINA MUTU">Pembina Mutu Hasil KP</option>
-              <option value="PENATA KELOLA">Penata Kelola Kelautan &amp; Perikanan</option>
-              <option value="ANALIS PASAR">Analis Pasar Hasil Perikanan</option>
             </select>
           </div>
-          <div class="count-info" id="count-24"></div>
+          <div class="filter-group">
+            <label for="f-24-search">Cari Nama / Prodi</label>
+            <input id="f-24-search" type="search" placeholder="Perikanan, Biologi, Yoga..." />
+          </div>
+          <div class="p24-toolbar-actions">
+            <span class="count-info" id="count-24" style="margin:0; padding:0;"></span>
+            <button type="button" class="z-btn active" id="btn-24-jump">&#127919; Lompat ke Posisi Anda</button>
+          </div>
         </div>
 
-        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+        <div class="table-wrap" id="wrap-24">
           <table>
             <thead>
               <tr>
                 <th>#</th>
-                <th>Jabatan 2024</th>
+                <th data-s24="jab">Jabatan 2024</th>
                 <th>Pendidikan &amp; Nama (&gt; 441)</th>
-                <th class="num">TWK</th>
-                <th class="num">TIU</th>
-                <th class="num">TKP</th>
-                <th class="num">Total SKD</th>
-                <th class="num">SKB</th>
-                <th class="num">Akhir</th>
+                <th class="num" data-s24="twk">TWK</th>
+                <th class="num" data-s24="tiu">TIU</th>
+                <th class="num" data-s24="tkp">TKP</th>
+                <th class="num sort-active" data-s24="skd">SKD &#9660;</th>
+                <th class="num" title="Selisih SKD peserta terhadap Anda">&Delta; SKD</th>
+                <th class="num" data-s24="skb">SKB</th>
+                <th class="num" data-s24="akh">Akhir</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody id="tbody-24"></tbody>
           </table>
         </div>
+        <p class="note-foot" style="margin-top:8px;">
+          <strong>Legenda Warna Tabel:</strong> Klik judul kolom untuk mengurutkan. Angka subtes <strong style="color:var(--success)">hijau</strong> = skor Anda unggul/sama; <strong style="color:var(--danger)">merah</strong> = pesaing lebih tinggi. Kolom <strong>&Delta; SKD</strong> menunjukkan selisih SKD pesaing dibanding posisi Anda.
+        </p>
       </div>
 
       <div id="panel-sesi-kemenhut" style="display:none">
         <div class="d-box" style="margin-bottom:12px;">
-          <strong>Status Data KLHK / Kemenhut 2024:</strong> Arsip PDF rincian nilai per peserta (`PG.01/SETJEN/ROPEG/PEG.2/01/2025`) saat ini tidak terbuka gratis di web resmi (terindeks di Scribd berbayar), sehingga rincian individu seperti KKP tidak dapat ditarik langsung tanpa login. Namun, komponen penentu peluang Anda di **Penyuluh Kehutanan (BKSDA Wil. II — 2 kursi)** dapat dipetakan secara matematis dari aturan resmi SKB Kemenhut:
+          <strong>Status Data KLHK / Kemenhut 2024:</strong> Arsip PDF rincian nilai per peserta (<code>PG.01/SETJEN/ROPEG/PEG.2/01/2025</code>) saat ini tidak terbuka gratis di web resmi (terindeks di Scribd berbayar), sehingga rincian individu seperti KKP tidak dapat ditarik langsung tanpa login. Namun, komponen penentu peluang Anda di <strong>Penyuluh Kehutanan (BKSDA Wil. II — 2 kursi)</strong> dapat dipetakan secara matematis dari aturan resmi SKB Kemenhut:
         </div>
         <div class="subtest-grid">
           <div class="st-card">
-            <div class="st-l">Modal SKD 441 (40%)</div>
-            <div class="st-v">32,07 poin</div>
+            <div class="st-l">Modal SKD Anda (40%)</div>
+            <div class="st-v" id="kem-modal-skd">32,07 poin</div>
             <div class="st-s">Sangat cukup untuk masuk 6 besar SKB (3&times;2 kursi) dari 50+ jurusan.</div>
           </div>
           <div class="st-card">
@@ -1772,12 +1862,40 @@
             <div class="st-s">Tanpa sertifikat kehutanan, skor CAT Penyuluhan Anda wajib unggul &ge;10 poin dari pesaing bersertifikat.</div>
           </div>
         </div>
+
+        <!-- Kalkulator Duel Mini CAT Kemenhut -->
+        <div class="kem-duel-box">
+          <div class="siml-ctrl-head" style="margin-bottom:4px;">
+            <h3>Simulasi Duel Head-to-Head: Anda vs Pesaing Kemenhut</h3>
+            <label class="siml-toggle">
+              <input type="checkbox" id="kem-opp-cert" checked />
+              <span>Pesaing punya Sertifikat (+10% SKB)</span>
+            </label>
+          </div>
+          <div class="kem-duel-grid">
+            <div class="siml-sliders" style="grid-template-columns:1fr;">
+              <div class="siml-srow">
+                <label for="kem-you-cat"><span>Target SKB CAT Anda (Full CAT)</span><strong id="v-kem-you-cat">75</strong></label>
+                <input id="kem-you-cat" type="range" min="0" max="100" step="1" value="75" />
+              </div>
+              <div class="siml-srow">
+                <label for="kem-opp-skd"><span>SKD Pesaing (Asumsi)</span><strong id="v-kem-opp-skd">420 / 550</strong></label>
+                <input id="kem-opp-skd" type="range" min="330" max="490" step="5" value="420" />
+              </div>
+              <div class="siml-srow">
+                <label for="kem-opp-cat"><span>SKB CAT Pesaing (Sebelum +10%)</span><strong id="v-kem-opp-cat">68</strong></label>
+                <input id="kem-opp-cat" type="range" min="40" max="95" step="1" value="68" />
+              </div>
+            </div>
+            <div class="kem-duel-res" id="kem-duel-res"></div>
+          </div>
+        </div>
       </div>
 
       <div id="panel-sesi-phtc" style="display:none">
         <div class="d-box" style="margin-bottom:12px;">
           <strong>Aturan Resmi Pengumuman KKP 2026 (hal. 8):</strong> Pelamar CPNS KKP yang merupakan peserta seleksi SDM <strong>KDKMP</strong> &amp; <strong>KNMP</strong> dengan nilai <strong>Tes Potensi Kognitif (TPK) &ge; 120</strong> mendapat tambahan <strong>+10% dari nilai maksimal SKB CAT BKN</strong> (= +5 poin SKB total = <strong>+3,00 poin Nilai Akhir</strong>).<br>
-          <em>Catatan Keterbukaan Data:</em> Daftar nama peserta KDKMP/KNMP beserta nilai TPK diterbitkan melalui portal <a href="https://phtc.panselnas.go.id/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">phtc.panselnas.go.id &nearr;</a> (menu Pengumuman / login NIK). Karena PDF lampiran peserta PHTC tidak tersedia terbuka tanpa login/klien portal, tabel terpisah di bawah ini siap menampung &amp; menyaring otomatis jika Anda menempelkan (paste) daftar peserta dari PDF pengumuman PHTC.
+          <em>Catatan Keterbukaan Data:</em> Daftar nama peserta KDKMP/KNMP beserta nilai TPK diterbitkan melalui portal <a href="https://phtc.panselnas.go.id/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">phtc.panselnas.go.id &nearr;</a> (menu Pengumuman / login NIK). Karena PDF lampiran peserta PHTC tidak tersedia terbuka tanpa login/klien portal, tabel di bawah menyaring otomatis teks yang Anda tempel dan menyimpannya di browser.
         </div>
 
         <div class="subtest-grid">
@@ -1799,13 +1917,19 @@
         </div>
 
         <div class="d-box" style="margin-bottom:10px;">
-          <label for="phtc-paste" style="display:block; font-weight:800; font-size:0.78rem; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Tempel Teks / Baris PDF Pengumuman KDKMP / KNMP (Otomatis Saring TPK &ge; 120)</label>
+          <label for="phtc-paste" style="display:block; font-weight:800; font-size:0.78rem; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Tempel Teks / Baris PDF Pengumuman KDKMP / KNMP (Otomatis Saring TPK &ge; 120 &amp; Tersimpan)</label>
           <textarea id="phtc-paste" rows="3" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-size:0.82rem;" placeholder="Contoh tempel dari PDF: 1  2430...  BUDI SANTOSO  128  Lulus&#10;2  2430...  SITI AMINAH  114  Lulus"></textarea>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px; flex-wrap:wrap;">
             <span class="count-info" id="count-phtc" style="margin:0; padding:0;">0 peserta TPK &ge; 120 terdeteksi</span>
-            <button type="button" class="btn-apply" id="btn-parse-phtc">Saring TPK &ge; 120</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input id="phtc-search" type="search" placeholder="Cari nama hasil saring..." style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-size:0.78rem;" />
+              <button type="button" class="z-btn" id="btn-clear-phtc">Hapus</button>
+              <button type="button" class="btn-apply" id="btn-parse-phtc">Saring TPK &ge; 120</button>
+            </div>
           </div>
         </div>
+
+        <div class="phtc-stat-row" id="phtc-stats" style="display:none;"></div>
 
         <div class="table-wrap">
           <table>
@@ -2142,7 +2266,8 @@
 
     // Model peluang: regresi logistik P(lulus P/L | nilai akhir) dari 266 peserta all2024 (Newton-Raphson)
     const LOGIT = (() => {
-      const X = ALL24.filter(x => x.a > 0);
+      // p: 1 = P/L, 0 = TL, -1 = tidak ikut SKB (dikeluarkan dari model)
+      const X = ALL24.filter(x => x.a > 0 && (x.p === 0 || x.p === 1));
       if (X.length < 10) return null;
       const mu = X.reduce((t, x) => t + x.a, 0) / X.length;
       let b0 = 0, b1 = 0;
@@ -2162,7 +2287,7 @@
         b0 += d0; b1 += d1;
         if (Math.abs(d0) + Math.abs(d1) < 1e-9) break;
       }
-      return { b0, b1, mu };
+      return Number.isFinite(b0) && Number.isFinite(b1) ? { b0, b1, mu } : null;
     })();
     function pLulus(akhir) {
       if (!LOGIT) return 0.5;
@@ -3072,7 +3197,10 @@
     });
     updateSkbKkp();
 
-    // Sesi 1 (KKP 2024 S-1/D-IV), Sesi 2 (Kemenhut), Sesi 3 (KDKMP/KNMP)
+    // Sesi 1 (KKP 2024 S-1/D-IV), Sesi 2 (Kemenhut Duel), Sesi 3 (KDKMP/KNMP)
+    const escHtml = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const fmt24Dec = (v, d = 2) => (typeof v === "number" && Number.isFinite(v) && v > 0) ? v.toFixed(d).replace(".", ",") : "—";
+
     document.querySelectorAll(".sesi-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".sesi-btn").forEach(b => b.classList.remove("active"));
@@ -3084,78 +3212,347 @@
       });
     });
 
-    document.getElementById("btn-parse-phtc").addEventListener("click", () => {
-      const raw = document.getElementById("phtc-paste").value.trim();
+    // Sesi 3: Persistent KDKMP/KNMP parser + stats + search
+    let phtcHits = [];
+    const elPhtcPaste = document.getElementById("phtc-paste");
+    const elPhtcSearch = document.getElementById("phtc-search");
+    const elPhtcStats = document.getElementById("phtc-stats");
+
+    function renderPhtcTable() {
       const tb = document.getElementById("tbody-phtc");
       const cnt = document.getElementById("count-phtc");
-      if (!raw) {
-        cnt.textContent = "0 peserta TPK ≥ 120 terdeteksi";
+      const q = (elPhtcSearch ? elPhtcSearch.value : "").trim().toLowerCase();
+      const shown = q ? phtcHits.filter(h => h.line.toLowerCase().includes(q)) : phtcHits;
+
+      cnt.textContent = q
+        ? `${shown.length} / ${phtcHits.length} peserta TPK ≥ 120 cocok`
+        : `${phtcHits.length} peserta TPK ≥ 120 terdeteksi`;
+
+      if (!phtcHits.length) {
+        elPhtcStats.style.display = "none";
+        tb.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--muted);">Belum ada lampiran PDF KDKMP/KNMP publik yang terindeks. Unduh PDF hasil seleksi dari <strong>phtc.panselnas.go.id</strong> lalu tempel barisnya di atas untuk menyaring otomatis semua peserta <strong>TPK &ge; 120</strong>.</td></tr>`;
         return;
       }
-      const hits = [];
-      raw.split(/\r?\n/).forEach(line => {
-        const nums = (line.match(/\b\d{3}\b/g) || []).map(Number).filter(n => n >= 120 && n <= 250);
-        if (nums.length) {
-          const tpk = Math.max(...nums);
-          hits.push({ line: line.trim(), tpk });
-        }
-      });
-      hits.sort((a, b) => b.tpk - a.tpk);
-      cnt.textContent = `${hits.length} peserta TPK ≥ 120 terdeteksi`;
-      if (!hits.length) {
-        tb.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--muted);">Tidak ditemukan angka TPK &ge; 120 (rentang 120–250) pada teks yang ditempel.</td></tr>`;
+
+      const tpks = phtcHits.map(h => h.tpk).sort((a, b) => a - b);
+      const mid = Math.floor(tpks.length / 2);
+      const med = tpks.length % 2 ? tpks[mid] : (tpks[mid - 1] + tpks[mid]) / 2;
+      const hi = tpks[tpks.length - 1];
+      const ge140 = tpks.filter(x => x >= 140).length;
+      elPhtcStats.style.display = "";
+      elPhtcStats.innerHTML = `
+        <div class="phtc-mini-stat"><span>Total TPK &ge; 120</span><strong>${phtcHits.length} orang</strong></div>
+        <div class="phtc-mini-stat"><span>TPK Tertinggi</span><strong style="color:var(--danger)">${hi}</strong></div>
+        <div class="phtc-mini-stat"><span>Median TPK</span><strong style="color:var(--primary)">${med.toFixed(1).replace(".", ",")}</strong></div>
+        <div class="phtc-mini-stat"><span>TPK &ge; 140 (Ketat)</span><strong style="color:var(--warn)">${ge140} orang</strong></div>
+      `;
+
+      if (!shown.length) {
+        tb.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--muted);">Tidak ada nama/baris yang cocok dengan pencarian "<strong>${escHtml(q)}</strong>".</td></tr>`;
         return;
       }
-      tb.innerHTML = hits.map((h, i) => `
+      tb.innerHTML = shown.map((h, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td>${h.line}</td>
+          <td>${escHtml(h.line)}</td>
           <td class="num">${h.tpk}</td>
           <td><span class="badge b-tight">+10% CAT SKB (+3,00 Akhir)</span></td>
         </tr>
       `).join("");
-    });
+    }
 
+    function parsePhtc(save = true) {
+      const raw = elPhtcPaste.value.trim();
+      if (save) localStorage.setItem("cpns-phtc-raw", raw);
+      phtcHits = [];
+      if (raw) {
+        raw.split(/\r?\n/).forEach(line => {
+          const nums = (line.match(/\b\d{3}\b/g) || []).map(Number).filter(n => n >= 120 && n <= 250);
+          if (nums.length) {
+            phtcHits.push({ line: line.trim(), tpk: Math.max(...nums) });
+          }
+        });
+        phtcHits.sort((a, b) => b.tpk - a.tpk);
+      }
+      renderPhtcTable();
+    }
+
+    document.getElementById("btn-parse-phtc").addEventListener("click", () => parsePhtc(true));
+    document.getElementById("btn-clear-phtc").addEventListener("click", () => {
+      elPhtcPaste.value = "";
+      if (elPhtcSearch) elPhtcSearch.value = "";
+      localStorage.removeItem("cpns-phtc-raw");
+      phtcHits = [];
+      renderPhtcTable();
+    });
+    if (elPhtcSearch) elPhtcSearch.addEventListener("input", renderPhtcTable);
+    const savedPhtc = localStorage.getItem("cpns-phtc-raw");
+    if (savedPhtc) {
+      elPhtcPaste.value = savedPhtc;
+      parsePhtc(false);
+    }
+
+    // Sesi 2: Interactive Kemenhut Head-to-Head Duel (+10% Certificate)
+    const elKemYouCat = document.getElementById("kem-you-cat");
+    const elKemOppSkd = document.getElementById("kem-opp-skd");
+    const elKemOppCat = document.getElementById("kem-opp-cat");
+    const elKemOppCert = document.getElementById("kem-opp-cert");
+    function renderKemenhutDuel() {
+      const youSkd = typeof curSkd === "number" ? curSkd : 441;
+      const youCat = Number(elKemYouCat.value);
+      const oppSkd = Number(elKemOppSkd.value);
+      const oppCat = Number(elKemOppCat.value);
+      const hasCert = elKemOppCert.checked;
+      const oppSkbEff = Math.min(100, oppCat + (hasCert ? 10 : 0));
+
+      const youModal = (youSkd / 550) * 40;
+      const youAkh = youModal + youCat * 0.6;
+      const oppAkh = (oppSkd / 550) * 40 + oppSkbEff * 0.6;
+      const diff = youAkh - oppAkh;
+      const minCatBeat = Math.max(0, (oppAkh - youModal) / 0.6);
+
+      document.getElementById("kem-modal-skd").textContent = `${youModal.toFixed(2).replace(".", ",")} poin`;
+      document.getElementById("v-kem-you-cat").textContent = youCat;
+      document.getElementById("v-kem-opp-skd").textContent = `${oppSkd} / 550`;
+      document.getElementById("v-kem-opp-cat").textContent = `${oppCat}${hasCert ? ` → ${oppSkbEff} (+10%)` : ""}`;
+
+      const win = diff >= 0;
+      document.getElementById("kem-duel-res").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;">Hasil Duel Kemenhut</strong>
+          <span class="badge ${win ? "b-high" : "b-hard"}">${win ? `Unggul +${diff.toFixed(2).replace(".", ",")}` : `Tertinggal ${diff.toFixed(2).replace(".", ",")}`}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; font-size:0.8rem;">
+          <div class="siml-mitem"><span>Akhir Anda (SKD ${youSkd})</span><strong style="color:var(--primary)">${youAkh.toFixed(2).replace(".", ",")}</strong></div>
+          <div class="siml-mitem"><span>Akhir Pesaing${hasCert ? " (+10%)" : ""}</span><strong style="color:var(--warn)">${oppAkh.toFixed(2).replace(".", ",")}</strong></div>
+        </div>
+        <div style="font-size:0.77rem; color:var(--text-2); margin-top:2px;">
+          Untuk mengalahkan pesaing ini, Anda butuh CAT Penyuluh minimal <strong>${minCatBeat > 100 ? "> 100 (tidak terkejar)" : minCatBeat.toFixed(1).replace(".", ",")}</strong>.
+        </div>
+      `;
+    }
+    [elKemYouCat, elKemOppSkd, elKemOppCat, elKemOppCert].forEach(el => el && el.addEventListener("input", renderKemenhutDuel));
+    if (elKemOppCert) elKemOppCert.addEventListener("change", renderKemenhutDuel);
+
+    // Sesi 1: Pemetaan 2024 Dynamic Cards, Range Strip, Sortable & Searchable Table
     const S1_24 = DEEP.s1Fish2024 || [];
     const el24Stat = document.getElementById("f-24-status");
     const el24Jab = document.getElementById("f-24-jab");
+    const el24Search = document.getElementById("f-24-search");
     const el24Body = document.getElementById("tbody-24");
     const el24Count = document.getElementById("count-24");
+    const el24Grid = document.getElementById("p24-subtest-grid");
+    const el24Ranges = document.getElementById("p24-range-grid");
+
+    // Auto-populate all 8 job titles from S1_24 with counts
+    (() => {
+      const counts = new Map();
+      S1_24.forEach(r => counts.set(r.jab, (counts.get(r.jab) || 0) + 1));
+      const jabs = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const toTitle = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/\bKp\b/g, "KP");
+      el24Jab.innerHTML = `<option value="ALL">Semua Jabatan S-1/D-IV (${S1_24.length} org)</option>` +
+        jabs.map(([j, c]) => `<option value="${escHtml(j)}">${escHtml(toTitle(j))} (${c})</option>`).join("");
+    })();
+
+    let sort24Key = "skd";
+    let sort24Dir = -1;
+
+    function getActiveUser24() {
+      const twkEl = document.getElementById("siml-twk");
+      const tiuEl = document.getElementById("siml-tiu");
+      const tkpEl = document.getElementById("siml-tkp");
+      const twk = twkEl ? Number(twkEl.value) : 85;
+      const tiu = tiuEl ? Number(tiuEl.value) : 155;
+      const tkp = tkpEl ? Number(tkpEl.value) : 201;
+      const skd = twk + tiu + tkp;
+      const skb = typeof curSkb === "number" ? curSkb : 0;
+      const akh = skb > 0 ? (skd / 550) * 40 + skb * 0.6 : 0;
+      return { twk, tiu, tkp, skd, skb, akh };
+    }
+
+    function rangeStats(vals) {
+      if (!vals.length) return null;
+      const s = [...vals].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      const med = s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+      return { min: s[0], med, max: s[s.length - 1], n: s.length };
+    }
 
     function render24() {
+      const u = getActiveUser24();
       const st = el24Stat.value;
       const jb = el24Jab.value;
-      const filtered = S1_24.filter(r => {
+      const q = (el24Search ? el24Search.value : "").trim().toLowerCase();
+
+      const headEl = document.getElementById("p24-heading");
+      if (headEl) headEl.textContent = `Pemetaan Posisi Anda (TWK ${u.twk} | TIU ${u.tiu} | TKP ${u.tkp} = ${u.skd}) vs Data 2024`;
+
+      const jabPool = S1_24.filter(r => jb === "ALL" || r.jab === jb);
+      const filtered = jabPool.filter(r => {
         if (st === "TL" && r.ket !== "TL") return false;
         if (st === "PL" && !r.ket.startsWith("P/L")) return false;
-        if (jb !== "ALL" && !r.jab.toUpperCase().includes(jb)) return false;
+        if (st === "TH" && r.ket !== "TH") return false;
+        if (q) {
+          const hay = `${r.jab} ${r.deg} ${r.nama || ""} ${r.ket}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
-      const withYou = [...filtered.map(r => ({ ...r, isYou: false })), {
-        jab: "POSISI SKD ANDA (TWK 85 | TIU 155 | TKP 201)",
-        deg: "S-1 PEMANFAATAN SDP",
-        twk: 85, tiu: 155, tkp: 201, skd: 441, skb: "-", akh: "-", ket: "ANDA", isYou: true
-      }].sort((a, b) => b.skd - a.skd || (b.isYou ? 1 : -1));
 
-      const gt = filtered.filter(x => x.skd > 441).length;
-      el24Count.textContent = `${filtered.length} peserta • ${gt} di atas 441`;
-      el24Body.innerHTML = withYou.map((r, i) => `
-        <tr class="${r.isYou ? "row-you" : ""}">
-          <td>${i + 1}</td>
-          <td><strong>${r.jab}</strong></td>
-          <td>${r.deg}${r.nama ? `<span class="unit-sub"><strong>${r.nama}</strong></span>` : ""}</td>
-          <td class="num">${r.twk}</td>
-          <td class="num">${r.tiu}</td>
-          <td class="num">${r.tkp}</td>
-          <td class="num">${r.skd}</td>
-          <td class="num">${r.skb}</td>
-          <td class="num">${r.akh}</td>
-          <td><span class="badge ${r.isYou ? "b-med" : (r.ket.startsWith("P/L") ? "b-high" : "b-tight")}">${r.ket}</span></td>
-        </tr>
-      `).join("");
+      // Dynamic 4 subtest summary cards based on active filtered pool
+      const n = filtered.length;
+      const scopeLbl = st === "PL" ? "P/L" : (st === "TL" ? "TL" : (st === "TH" ? "TH" : "peserta"));
+      const subCards = [
+        { k: "twk", lbl: `TWK Anda: ${u.twk}`, val: u.twk, max: 150 },
+        { k: "tiu", lbl: `TIU Anda: ${u.tiu}`, val: u.tiu, max: 175 },
+        { k: "tkp", lbl: `TKP Anda: ${u.tkp}`, val: u.tkp, max: 225 },
+        { k: "skd", lbl: `Total SKD: ${u.skd}`, val: u.skd, max: 550 },
+      ].map(m => {
+        const beat = filtered.filter(r => r[m.k] <= m.val).length;
+        const above = filtered.filter(r => r[m.k] > m.val).length;
+        const pct = n ? (beat / n) * 100 : 0;
+        const avg = n ? filtered.reduce((s, r) => s + r[m.k], 0) / n : 0;
+        const color = pct >= 70 ? "var(--success)" : (pct >= 45 ? "var(--primary)" : "var(--warn)");
+        const statusTxt = pct >= 75 ? "Paling Unggul" : (pct >= 55 ? "Kuat" : (pct >= 35 ? "Bersaing" : "Titik Kejar"));
+        return `
+          <div class="st-card">
+            <div class="st-head">
+              <div class="st-l">${m.lbl}</div>
+              <span class="st-pct">${n ? `${pct.toFixed(0).replace(".", ",")}% ≤ Anda` : "—"}</span>
+            </div>
+            <div class="st-v" style="color:${color}">${n ? statusTxt : "Data kosong"}</div>
+            <div class="st-bar"><span style="width:${pct.toFixed(1)}%; background:${color}"></span></div>
+            <div class="st-s">${n ? `Unggul/sama <strong>${beat}/${n}</strong> ${scopeLbl} (${above} di atas) • Avg <strong>${avg.toFixed(1).replace(".", ",")}</strong>` : "Ubah filter atau kata kunci pencarian."}</div>
+          </div>
+        `;
+      }).join("");
+      el24Grid.innerHTML = subCards;
+
+      // Mini Range Comparison Strip (P/L vs TL within active Jabatan pool)
+      const plPool = jabPool.filter(r => r.ket.startsWith("P/L"));
+      const tlPool = jabPool.filter(r => r.ket === "TL");
+      const rSkdPl = rangeStats(plPool.map(r => r.skd));
+      const rSkdTl = rangeStats(tlPool.map(r => r.skd));
+      const rSkbPl = rangeStats(plPool.filter(r => r.skb > 0).map(r => r.skb));
+      const rSkbTl = rangeStats(tlPool.filter(r => r.skb > 0).map(r => r.skb));
+
+      const buildRangeRow = (lbl, color, stObj, minAx, maxAx, youVal, dec = 0) => {
+        if (!stObj) return `<div class="p24-rrow"><span class="p24-rlbl" style="color:${color}">${lbl}</span><div class="p24-rtrack"></div><span class="p24-rval">tidak ada data</span></div>`;
+        const pOf = v => Math.max(0, Math.min(100, ((v - minAx) / (maxAx - minAx)) * 100));
+        const l = pOf(stObj.min), r = pOf(stObj.max), med = pOf(stObj.med);
+        const youPin = youVal > 0 ? `<span class="p24-ryou" style="left:${pOf(youVal).toFixed(1)}%" title="Posisi Anda: ${youVal}"></span>` : "";
+        return `
+          <div class="p24-rrow">
+            <span class="p24-rlbl" style="color:${color}">${lbl} (${stObj.n})</span>
+            <div class="p24-rtrack">
+              <span class="p24-rspan" style="left:${l.toFixed(1)}%; width:${Math.max(2, r - l).toFixed(1)}%; background:${color}"></span>
+              <span class="p24-rmed" style="left:${med.toFixed(1)}%" title="Median ${stObj.med.toFixed(dec).replace(".", ",")}"></span>
+              ${youPin}
+            </div>
+            <span class="p24-rval">${stObj.min.toFixed(dec).replace(".", ",")}–${stObj.max.toFixed(dec).replace(".", ",")} (Med ${stObj.med.toFixed(dec).replace(".", ",")})</span>
+          </div>
+        `;
+      };
+
+      const targetSkbRef = rSkbPl ? rSkbPl.med : 68.5;
+      el24Ranges.innerHTML = `
+        <div class="p24-range-box">
+          <div class="p24-range-title">Rentang SKD 2024: P/L vs TL <span>Garis biru = SKD Anda (${u.skd})</span></div>
+          ${buildRangeRow("P/L", "#059669", rSkdPl, 380, 480, u.skd, 0)}
+          ${buildRangeRow("TL", "#f59e0b", rSkdTl, 380, 480, u.skd, 0)}
+        </div>
+        <div class="p24-range-box">
+          <div class="p24-range-title">Rentang SKB 2024: P/L vs TL <span>${u.skb > 0 ? `Garis biru = SKB Anda (${u.skb})` : `SKB kosong • Med P/L ${targetSkbRef.toFixed(1).replace(".", ",")}`}</span></div>
+          ${buildRangeRow("P/L", "#059669", rSkbPl, 45, 82, u.skb, 1)}
+          ${buildRangeRow("TL", "#f59e0b", rSkbTl, 45, 82, u.skb, 1)}
+        </div>
+      `;
+
+      // Sortable table rows with YOU row embedded
+      const youRow = {
+        jab: `POSISI SKD ANDA (TWK ${u.twk} | TIU ${u.tiu} | TKP ${u.tkp})`,
+        deg: "S-1 PEMANFAATAN SDP",
+        nama: "",
+        twk: u.twk, tiu: u.tiu, tkp: u.tkp, skd: u.skd,
+        skb: u.skb, akh: u.akh, ket: "ANDA", isYou: true
+      };
+      const withYou = [...filtered.map(r => ({ ...r, isYou: false })), youRow].sort((a, b) => {
+        if (sort24Key === "jab") {
+          const cmp = a.jab.localeCompare(b.jab) * sort24Dir;
+          return cmp || (b.skd - a.skd);
+        }
+        const va = Number(a[sort24Key]) || 0;
+        const vb = Number(b[sort24Key]) || 0;
+        if (va !== vb) return (va - vb) * sort24Dir;
+        if (b.skd !== a.skd) return b.skd - a.skd;
+        return b.isYou ? 1 : -1;
+      });
+
+      const youRank = withYou.findIndex(r => r.isYou) + 1;
+      const gt = filtered.filter(x => x.skd > u.skd).length;
+      el24Count.textContent = `${filtered.length} peserta • ${gt} di atas ${u.skd}`;
+      const rBadge = document.getElementById("p24-rank-badge");
+      if (rBadge) rBadge.textContent = `Peringkat #${youRank} / ${withYou.length} (${sort24Key.toUpperCase()})`;
+
+      // Update sort header indicators
+      document.querySelectorAll("#wrap-24 th[data-s24]").forEach(th => {
+        const k = th.dataset.s24;
+        const base = th.dataset.baseLabel || th.textContent.replace(/\s*[▲▼]/g, "").trim();
+        th.dataset.baseLabel = base;
+        th.classList.toggle("sort-active", k === sort24Key);
+        th.innerHTML = k === sort24Key ? `${base} ${sort24Dir < 0 ? "&#9660;" : "&#9650;"}` : base;
+      });
+
+      const subCls = (val, uVal, isYou) => isYou ? "" : (val > uVal ? "cell-lose" : "cell-win");
+      el24Body.innerHTML = withYou.map((r, i) => {
+        const dSkd = r.skd - u.skd;
+        const dHtml = r.isYou
+          ? `<span class="delta-zero">&mdash;</span>`
+          : (dSkd > 0 ? `<span class="delta-pos">+${dSkd}</span>` : (dSkd < 0 ? `<span class="delta-neg">${dSkd}</span>` : `<span class="delta-zero">0</span>`));
+        const skbCell = r.isYou ? (u.skb > 0 ? fmt24Dec(u.skb, 1) : "<em>Kosong</em>") : fmt24Dec(r.skb, 2);
+        const akhCell = r.isYou ? (u.skb > 0 ? fmt24Dec(u.akh, 2) : `<em>${((u.skd / 550) * 40).toFixed(2).replace(".", ",")}*</em>`) : fmt24Dec(r.akh, 2);
+        const bCls = r.isYou ? "b-med" : (r.ket.startsWith("P/L") ? "b-high" : (r.ket === "TH" ? "b-gray" : "b-tight"));
+        return `
+          <tr class="${r.isYou ? "row-you" : ""}" ${r.isYou ? 'id="row-you-24"' : ""}>
+            <td>${i + 1}</td>
+            <td><strong>${escHtml(r.jab)}</strong></td>
+            <td>${escHtml(r.deg)}${r.nama ? `<span class="unit-sub"><strong>${escHtml(r.nama)}</strong></span>` : ""}</td>
+            <td class="num ${subCls(r.twk, u.twk, r.isYou)}">${r.twk}</td>
+            <td class="num ${subCls(r.tiu, u.tiu, r.isYou)}">${r.tiu}</td>
+            <td class="num ${subCls(r.tkp, u.tkp, r.isYou)}">${r.tkp}</td>
+            <td class="num"><strong>${r.skd}</strong></td>
+            <td class="num">${dHtml}</td>
+            <td class="num">${skbCell}</td>
+            <td class="num">${akhCell}</td>
+            <td><span class="badge ${bCls}">${escHtml(r.ket)}</span></td>
+          </tr>
+        `;
+      }).join("");
     }
+
+    document.querySelectorAll("#wrap-24 th[data-s24]").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.s24;
+        if (sort24Key === k) sort24Dir *= -1;
+        else { sort24Key = k; sort24Dir = k === "jab" ? 1 : -1; }
+        render24();
+      });
+    });
+
+    document.getElementById("btn-24-jump").addEventListener("click", () => {
+      const row = document.getElementById("row-you-24");
+      const wrap = document.getElementById("wrap-24");
+      if (!row || !wrap) return;
+      wrap.scrollTo({ top: Math.max(0, row.offsetTop - wrap.clientHeight / 2 + row.clientHeight / 2), behavior: "smooth" });
+      row.classList.remove("row-flash");
+      void row.offsetWidth;
+      row.classList.add("row-flash");
+    });
+
     el24Stat.addEventListener("change", render24);
     el24Jab.addEventListener("change", render24);
+    if (el24Search) el24Search.addEventListener("input", render24);
+    renderKemenhutDuel();
     render24();
 
     // Multi-View Sidebar Navigation
@@ -3736,6 +4133,8 @@
 
       drawProbCurve(st);
       renderChecklist(st);
+      render24();
+      renderKemenhutDuel();
     }
 
     // Input wiring for Simulator Kelulusan
