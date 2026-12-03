@@ -696,30 +696,261 @@
     .cm-body { flex: 1; padding: 14px; display: flex; flex-direction: column; overflow: hidden; }
     .cm-body .viz-stage { flex: 1; display: flex; align-items: center; justify-content: center; }
     .cm-body svg { width: 100%; height: 100%; max-height: none !important; }
+
+    /* Multi-View Navigation & Module Hub */
+    .nav-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--primary);
+      color: #fff !important;
+      box-shadow: 0 2px 8px var(--primary-soft);
+    }
+    .view-hidden { display: none !important; }
+    .view-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .view-banner.show { display: flex; }
+    .vb-title { font-weight: 800; font-size: 0.98rem; }
+    .vb-sub { font-size: 0.8rem; color: var(--muted); }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hub-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12); }
+    .hub-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hub-title { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .hub-desc { font-size: 0.78rem; color: var(--muted); }
+
+    /* Left Sidebar App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 262px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      z-index: 80;
+      overflow-y: auto;
+    }
+    .sb-head {
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; letter-spacing: -0.02em; }
+    .sb-sub { font-size: 0.74rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .sb-group-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+      margin-top: 6px;
+    }
+    .sb-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .sb-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-2);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .sb-item-l { display: flex; align-items: center; gap: 9px; }
+    .sb-item:hover { background: var(--surface-alt); color: var(--text); }
+    .sb-item.active {
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    .sb-tag {
+      font-size: 0.69rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .sb-item.active .sb-tag { background: var(--primary); color: #fff; }
+    .sb-foot {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-score {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sb-score strong { color: var(--text); font-size: 0.88rem; }
+    .sb-foot .theme-btn { width: 100%; justify-content: center; border-radius: 10px; padding: 8px 12px; }
+
+    .app-main { flex: 1; min-width: 0; }
+    .app-main .container { max-width: 1240px; padding: 20px 24px 68px; }
+    .mob-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sb-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      z-index: 75;
+    }
+    @media (max-width: 960px) {
+      .mob-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: 12px 0 32px rgba(0,0,0,0.35);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sb-overlay.open { display: block; }
+      .app-main .container { padding: 16px 14px 60px; }
+    }
   </style>
 </head>
 <body>
-  <nav class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>CPNS 2026 Intelligence</span>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Dashboard">
+      <div class="sb-head">
+        <div class="sb-brand">
+          <span class="brand-dot"></span>
+          <span>CPNS 2026 Intelligence</span>
+        </div>
+        <div class="sb-sub">S-1 PSP • 5 Pilihan Final • UMUM</div>
       </div>
-      <div class="nav-links">
-        <a class="nav-pill" href="#peta-visual">Peta Visual</a>
-        <a class="nav-pill" href="#infografik">Distribusi 2024</a>
-        <a class="nav-pill" href="#rekomendasi">Rekomendasi</a>
-        <a class="nav-pill" href="#aturan-skb">Aturan SKB</a>
-        <a class="nav-pill" href="#tabel-formasi">Tabel Formasi</a>
-        <a class="nav-pill" href="#pemetaan-2024">Pemetaan 2024</a>
+
+      <div class="sb-nav" id="nav-tabs">
+        <div class="sb-group-lbl">Ringkasan</div>
+        <button type="button" class="sb-item active" data-view="all">
+          <span class="sb-item-l"><span>📊</span><span>Dashboard (Semua)</span></span>
+          <span class="sb-tag">All</span>
+        </button>
+
+        <div class="sb-group-lbl">Modul Data Khusus</div>
+        <button type="button" class="sb-item" data-view="peta-visual">
+          <span class="sb-item-l"><span>🧭</span><span>Peta Visual &amp; Zoom</span></span>
+          <span class="sb-tag">500%</span>
+        </button>
+        <button type="button" class="sb-item" data-view="rekomendasi">
+          <span class="sb-item-l"><span>🏆</span><span>Rekomendasi</span></span>
+          <span class="sb-tag">5</span>
+        </button>
+        <button type="button" class="sb-item" data-view="aturan-skb">
+          <span class="sb-item-l"><span>📋</span><span>Aturan &amp; Simulasi SKB</span></span>
+          <span class="sb-tag">60%</span>
+        </button>
+        <button type="button" class="sb-item" data-view="tabel-formasi">
+          <span class="sb-item-l"><span>🗂️</span><span>Tabel Formasi</span></span>
+          <span class="sb-tag">172</span>
+        </button>
+        <button type="button" class="sb-item" data-view="pemetaan-2024">
+          <span class="sb-item-l"><span>🎯</span><span>Pemetaan 2024</span></span>
+          <span class="sb-tag">S1–3</span>
+        </button>
+      </div>
+
+      <div class="sb-foot">
+        <div class="sb-score">
+          <span>Modal Anda</span>
+          <strong id="sb-score-val">441 • 77,07</strong>
+        </div>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema">🌙 Mode Malam</button>
       </div>
-    </div>
-  </nav>
+    </aside>
+    <div class="sb-overlay" id="sb-overlay"></div>
 
-  <div class="container">
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <div class="mob-bar">
+        <button type="button" class="z-btn" id="btn-mob-menu">&#9776; Menu</button>
+        <strong style="font-size:0.9rem">CPNS 2026 Intelligence</strong>
+        <span class="badge b-med" id="mob-view-lbl">Semua</span>
+      </div>
+
+      <div class="container">
+    <!-- Active Module Banner (shown when viewing single tab) -->
+    <div class="view-banner" id="view-banner">
+      <div>
+        <div class="vb-title" id="vb-title">Tampilan Fokus</div>
+        <div class="vb-sub" id="vb-sub">Menampilkan data modul secara khusus agar lebih bersih &amp; fokus.</div>
+      </div>
+      <button type="button" class="z-btn active" id="btn-back-all">&larr; Kembali ke Dashboard (Semua)</button>
+    </div>
+
     <!-- Hero + Interactive Simulator -->
-    <section class="hero">
+    <section class="hero" data-sec="overview peta-visual">
       <div class="hero-grid">
         <div>
           <div class="hero-tag">Shortlist Final • 5 Pilihan • S-1 Pemanfaatan Sumber Daya Perikanan (UMUM)</div>
@@ -758,7 +989,7 @@
     </section>
 
     <!-- KPI Strip -->
-    <section class="kpi-grid">
+    <section class="kpi-grid" data-sec="overview">
       <div class="kpi">
         <div class="k-label">Total Shortlist (5 Pilihan)</div>
         <div class="k-val">172 Kursi</div>
@@ -781,8 +1012,37 @@
       </div>
     </section>
 
+    <!-- Module Hub Shortcut Cards (Visible on Dashboard Semua) -->
+    <section class="hub-grid" data-sec="overview">
+      <div class="hub-card" data-jump="peta-visual">
+        <div class="hub-top"><span>Modul 1</span><span>Buka &rarr;</span></div>
+        <div class="hub-title">Peta Visual &amp; Zoom</div>
+        <div class="hub-desc">Kuadran 5 Pilihan, Scatter SKD &times; SKB 2024 (zoom 500%), Profil Subtes &amp; Histogram.</div>
+      </div>
+      <div class="hub-card" data-jump="rekomendasi">
+        <div class="hub-top"><span>Modul 2</span><span>Buka &rarr;</span></div>
+        <div class="hub-title">Rekomendasi &amp; Benchmark</div>
+        <div class="hub-desc">Urutan strategi 5 pilihan final &amp; perbandingan rentang pemenang 2024 per jabatan.</div>
+      </div>
+      <div class="hub-card" data-jump="aturan-skb">
+        <div class="hub-top"><span>Modul 3</span><span>Buka &rarr;</span></div>
+        <div class="hub-title">Aturan &amp; Simulasi SKB</div>
+        <div class="hub-desc">Bobot KKP (50/20/20/10 + simulator mini) vs Kemenhut (Full CAT +10% sertifikat).</div>
+      </div>
+      <div class="hub-card" data-jump="tabel-formasi">
+        <div class="hub-top"><span>Modul 4</span><span>Buka &rarr;</span></div>
+        <div class="hub-title">Tabel Formasi Terpisah</div>
+        <div class="hub-desc">Daftar lengkap KKP &amp; Kemenhut (teks persis SSCASN) dengan filter wilayah &amp; skor.</div>
+      </div>
+      <div class="hub-card" data-jump="pemetaan-2024">
+        <div class="hub-top"><span>Modul 5</span><span>Buka &rarr;</span></div>
+        <div class="hub-title">Pemetaan 2024 &amp; Afirmasi</div>
+        <div class="hub-desc">Sesi 1 KKP (99 S-1/D-IV + nama &gt;441), Sesi 2 Kemenhut, Sesi 3 KDKMP/KNMP.</div>
+      </div>
+    </section>
+
     <!-- Peta Visual Interaktif (Kuadran 5 Pilihan + Scatter 2024 + Profil Subtes) -->
-    <section id="peta-visual">
+    <section id="peta-visual" data-sec="peta-visual">
       <div class="viz-grid">
         <div class="card viz-box" style="margin-bottom:0">
           <div class="card-head" style="margin-bottom:10px">
@@ -868,7 +1128,7 @@
     </section>
 
     <!-- Infografik 2024 -->
-    <div class="grid-info" id="infografik">
+    <div class="grid-info" id="infografik" data-sec="peta-visual">
       <div class="card" style="margin-bottom:0">
         <div class="card-head">
           <div>
@@ -915,7 +1175,7 @@
     </div>
 
     <!-- Regional Quick-Filter Strip -->
-    <div class="region-strip" id="region-strip">
+    <div class="region-strip" id="region-strip" data-sec="tabel-formasi">
       <div class="reg-card" data-wil="JAMBI">
         <div class="rc-top"><span>Muara Bulian, Batanghari</span><span class="badge b-hard">Filter</span></div>
         <div class="rc-num">Kemenhut Wil. II</div>
@@ -939,7 +1199,7 @@
     </div>
 
     <!-- Recommendations & 2024 Benchmark -->
-    <div class="grid-2" id="rekomendasi">
+    <div class="grid-2" id="rekomendasi" data-sec="rekomendasi">
       <div class="card" style="margin-bottom:0">
         <div class="card-head">
           <div>
@@ -1029,7 +1289,7 @@
     </div>
 
     <!-- Peraturan & Simulasi Bobot SKB 2026 -->
-    <div class="skb-grid" id="aturan-skb">
+    <div class="skb-grid" id="aturan-skb" data-sec="aturan-skb">
       <div class="card" style="margin-bottom:0">
         <div class="card-head">
           <div>
@@ -1107,7 +1367,7 @@
     </div>
 
     <!-- Filter Bar + Separated Tables (KKP vs Kemenhut) -->
-    <div id="tabel-formasi">
+    <div id="tabel-formasi" data-sec="tabel-formasi">
       <div class="card" style="margin-bottom:16px">
         <div class="card-head" style="margin-bottom:10px">
           <div>
@@ -1208,7 +1468,7 @@
     </div>
 
     <!-- Pemetaan Posisi 2024 (Sesi 1 KKP & Sesi 2 Kemenhut) -->
-    <div class="card" id="pemetaan-2024" style="border-top: 4px solid var(--accent);">
+    <div class="card" id="pemetaan-2024" data-sec="pemetaan-2024" style="border-top: 4px solid var(--accent);">
       <div class="card-head">
         <div>
           <h2>Pemetaan Posisi Anda (TWK 85 | TIU 155 | TKP 201 = 441) vs Data 2024</h2>
@@ -1362,6 +1622,8 @@
         </div>
       </div>
     </div>
+      </div>
+    </main>
   </div>
 
   <!-- Fullscreen Chart Modal -->
@@ -2265,8 +2527,78 @@
     el24Jab.addEventListener("change", render24);
     render24();
 
+    // Multi-View Sidebar Navigation
+    const VIEW_META = {
+      "all": { title: "Dashboard (Semua)", sub: "Ringkasan penuh seluruh modul data CPNS 2026 & 2024." },
+      "peta-visual": { title: "Peta Visual & Zoom (500%)", sub: "Kuadran 5 Pilihan, Scatter Plot 99 Peserta 2024, Profil Subtes & Distribusi 266 SKD." },
+      "rekomendasi": { title: "Rekomendasi & Benchmark 2024", sub: "Urutan prioritas 5 pilihan final & rentang SKD pemenang KKP 2024." },
+      "aturan-skb": { title: "Aturan & Simulasi Bobot SKB 2026", sub: "Perbandingan KKP (50/20/20/10 + simulator mini) vs Kemenhut (Full CAT +10% sertifikat)." },
+      "tabel-formasi": { title: "Tabel Formasi Terpisah (KKP & Kemenhut)", sub: "Filter wilayah cepat & teks penempatan persis SSCASN." },
+      "pemetaan-2024": { title: "Pemetaan 2024 & Afirmasi (Sesi 1–3)", sub: "Posisi TWK 85 / TIU 155 / TKP 201 vs peserta TL/PL 2024 + KDKMP/KNMP." },
+    };
+
+    const sidebarEl = document.getElementById("sidebar");
+    const sbOverlay = document.getElementById("sb-overlay");
+    function closeMobMenu() {
+      sidebarEl.classList.remove("open");
+      sbOverlay.classList.remove("open");
+    }
+    document.getElementById("btn-mob-menu").addEventListener("click", () => {
+      sidebarEl.classList.toggle("open");
+      sbOverlay.classList.toggle("open");
+    });
+    sbOverlay.addEventListener("click", closeMobMenu);
+
+    function setView(view) {
+      if (!VIEW_META[view]) view = "all";
+      document.querySelectorAll("#nav-tabs .sb-item[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      document.querySelectorAll("[data-sec]").forEach(sec => {
+        const tags = (sec.getAttribute("data-sec") || "").split(/\s+/);
+        const visible = view === "all" || tags.includes(view);
+        sec.classList.toggle("view-hidden", !visible);
+      });
+      const banner = document.getElementById("view-banner");
+      if (view === "all") {
+        banner.classList.remove("show");
+      } else {
+        document.getElementById("vb-title").textContent = VIEW_META[view].title;
+        document.getElementById("vb-sub").textContent = VIEW_META[view].sub;
+        banner.classList.add("show");
+      }
+      const mobLbl = document.getElementById("mob-view-lbl");
+      if (mobLbl) mobLbl.textContent = view === "all" ? "Semua" : VIEW_META[view].title.split(" ")[0];
+      closeMobMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (view === "all" || view === "peta-visual") {
+        setTimeout(() => renderVisualSuite(), 30);
+      }
+    }
+
+    document.querySelectorAll("#nav-tabs .sb-item[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
+    });
+    document.querySelectorAll(".hub-card[data-jump]").forEach(card => {
+      card.addEventListener("click", () => setView(card.dataset.jump));
+    });
+    document.getElementById("btn-back-all").addEventListener("click", () => setView("all"));
+
+    // Update sidebar score chip whenever simulator moves
+    const origUpdateSim = updateSim;
+    updateSim = function() {
+      origUpdateSim();
+      const sbChip = document.getElementById("sb-score-val");
+      if (sbChip) sbChip.textContent = `${curSkd} • ${document.getElementById("out-akhir").textContent}`;
+    };
+    slSkd.removeEventListener("input", origUpdateSim);
+    slSkb.removeEventListener("input", origUpdateSim);
+    slSkd.addEventListener("input", updateSim);
+    slSkb.addEventListener("input", updateSim);
+
     syncRegionCards();
     updateSim();
+    setView("all");
   </script>
 </body>
 </html>
